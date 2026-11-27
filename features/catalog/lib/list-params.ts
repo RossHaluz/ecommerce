@@ -1,3 +1,5 @@
+import { pageFromPath } from "./list-page-path";
+
 /** Що з адреси визначає вміст списку товарів. */
 export interface ListParams {
   page: number;
@@ -11,9 +13,11 @@ export const DEFAULT_LIST_PARAMS: ListParams = { page: 1 };
 
 const FILTER_KEYS = ["sortByPrice", "stockStatus", "searchValue"] as const;
 
-export function parseListParams(query: { get(key: string): string | null }): ListParams {
-  const page = Number(query.get("page"));
-  const params: ListParams = { page: Number.isInteger(page) && page > 0 ? page : 1 };
+/** Каталог несе сторінку в адресі (/page/2), пошук — у ?page=2; адреса переважає. */
+export function parseListParams(query: { get(key: string): string | null }, pathname = ""): ListParams {
+  const queryPage = Number(query.get("page"));
+  const page = pageFromPath(pathname) ?? (Number.isInteger(queryPage) && queryPage > 0 ? queryPage : 1);
+  const params: ListParams = { page };
 
   for (const key of FILTER_KEYS) {
     const value = query.get(key);

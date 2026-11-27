@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { parseListParams } from "../lib/list-params";
 
 /**
@@ -11,5 +11,6 @@ import { parseListParams } from "../lib/list-params";
  */
 export const useListParams = () => {
   const query = useSearchParams();
-  return useMemo(() => parseListParams(query), [query]);
+  const pathname = usePathname();
+  return useMemo(() => parseListParams(query, pathname), [query, pathname]);
 };

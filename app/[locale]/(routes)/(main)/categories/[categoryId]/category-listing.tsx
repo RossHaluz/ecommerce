@@ -9,26 +9,36 @@ import { RelatedModelLinks } from "@/components/seo/related-model-links";
 import { SeoText } from "@/components/seo/seo-text";
 import { FaqSection } from "@/components/seo/faq-section";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
+import { requirePageInRange } from "@/features/catalog/server/list-page";
 import { getCategorySeo } from "./category-seo";
 
 const Products = dynamic(() => import("@/app/[locale]/(routes)/_components/products"), {
   ssr: true,
 });
 
+interface CategoryListingProps {
+  locale: string;
+  categoryId: string;
+  page?: number;
+}
+
 // searchParams навмисно не читаємо: сторінка кешується, а фільтри з адреси
 // підхоплює список у браузері (useListParams).
-export const CategoryListing = async ({ locale, categoryId }: { locale: string; categoryId: string }) => {
+export const CategoryListing = async ({ locale, categoryId, page = 1 }: CategoryListingProps) => {
   // Без цього getTranslations читає мову з headers() і сторінка стає динамічною.
   setRequestLocale(locale);
   const [category, t] = await Promise.all([
-    fetchCategoryProducts({ categorySlug: categoryId, pageSize: "50" }).catch(notFoundOn404),
+    fetchCategoryProducts({ categorySlug: categoryId, pageSize: "50", page }).catch(notFoundOn404),
     getTranslations(),
   ]);
 
-  const first = toProductPage(category);
+  const first = toProductPage(category, page);
+  requirePageInRange(page, first.totalPages);
   const productCount = category.meta?.totalItem ?? first.products.length;
   const seo = await getCategorySeo({ locale, categoryName: category.category.name, productCount });
-  const faq = await getCatalogFaq({ locale, subject: seo.h1, count: productCount });
+  // Текст і FAQ — лише на першій сторінці: на тридцяти однакових Google бачить дублі.
+  const isFirstPage = page === 1;
+  const faq = isFirstPage ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
 
   return (
     <MainSection title={seo.h1}>
@@ -38,6 +48,7 @@ export const CategoryListing = async ({ locale, categoryId }: { locale: string; 
           products={first.products}
           page={first.page}
           totalPages={first.totalPages}
+          renderedFor={{ page }}
           categoryId={categoryId}
         />
       ) : (
@@ -53,8 +64,10 @@ export const CategoryListing = async ({ locale, categoryId }: { locale: string; 
         </div>
       )}
       {/* Текст у базі лише українською — на /pl він був би чужою мовою на сторінці. Поле з опечаткою — так у схемі. */}
-      {locale === "uk" && <SeoText title={t("seo.aboutTitle", { subject: seo.h1 })} text={category.category.desctiption ?? ""} />}
-      <FaqSection title={t("seo.faqTitle")} items={faq} />
+      {isFirstPage && locale === "uk" && (
+        <SeoText title={t("seo.aboutTitle", { subject: seo.h1 })} text={category.category.desctiption ?? ""} />
+      )}
+      {faq && <FaqSection title={t("seo.faqTitle")} items={faq} />}
     </MainSection>
   );
 };

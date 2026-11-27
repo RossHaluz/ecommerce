@@ -8,6 +8,7 @@ import { RelatedLinks } from "@/components/seo/related-links";
 import { getCategoryModelSeo } from "./category-model-seo";
 import { FaqSection } from "@/components/seo/faq-section";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
+import { requirePageInRange } from "@/features/catalog/server/list-page";
 
 const Products = dynamic(() => import("@/app/[locale]/(routes)/_components/products"), {
   ssr: true,
@@ -17,20 +18,22 @@ interface CategoryModelListingProps {
   locale: string;
   categoryId: string;
   modelName: string;
+  page?: number;
 }
 
 // searchParams навмисно не читаємо: сторінка кешується, а фільтри з адреси
 // підхоплює список у браузері (useListParams).
-export const CategoryModelListing = async ({ locale, categoryId, modelName }: CategoryModelListingProps) => {
+export const CategoryModelListing = async ({ locale, categoryId, modelName, page = 1 }: CategoryModelListingProps) => {
   // Без цього getTranslations читає мову з headers() і сторінка стає динамічною.
   setRequestLocale(locale);
   const [category, model, t] = await Promise.all([
-    getCategoryByModel({ categoryId, modelName }),
+    getCategoryByModel({ categoryId, modelName, page: String(page) }),
     getModelDetails(modelName),
     getTranslations(),
   ]);
 
-  const first = toProductPage(category);
+  const first = toProductPage(category, page);
+  requirePageInRange(page, first.totalPages);
   const productCount = category?.meta?.totalItem ?? first.products.length;
   const seo =
     category?.category?.name && model?.name
@@ -41,8 +44,8 @@ export const CategoryModelListing = async ({ locale, categoryId, modelName }: Ca
           productCount,
         })
       : null;
-  // Порожня пара не індексується — FAQ там нікому не потрібен.
-  const faq = seo && first.products.length ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
+  // Порожня пара не індексується — FAQ там нікому не потрібен; на сторінках 2+ він був би дублем.
+  const faq = page === 1 && seo && first.products.length ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
 
   return (
     <MainSection title={seo?.h1 ?? t("common.allPartsTitle")}>
@@ -51,6 +54,7 @@ export const CategoryModelListing = async ({ locale, categoryId, modelName }: Ca
           products={first.products}
           page={first.page}
           totalPages={first.totalPages}
+          renderedFor={{ page }}
           modelId={modelName}
           categoryId={categoryId}
         />
