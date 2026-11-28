@@ -14,6 +14,7 @@ import { TrailBreadcrumbs } from "@/components/seo/trail-breadcrumbs";
 import { Separator } from "@/components/ui/separator";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildProductJsonLd } from "@/entities/product/model/product-json-ld";
+import { buildProductPassport, type PassportTranslate } from "@/entities/product/model/product-passport";
 import { buildProductMeta } from "@/entities/product/model/product-meta";
 import { buildProductHeading } from "@/entities/product/model/product-heading";
 import { buildProductBreadcrumbs } from "@/entities/product/model/product-breadcrumbs";
@@ -48,18 +49,24 @@ const ProductPage = async ({ params }: ProductPageProps) => {
   const { productId, locale } = params;
   // Без цього getTranslations у дочірніх компонентах читає мову з headers() — сторінка стає динамічною.
   setRequestLocale(locale);
-  const [{ product }, similarProducts, t, shopRate] = await Promise.all([
+  const [{ product }, similarProducts, t, passportT, shopRate] = await Promise.all([
     // Вигаданий товар — справжня 404; стара адреса перейменованого — постійна переадресація.
     loadProduct(productId, locale),
     getSimilarProducts(productId),
     getTranslations("nav"),
+    getTranslations({ locale, namespace: "product.passport" }),
     fetchShopRate(),
   ]);
 
   const heading = buildProductHeading(product);
   const similar = splitSimilar<Product>((similarProducts ?? []).map(toProductCard), Boolean(product.isArchived));
   const trail = buildProductBreadcrumbs({ ...product, title: heading });
-  const productJsonLd = buildProductJsonLd(product, shopRate?.usdToUah ?? null);
+  // Російські фрази — лише на українській сторінці: на польській вони були б третьою мовою.
+  const passport = buildProductPassport(product, passportT as unknown as PassportTranslate, { withRussianPhrases: locale === "uk" });
+  const productJsonLd = buildProductJsonLd(
+    { ...product, description: product.description || passport.join(" ") },
+    shopRate?.usdToUah ?? null,
+  );
 
   return (
     <div className="container my-6 flex flex-col gap-4">
@@ -77,7 +84,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
         item={{ id: product.id, title: product.title, price: product.price, categories: product.categories }}
       />
       <Separator />
-      <ProductInfo initialData={product} heading={heading} soldAlternatives={similar.inSoldBox} />
+      <ProductInfo initialData={product} heading={heading} soldAlternatives={similar.inSoldBox} passport={passport} />
       <Separator />
       <SimilarProducts
         similarProducts={similar.below}

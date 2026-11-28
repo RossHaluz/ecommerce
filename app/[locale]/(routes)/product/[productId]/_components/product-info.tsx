@@ -15,6 +15,8 @@ interface ProductInfoProps {
   heading: string;
   /** In-stock parts shown inside «Продано»; empty for a product on sale. */
   soldAlternatives: Product[];
+  /** Опис з даних товару (сервер складає його перекладачем сторінки). */
+  passport: string[];
 }
 
 // Порожній блок (компонент повернув null) не має додавати проміжок.
@@ -25,7 +27,7 @@ const SLOT = "empty:hidden";
  * Телефон: одна колонка в порядку макета (фото → покупка → сумісність → характеристики → допомога);
  * колонки там `contents`, а черговість задає `order`.
  */
-const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternatives }) => (
+const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternatives, passport }) => (
   <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-6">
     <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
       <div className={`order-1 ${SLOT}`}>
@@ -38,7 +40,7 @@ const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternati
         <ProductSpecs product={initialData} />
       </div>
       <div className={`order-5 ${SLOT}`}>
-        <ProductDetails initialData={initialData} />
+        <ProductDetails initialData={initialData} passport={passport} />
       </div>
     </div>
     <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
