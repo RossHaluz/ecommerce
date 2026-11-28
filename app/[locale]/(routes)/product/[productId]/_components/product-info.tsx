@@ -43,18 +43,21 @@ const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternati
       <div className={`order-5 ${SLOT}`}>
         <ProductDescription passport={passport} sellerNote={initialData.description} />
       </div>
+      {/* Зліва, а не під «Купити»: права колонка прилипає, і ця картка визирала б над нею. На телефоні порядок — з order. */}
+      <div className="order-6">
+        <FitHelpCard />
+      </div>
     </div>
-    <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
+    {/* На комп'ютері колонка тягнеться на всю висоту лівої — інакше блоку покупки нікуди «прилипати». */}
+    <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6 lg:self-stretch">
       {/* A sold part leads with where to go next: on a phone «Продано» comes before the photos. */}
-      <div className={initialData.isArchived ? "order-first lg:order-none" : "order-2"}>
+      {/* «Купити» лишається на екрані, поки гортають фото й опис; у проданого блок зі схожими зависокий для цього. */}
+      <div className={initialData.isArchived ? "order-first lg:order-none" : "order-2 lg:sticky lg:top-6"}>
         {initialData.isArchived ? (
           <SoldBox product={initialData} heading={heading} alternatives={soldAlternatives} />
         ) : (
           <BuyBox product={initialData} heading={heading} />
         )}
-      </div>
-      <div className="order-6">
-        <FitHelpCard />
       </div>
     </div>
     {!initialData.isArchived && <StickyBuyBar product={initialData} />}
