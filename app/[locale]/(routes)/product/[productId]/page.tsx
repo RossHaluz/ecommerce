@@ -59,11 +59,12 @@ const ProductPage = async ({ params }: ProductPageProps) => {
   const heading = buildProductHeading(product);
   const similar = splitSimilar<Product>((similarProducts ?? []).map(toProductCard), Boolean(product.isArchived));
   const trail = buildProductBreadcrumbs({ ...product, title: heading });
+  const productJsonLd = buildProductJsonLd(product, shopRate?.usdToUah ?? null);
 
   return (
     <div className="container my-6 flex flex-col gap-4">
       <TrailBreadcrumbs trail={trail} homeLabel={t("home")} />
-      <JsonLd data={buildProductJsonLd(product, shopRate?.usdToUah ?? null)} />
+      {productJsonLd && <JsonLd data={productJsonLd} />}
       <JsonLd
         data={buildBreadcrumbJsonLd(trail, {
           siteUrl: SITE_URL,

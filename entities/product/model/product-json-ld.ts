@@ -1,6 +1,8 @@
 import { usdToUah } from "@/lib/format/price";
+import { isAudiModel } from "@/lib/seo/model-brand";
 import { isInStock } from "./is-in-stock";
 import { productImageUrl } from "./product-image-url";
+import { MERCHANT_RETURN_POLICY } from "./merchant-return-policy";
 
 /** Лише поля товару, які потрібні розмітці. */
 export interface ProductJsonLdSource {
@@ -13,6 +15,7 @@ export interface ProductJsonLdSource {
   images?: { url: string }[];
   isArchived?: boolean;
   condition?: "used" | "new";
+  models?: { model?: { name?: string } | null }[];
 }
 
 const CONDITION_URL = {
@@ -31,12 +34,20 @@ const availabilityOf = (product: ProductJsonLdSource) =>
 const offerPrice = (priceUsd: number, usdToUahRate: number | null) =>
   usdToUahRate ? { price: usdToUah(priceUsd, usdToUahRate), priceCurrency: "UAH" } : { price: priceUsd, priceCurrency: "USD" };
 
+// Деталь лише для Touareg чи Cayenne — не «Audi»; без моделей — магазин Audi (підтверджено власником 2026-10-01).
+const isAudiPart = (product: ProductJsonLdSource) => {
+  const names = (product.models ?? []).map((item) => item.model?.name).filter((name): name is string => Boolean(name));
+  return names.length === 0 || names.some(isAudiModel);
+};
+
 /**
  * schema.org Product для пошуковиків. Ціна в базі зберігається в USD.
- * Коли ціна 0 («договірна»), offers не додаємо: Google відкидає пропозицію з нульовою ціною.
+ * «Договірна» (0) — null: без ціни, відгуків і рейтингу Google вважає розмітку товару недійсною.
  */
 export function buildProductJsonLd(product: ProductJsonLdSource, usdToUahRate: number | null = null) {
   const price = Number(product.price);
+  if (!(price > 0)) return null;
+
   const images = (product.images ?? [])
     .map((image) => productImageUrl(image.url))
     .filter((url): url is string => url !== null);
@@ -46,19 +57,17 @@ export function buildProductJsonLd(product: ProductJsonLdSource, usdToUahRate: n
     "@type": "Product",
     name: product.title,
     description: product.description || product.title,
-    // Магазин продає лише оригінальні деталі Audi (підтверджено власником 2026-10-01).
-    brand: { "@type": "Brand", name: "Audi" },
+    ...(isAudiPart(product) && { brand: { "@type": "Brand", name: "Audi" } }),
     ...(product.catalog_number && { mpn: product.catalog_number }),
     ...(product.article && { sku: product.article }),
     ...(images.length > 0 && { image: images }),
-    ...(price > 0 && {
-      offers: {
-        "@type": "Offer",
-        ...offerPrice(price, usdToUahRate),
-        availability: availabilityOf(product),
-        // Only what a manager set in the admin; claiming «new» for a used part would mislead buyers and Google.
-        ...(product.condition && { itemCondition: CONDITION_URL[product.condition] }),
-      },
-    }),
+    offers: {
+      "@type": "Offer",
+      ...offerPrice(price, usdToUahRate),
+      availability: availabilityOf(product),
+      // Only what a manager set in the admin; claiming «new» for a used part would mislead buyers and Google.
+      ...(product.condition && { itemCondition: CONDITION_URL[product.condition] }),
+      hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
+    },
   };
 }
