@@ -1,0 +1,73 @@
+import NotFoundItems from "@/components/not-found-items";
+import MainSection from "@/components/main-section";
+import { toProductPage } from "@/features/catalog/fetch-product-page";
+import dynamic from "next/dynamic";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { fetchCategoryProducts } from "@/lib/api";
+import { notFoundOn404 } from "@/lib/api/not-found-on-404";
+import { RelatedModelLinks } from "@/components/seo/related-model-links";
+import { SeoText } from "@/components/seo/seo-text";
+import { FaqSection } from "@/components/seo/faq-section";
+import { getCatalogFaq } from "@/lib/seo/catalog-faq";
+import { requirePageInRange } from "@/features/catalog/server/list-page";
+import { getCategorySeo } from "./category-seo";
+
+const Products = dynamic(() => import("@/app/[locale]/(routes)/_components/products"), {
+  ssr: true,
+});
+
+interface CategoryListingProps {
+  locale: string;
+  categoryId: string;
+  page?: number;
+}
+
+// searchParams навмисно не читаємо: сторінка кешується, а фільтри з адреси
+// підхоплює список у браузері (useListParams).
+export const CategoryListing = async ({ locale, categoryId, page = 1 }: CategoryListingProps) => {
+  // Без цього getTranslations читає мову з headers() і сторінка стає динамічною.
+  setRequestLocale(locale);
+  const [category, t] = await Promise.all([
+    fetchCategoryProducts({ categorySlug: categoryId, pageSize: "50", page }).catch(notFoundOn404),
+    getTranslations(),
+  ]);
+
+  const first = toProductPage(category, page);
+  requirePageInRange(page, first.totalPages);
+  const productCount = category.meta?.totalItem ?? first.products.length;
+  const seo = await getCategorySeo({ locale, categoryName: category.category.name, productCount });
+  // Текст і FAQ — лише на першій сторінці: на тридцяти однакових Google бачить дублі.
+  const isFirstPage = page === 1;
+  const faq = isFirstPage ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
+
+  return (
+    <MainSection title={seo.h1}>
+      {first.products.length ? (
+        <Products
+          key={categoryId}
+          products={first.products}
+          page={first.page}
+          totalPages={first.totalPages}
+          renderedFor={{ page }}
+          categoryId={categoryId}
+        />
+      ) : (
+        <NotFoundItems text={t("filters.notFoundInCategory")} />
+      )}
+      {category.related && (
+        <div className="mt-6">
+          <RelatedModelLinks
+            title={t("seo.categoryModelsTitle", { category: seo.category })}
+            models={category.related.models}
+            categorySlug={categoryId}
+          />
+        </div>
+      )}
+      {/* Текст у базі лише українською — на /pl він був би чужою мовою на сторінці. Поле з опечаткою — так у схемі. */}
+      {isFirstPage && locale === "uk" && (
+        <SeoText title={t("seo.aboutTitle", { subject: seo.h1 })} text={category.category.desctiption ?? ""} />
+      )}
+      {faq && <FaqSection title={t("seo.faqTitle")} items={faq} />}
+    </MainSection>
+  );
+};

@@ -1,5 +1,6 @@
 "use client";
 import { FC, useEffect, useRef, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import NotFoundItems from "@/components/not-found-items";
 import { useListParams, useProductList, type CatalogScope } from "@/features/catalog";
@@ -18,6 +19,7 @@ interface LiveProductsProps {
 export const LiveProducts: FC<LiveProductsProps> = ({ scope, firstPage, renderedFor, inline }) => {
   const t = useTranslations("filters");
   const { page: urlPage } = useListParams();
+  const search = useSearchParams().toString();
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isPlaceholderData } =
     useProductList(scope, firstPage, renderedFor);
   const previousPage = useRef(urlPage);
@@ -48,6 +50,7 @@ export const LiveProducts: FC<LiveProductsProps> = ({ scope, firstPage, rendered
       isStale={isPlaceholderData}
       onShowMore={() => fetchNextPage()}
       inline={inline}
+      search={search}
     />
   );
 };

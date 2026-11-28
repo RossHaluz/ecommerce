@@ -1,0 +1,33 @@
+import { getTranslations } from "next-intl/server";
+import { FaqSection } from "@/components/seo/faq-section";
+import { SeoText } from "@/components/seo/seo-text";
+import { CatalogShortcuts } from "@/components/seo/catalog-shortcuts";
+import { getCatalogFaq } from "@/lib/seo/catalog-faq";
+import type { Category, Model } from "@/lib/types";
+
+interface HomeFirstPageExtrasProps {
+  locale: string;
+  productCount: number;
+  models: Model[];
+  categories: Category[];
+}
+
+/** Посилання на моделі й розділи, текст і FAQ під списком — лише першої сторінки головної. */
+export const HomeFirstPageExtras = async ({ locale, productCount, models, categories }: HomeFirstPageExtrasProps) => {
+  const t = await getTranslations({ locale });
+  // Довгий H1 у питанні FAQ звучить незграбно — там коротка назва розділу.
+  const faq = await getCatalogFaq({ locale, subject: t("common.allPartsTitle"), count: productCount });
+
+  return (
+    <>
+      <CatalogShortcuts
+        models={models}
+        categories={categories}
+        modelsTitle={t("seo.home.modelsTitle")}
+        sectionsTitle={t("seo.home.sectionsTitle")}
+      />
+      <SeoText title={t("seo.home.title")} text={t("seo.home.text")} />
+      <FaqSection title={t("seo.faqTitle")} items={faq} />
+    </>
+  );
+};

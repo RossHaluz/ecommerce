@@ -29,6 +29,8 @@ interface ProductListLayoutProps {
   onShowMore?: () => void;
   /** Блок на всю ширину після перших карток (напр. перевірка за VIN у пошуку). */
   inline?: ReactNode;
+  /** Фільтри з адреси для посилань пагінації; є лише в живого списку. */
+  search?: string;
 }
 
 // 6 ділиться на 2 і 3 колонки; на 4 решту ряду добирає grid-flow-dense.
@@ -44,6 +46,7 @@ export const ProductListLayout: FC<ProductListLayoutProps> = ({
   isStale = false,
   onShowMore,
   inline,
+  search,
 }) => {
   const t = useTranslations("common");
   const currentCustomizer = useHydratedSelector(selectCurrentCustomizer);
@@ -97,7 +100,7 @@ export const ProductListLayout: FC<ProductListLayoutProps> = ({
           {t("showMore")}
         </Button>
 
-        <Pagination currentPage={page} totalPages={totalPages} />
+        <Pagination currentPage={page} totalPages={totalPages} search={search} />
       </div>
     </div>
   );

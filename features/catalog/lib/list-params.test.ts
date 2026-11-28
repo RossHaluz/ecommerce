@@ -22,6 +22,12 @@ describe("parseListParams", () => {
   it("ignores empty values", () => {
     expect(parseListParams(query("sortByPrice=&stockStatus="))).toEqual(DEFAULT_LIST_PARAMS);
   });
+
+  it("takes the catalog page from the address and keeps the filters from the query", () => {
+    expect(parseListParams(query("sortByPrice=asc"), "/q7-4m-2015-2019/page/4")).toEqual({ page: 4, sortByPrice: "asc" });
+    expect(parseListParams(query("page=9"), "/categories/bampera/page/2").page).toBe(2);
+    expect(parseListParams(query("page=3"), "/search").page).toBe(3);
+  });
 });
 
 describe("sameListParams", () => {
