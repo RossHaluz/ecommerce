@@ -138,6 +138,15 @@
     "specsTitle": "Dane techniczne",
     "category": "Kategoria",
     "model": "Model",
+    "passport": {
+      "intro": "{name} do {models} — {condition, select, used {oryginalna część używana} new {nowa oryginalna część} other {oryginalna część}}{oe, select, none {.} other {, numer OE {oe}.}}",
+      "otherModels": "i innych modeli",
+      "inStock": "Dostępna od ręki: wysyłamy Nową Pocztą.",
+      "onOrder": "Na zamówienie: menedżer potwierdzi termin i cenę przed wysyłką.",
+      "sold": "Ta część została sprzedana — podobne dostępne części są pokazane na stronie.",
+      "check": "{oe, select, none {Nie masz pewności, czy pasuje? Wyślij VIN przez Viber lub Telegram — menedżer bezpłatnie sprawdzi dopasowanie.} other {Porównaj numer OE na swojej części z {oe} albo wyślij VIN przez Viber lub Telegram — menedżer bezpłatnie sprawdzi dopasowanie.}}",
+      "alsoSearched": "Szukają też: {phrases}."
+    },
     "helpTitle": "Nie masz pewności, czy pasuje?",
     "helpText": "Wyślij VIN lub zdjęcie swojej części — menedżer sprawdzi zgodność przed wysyłką.",
     "call": "Zadzwoń",
