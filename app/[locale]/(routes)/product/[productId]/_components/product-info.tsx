@@ -1,5 +1,5 @@
 import { FC } from "react";
-import ProductDetails from "./product-details";
+import { ProductDescription } from "./description/product-description";
 import { ProductGallery } from "./gallery/product-gallery";
 import { BuyBox } from "./buy-box/buy-box";
 import { SoldBox } from "./buy-box/sold-box";
@@ -8,6 +8,7 @@ import { ProductSpecs } from "./specs/product-specs";
 import { FitHelpCard } from "./help/fit-help-card";
 import { StickyBuyBar } from "./buy-box/sticky-buy-bar";
 import type { Product } from "@/lib/types";
+import type { ProductPassport } from "@/entities/product/model/product-passport";
 
 interface ProductInfoProps {
   initialData: Product;
@@ -16,7 +17,7 @@ interface ProductInfoProps {
   /** In-stock parts shown inside «Продано»; empty for a product on sale. */
   soldAlternatives: Product[];
   /** Опис з даних товару (сервер складає його перекладачем сторінки). */
-  passport: string[];
+  passport: ProductPassport;
 }
 
 // Порожній блок (компонент повернув null) не має додавати проміжок.
@@ -40,20 +41,23 @@ const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternati
         <ProductSpecs product={initialData} />
       </div>
       <div className={`order-5 ${SLOT}`}>
-        <ProductDetails initialData={initialData} passport={passport} />
+        <ProductDescription passport={passport} sellerNote={initialData.description} />
+      </div>
+      {/* Зліва, а не під «Купити»: права колонка прилипає, і ця картка визирала б над нею. На телефоні порядок — з order. */}
+      <div className="order-6">
+        <FitHelpCard />
       </div>
     </div>
-    <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
+    {/* На комп'ютері колонка тягнеться на всю висоту лівої — інакше блоку покупки нікуди «прилипати». */}
+    <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6 lg:self-stretch">
       {/* A sold part leads with where to go next: on a phone «Продано» comes before the photos. */}
-      <div className={initialData.isArchived ? "order-first lg:order-none" : "order-2"}>
+      {/* «Купити» лишається на екрані, поки гортають фото й опис; у проданого блок зі схожими зависокий для цього. */}
+      <div className={initialData.isArchived ? "order-first lg:order-none" : "order-2 lg:sticky lg:top-6"}>
         {initialData.isArchived ? (
           <SoldBox product={initialData} heading={heading} alternatives={soldAlternatives} />
         ) : (
           <BuyBox product={initialData} heading={heading} />
         )}
-      </div>
-      <div className="order-6">
-        <FitHelpCard />
       </div>
     </div>
     {!initialData.isArchived && <StickyBuyBar product={initialData} />}
