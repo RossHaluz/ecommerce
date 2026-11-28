@@ -1,5 +1,5 @@
 import { FC } from "react";
-import ProductDetails from "./product-details";
+import { ProductDescription } from "./description/product-description";
 import { ProductGallery } from "./gallery/product-gallery";
 import { BuyBox } from "./buy-box/buy-box";
 import { SoldBox } from "./buy-box/sold-box";
@@ -8,6 +8,7 @@ import { ProductSpecs } from "./specs/product-specs";
 import { FitHelpCard } from "./help/fit-help-card";
 import { StickyBuyBar } from "./buy-box/sticky-buy-bar";
 import type { Product } from "@/lib/types";
+import type { ProductPassport } from "@/entities/product/model/product-passport";
 
 interface ProductInfoProps {
   initialData: Product;
@@ -16,7 +17,7 @@ interface ProductInfoProps {
   /** In-stock parts shown inside «Продано»; empty for a product on sale. */
   soldAlternatives: Product[];
   /** Опис з даних товару (сервер складає його перекладачем сторінки). */
-  passport: string[];
+  passport: ProductPassport;
 }
 
 // Порожній блок (компонент повернув null) не має додавати проміжок.
@@ -40,7 +41,7 @@ const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternati
         <ProductSpecs product={initialData} />
       </div>
       <div className={`order-5 ${SLOT}`}>
-        <ProductDetails initialData={initialData} passport={passport} />
+        <ProductDescription passport={passport} sellerNote={initialData.description} />
       </div>
     </div>
     <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">

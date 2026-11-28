@@ -116,8 +116,6 @@
     "modelPlural": "Modele:",
     "imageAlt": "Zdjęcie produktu",
     "description": "Opis",
-    "readMore": "Czytaj dalej",
-    "collapse": "Zwiń",
     "negotiablePriceNote": "Cenę tego produktu skonsultuj z menedżerem.",
     "sold": "Sprzedane",
     "soldText": "Ta część została już sprzedana. Zobacz podobne poniżej, znajdź inną z tym samym numerem OE lub napisz do menedżera — dobierzemy taką samą.",
@@ -145,7 +143,8 @@
       "onOrder": "Na zamówienie: menedżer potwierdzi termin i cenę przed wysyłką.",
       "sold": "Ta część została sprzedana — podobne dostępne części są pokazane na stronie.",
       "check": "{oe, select, none {Nie masz pewności, czy pasuje? Wyślij VIN przez Viber lub Telegram — menedżer bezpłatnie sprawdzi dopasowanie.} other {Porównaj numer OE na swojej części z {oe} albo wyślij VIN przez Viber lub Telegram — menedżer bezpłatnie sprawdzi dopasowanie.}}",
-      "alsoSearched": "Szukają też: {phrases}."
+      "sellerNote": "Od sprzedawcy",
+      "searchedTitle": "Szukają też"
     },
     "helpTitle": "Nie masz pewności, czy pasuje?",
     "helpText": "Wyślij VIN lub zdjęcie swojej części — menedżer sprawdzi zgodność przed wysyłką.",

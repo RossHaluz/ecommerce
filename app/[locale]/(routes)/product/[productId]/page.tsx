@@ -14,7 +14,7 @@ import { TrailBreadcrumbs } from "@/components/seo/trail-breadcrumbs";
 import { Separator } from "@/components/ui/separator";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildProductJsonLd } from "@/entities/product/model/product-json-ld";
-import { buildProductPassport, type PassportTranslate } from "@/entities/product/model/product-passport";
+import { buildProductPassport, passportText, type PassportTranslate } from "@/entities/product/model/product-passport";
 import { buildProductMeta } from "@/entities/product/model/product-meta";
 import { buildProductHeading } from "@/entities/product/model/product-heading";
 import { buildProductBreadcrumbs } from "@/entities/product/model/product-breadcrumbs";
@@ -64,7 +64,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
   // Російські фрази — лише на українській сторінці: на польській вони були б третьою мовою.
   const passport = buildProductPassport(product, passportT as unknown as PassportTranslate, { withRussianPhrases: locale === "uk" });
   const productJsonLd = buildProductJsonLd(
-    { ...product, description: product.description || passport.join(" ") },
+    { ...product, description: passportText(passport, product.description) },
     shopRate?.usdToUah ?? null,
   );
 

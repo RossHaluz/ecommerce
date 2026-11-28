@@ -14,6 +14,17 @@ export interface ProductPassportSource {
   models?: { model?: { name?: string } | null }[];
 }
 
+export type StockState = "inStock" | "onOrder" | "sold";
+
+/** Опис картки частинами: кожну сторінка показує по-своєму (іконка наявності, чипи фраз). */
+export interface ProductPassport {
+  intro: string;
+  stock: { state: StockState; text: string };
+  check: string;
+  /** Російські фрази, якими шукають деталь; порожньо на польській сторінці. */
+  searchPhrases: string[];
+}
+
 /** Перекладач простору `product.passport`; параметром — щоб текст складався і на сервері, і в тесті. */
 export type PassportTranslate = (key: string, values?: Record<string, string>) => string;
 
@@ -28,7 +39,7 @@ const modelNames = (product: ProductPassportSource) =>
 // Роки в дужках у пошуковій фразі не пишуть: «фара Audi Q8», а не «… Q8 (2018–2023)».
 const withoutYears = (name: string) => name.replace(/\s*\([^)]*\)$/, "");
 
-const stockKey = (product: ProductPassportSource) =>
+const stockState = (product: ProductPassportSource): StockState =>
   product.isArchived ? "sold" : isInStock(product.quantity) ? "inStock" : "onOrder";
 
 /** Російські фрази, якими шукають цю деталь (варіант Б): категорія + модель, і OE-номер. */
@@ -51,20 +62,25 @@ export function buildProductPassport(
   product: ProductPassportSource,
   t: PassportTranslate,
   { withRussianPhrases }: { withRussianPhrases: boolean },
-): string[] {
+): ProductPassport {
   const oe = (product.catalog_number ?? "").replace(/\s+/g, " ").trim();
   const names = modelNames(product);
   const listed = names.slice(0, MAX_MODELS).map(brandedModelName).join(", ");
   const models = !names.length ? "Audi" : names.length > MAX_MODELS ? `${listed} ${t("otherModels")}` : listed;
   const oeValue = oe || NO_OE;
+  const state = stockState(product);
 
-  const paragraphs = [
-    t("intro", { name: productTitle(product.title), models, condition: product.condition ?? "unknown", oe: oeValue }),
-    t(stockKey(product)),
-    t("check", { oe: oeValue }),
-  ];
-
-  const phrases = withRussianPhrases ? russianPhrases(product, oe) : [];
-  if (phrases.length) paragraphs.push(t("alsoSearched", { phrases: phrases.map((phrase) => `«${phrase}»`).join(", ") }));
-  return paragraphs;
+  return {
+    intro: t("intro", { name: productTitle(product.title), models, condition: product.condition ?? "unknown", oe: oeValue }),
+    stock: { state, text: t(state) },
+    check: t("check", { oe: oeValue }),
+    searchPhrases: withRussianPhrases ? russianPhrases(product, oe) : [],
+  };
 }
+
+// Примітка менеджера — HTML з адмінки; у розмітку йде лише текст.
+const plainText = (html: string) => html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+
+/** Той самий опис одним текстом для розмітки Google: примітка менеджера (якщо є) і опис з даних. */
+export const passportText = ({ intro, stock, check }: ProductPassport, sellerNote?: string | null) =>
+  [plainText(sellerNote ?? ""), intro, stock.text, check].filter(Boolean).join(" ");
