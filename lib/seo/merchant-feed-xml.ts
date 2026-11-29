@@ -29,7 +29,7 @@ function itemXml(item: MerchantFeedItem) {
     tag("price", item.price),
     tag("availability", item.availability),
     tag("condition", item.condition),
-    tag("brand", item.brand),
+    ...(item.brand ? [tag("brand", item.brand)] : []),
     ...(item.mpn ? [tag("mpn", item.mpn)] : []),
     tag("google_product_category", PRODUCT_CATEGORY),
     ...(item.productType ? [tag("product_type", item.productType)] : []),

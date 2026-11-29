@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { createTranslator } from "next-intl";
+import uk from "@/messages/uk.json";
 import { toMerchantFeedItem } from "./merchant-feed-item";
+import type { PassportTranslate } from "./product-passport";
 
-const context = { siteUrl: "https://audiparts.com.ua", usdToUahRate: 45.45 };
+const passportT = createTranslator({ locale: "uk", messages: uk, namespace: "product.passport" }) as unknown as PassportTranslate;
+const context = { siteUrl: "https://audiparts.com.ua", usdToUahRate: 45.45, passportT };
 
 const product = {
   product_name: "komplekt-far-matrix-q8-4m8941035-8530",
@@ -22,7 +26,6 @@ describe("toMerchantFeedItem", () => {
 
     expect(item).toMatchObject({
       id: "8530",
-      description: "ціна вказана без омивачів",
       link: "https://audiparts.com.ua/product/komplekt-far-matrix-q8-4m8941035-8530",
       price: "163620 UAH",
       availability: "in_stock",
@@ -35,9 +38,20 @@ describe("toMerchantFeedItem", () => {
     expect(item?.additionalImageLinks).toHaveLength(1);
   });
 
-  it("uses the title when the product has no description", () => {
-    const item = toMerchantFeedItem({ ...product, description: "  " }, context);
-    expect(item?.description).toBe(item?.title);
+  it("describes the part like its page: the manager's note, then the description from its data", () => {
+    expect(toMerchantFeedItem(product, context)?.description).toBe(
+      "ціна вказана без омивачів Комплект фар matrix Q8 для Audi Q8 (2018–2023) — оригінальна вживана деталь, OE-номер 4M8941035. " +
+        "Є в наявності: відправимо Новою поштою, доставка по Україні 2–3 дні, оплата при отриманні або на картку. " +
+        "Звірте OE-номер на своїй деталі з 4M8941035 або надішліть VIN у Viber чи Telegram — менеджер безкоштовно перевірить сумісність.",
+    );
+  });
+
+  it("still describes the part when the manager wrote nothing, instead of repeating the title", () => {
+    expect(toMerchantFeedItem({ ...product, description: "  " }, context)?.description).toMatch(/^Комплект фар matrix Q8 для Audi Q8/);
+  });
+
+  it("calls the part Audi only when it fits an Audi", () => {
+    expect(toMerchantFeedItem({ ...product, models: [{ model: { name: "TOUAREG 2018-" } }] }, context)).not.toHaveProperty("brand");
   });
 
   // 47 offers were disapproved for a main photo under 500×500 while a larger one sat second.

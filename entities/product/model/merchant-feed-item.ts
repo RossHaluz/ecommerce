@@ -5,6 +5,8 @@ import { productImageUrl } from "./product-image-url";
 import { isInStock } from "./is-in-stock";
 import { merchantProductType, type CategoryPaths } from "./merchant-product-type";
 import { leadWithLargePhoto, type SizedPhoto } from "./lead-with-large-photo";
+import { buildProductPassport, passportText, type PassportTranslate } from "./product-passport";
+import { isAudiPart } from "./is-audi-part";
 
 export interface MerchantFeedSource extends ProductHeadingSource {
   product_name: string;
@@ -28,7 +30,8 @@ export interface MerchantFeedItem {
   price: string;
   availability: "in_stock";
   condition: "used" | "new";
-  brand: "Audi";
+  /** Лише для деталей Audi; деталь тільки до Touareg марки «Audi» не отримує — Google звіряє її з mpn. */
+  brand?: "Audi";
   mpn?: string;
   productType?: string;
 }
@@ -43,7 +46,12 @@ const MAX_EXTRA_IMAGES = 10;
  */
 export function toMerchantFeedItem(
   product: MerchantFeedSource,
-  { siteUrl, usdToUahRate, categoryPaths }: { siteUrl: string; usdToUahRate: number; categoryPaths?: CategoryPaths }
+  {
+    siteUrl,
+    usdToUahRate,
+    categoryPaths,
+    passportT,
+  }: { siteUrl: string; usdToUahRate: number; categoryPaths?: CategoryPaths; passportT: PassportTranslate }
 ): MerchantFeedItem | null {
   const priceUsd = Number(product.price);
   const images = leadWithLargePhoto(product.images ?? []).map((image) => productImageUrl(image.url)).filter((url): url is string => url !== null);
@@ -52,17 +60,20 @@ export function toMerchantFeedItem(
   const title = buildProductHeading(product);
   const productType =
     categoryPaths && merchantProductType((product.categories ?? []).map((ref) => ref.categoryId), categoryPaths);
+  // Той самий опис, що на сторінці; російські фрази — лише для пошуку Google, не для Shopping. У списку категорії —
+  // лише id, а опису вони потрібні тільки для тих фраз.
+  const passport = buildProductPassport({ ...product, categories: undefined }, passportT, { withRussianPhrases: false });
   return {
     id: product.article || product.product_name,
     title,
-    description: product.description?.trim() || title,
+    description: passportText(passport, product.description),
     link: `${siteUrl}${productHref(product.product_name)}`,
     imageLink: images[0],
     additionalImageLinks: images.slice(1, 1 + MAX_EXTRA_IMAGES),
     price: `${usdToUah(priceUsd, usdToUahRate)} UAH`,
     availability: "in_stock",
     condition: product.condition,
-    brand: "Audi",
+    ...(isAudiPart(product.models) && { brand: "Audi" as const }),
     ...(product.catalog_number && { mpn: product.catalog_number }),
     ...(productType && { productType }),
   };

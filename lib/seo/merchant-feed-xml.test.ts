@@ -31,6 +31,11 @@ describe("buildMerchantFeedXml", () => {
     expect(xml).toContain("<g:additional_image_link>https://api.audiparts.com.ua/products/8530-2.JPG</g:additional_image_link>");
   });
 
+  it("writes the brand only when the offer has one", () => {
+    expect(build([item])).toContain("<g:brand>Audi</g:brand>");
+    expect(build([{ ...item, brand: undefined }])).not.toContain("<g:brand>");
+  });
+
   it("escapes XML characters and drops control characters, which would make the whole file unreadable", () => {
     const xml = build([{ ...item, title: 'Фара L&R <USA> "нова"', description: "опис\u0007 з 1С" }]);
 
