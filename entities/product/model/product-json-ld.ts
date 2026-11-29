@@ -1,5 +1,5 @@
 import { usdToUah } from "@/lib/format/price";
-import { isAudiModel } from "@/lib/seo/model-brand";
+import { isAudiPart } from "./is-audi-part";
 import { isInStock } from "./is-in-stock";
 import { productImageUrl } from "./product-image-url";
 import { MERCHANT_RETURN_POLICY } from "./merchant-return-policy";
@@ -34,12 +34,6 @@ const availabilityOf = (product: ProductJsonLdSource) =>
 const offerPrice = (priceUsd: number, usdToUahRate: number | null) =>
   usdToUahRate ? { price: usdToUah(priceUsd, usdToUahRate), priceCurrency: "UAH" } : { price: priceUsd, priceCurrency: "USD" };
 
-// Деталь лише для Touareg чи Cayenne — не «Audi»; без моделей — магазин Audi (підтверджено власником 2026-10-01).
-const isAudiPart = (product: ProductJsonLdSource) => {
-  const names = (product.models ?? []).map((item) => item.model?.name).filter((name): name is string => Boolean(name));
-  return names.length === 0 || names.some(isAudiModel);
-};
-
 /**
  * schema.org Product для пошуковиків. Ціна в базі зберігається в USD.
  * «Договірна» (0) — null: без ціни, відгуків і рейтингу Google вважає розмітку товару недійсною.
@@ -57,7 +51,7 @@ export function buildProductJsonLd(product: ProductJsonLdSource, usdToUahRate: n
     "@type": "Product",
     name: product.title,
     description: product.description || product.title,
-    ...(isAudiPart(product) && { brand: { "@type": "Brand", name: "Audi" } }),
+    ...(isAudiPart(product.models) && { brand: { "@type": "Brand", name: "Audi" } }),
     ...(product.catalog_number && { mpn: product.catalog_number }),
     ...(product.article && { sku: product.article }),
     ...(images.length > 0 && { image: images }),
