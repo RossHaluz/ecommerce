@@ -26,6 +26,11 @@ const nextConfig = {
     ],
   },
 
+  // Адреса, яку знає Google Merchant Center, лишається тією самою; фід тепер у app/feeds/[file] (див. там чому).
+  async rewrites() {
+    return [{ source: "/google-merchant.xml", destination: "/feeds/google-merchant.xml" }];
+  },
+
   experimental: {
     scrollRestoration: true,
     // The profile photo goes through a server action; the default 1 MB refuses an ordinary phone photo.
