@@ -1,25 +1,42 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { SITEMAP_SECTIONS, isSitemapSection } from "./sitemap-sections";
+
+vi.mock("@/entities/product/model/product-image-url", () => ({
+  productImageUrl: (url?: string) => (url ? `https://api.audiparts.test/products/${url}` : null),
+}));
 
 const catalog = {
   categories: [{ id: "c1", category_name: "optyka", children: [{ id: "c2", category_name: "fary" }] }],
   products: [
-    { product_name: "fara-q7", categories: [{ categoryId: "c2" }], models: [{ model: { modelName: "q7-4m" } }] },
+    {
+      product_name: "fara-q7",
+      categories: [{ categoryId: "c2" }],
+      models: [{ model: { modelName: "q7-4m" } }],
+      images: [{ url: "8530-1.jpg" }, { url: "8530-2.jpg" }],
+    },
     { product_name: "bez-modeli", categories: [{ categoryId: "c2" }], models: [] },
   ],
 };
 
+const paths = (entries: { path: string }[]) => entries.map(({ path }) => path);
+
 describe("SITEMAP_SECTIONS", () => {
   it("pages: home, every category and subcategory, models that have products", () => {
-    expect(SITEMAP_SECTIONS.pages(catalog)).toEqual(["/", "/categories/optyka", "/categories/fary", "/q7-4m"]);
+    expect(paths(SITEMAP_SECTIONS.pages(catalog))).toEqual(["/", "/categories/optyka", "/categories/fary", "/q7-4m"]);
   });
 
   it("category-models: only pairs with a product", () => {
-    expect(SITEMAP_SECTIONS["category-models"](catalog)).toEqual(["/categories/fary/q7-4m"]);
+    expect(paths(SITEMAP_SECTIONS["category-models"](catalog))).toEqual(["/categories/fary/q7-4m"]);
   });
 
-  it("products: every product", () => {
-    expect(SITEMAP_SECTIONS.products(catalog)).toEqual(["/product/fara-q7", "/product/bez-modeli"]);
+  it("products: every product, with its photos for Google Images", () => {
+    expect(SITEMAP_SECTIONS.products(catalog)).toEqual([
+      {
+        path: "/product/fara-q7",
+        images: ["https://api.audiparts.test/products/8530-1.jpg", "https://api.audiparts.test/products/8530-2.jpg"],
+      },
+      { path: "/product/bez-modeli", images: [] },
+    ]);
   });
 });
 
