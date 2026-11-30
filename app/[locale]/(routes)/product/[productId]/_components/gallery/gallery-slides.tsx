@@ -16,6 +16,10 @@ interface GallerySlidesProps {
 /** Фото 4:3, гортаються пальцем. Нативна прокрутка замість Swiper: без JS-вимірів при завантаженні (TBT, LCP). */
 export const GallerySlides = ({ images, alt, scrollerRef, onScroll, onOpen }: GallerySlidesProps) => {
   const t = useTranslations("a11y");
+  const tProduct = useTranslations("product");
+  // Сім фото з однаковим alt Google вважає одним — номер робить кожне окремим.
+  const altOf = (index: number) =>
+    images.length > 1 ? tProduct("photoAlt", { alt, number: index + 1, total: images.length }) : alt;
 
   return (
     <div
@@ -33,7 +37,7 @@ export const GallerySlides = ({ images, alt, scrollerRef, onScroll, onOpen }: Ga
         >
           <Image
             src={productImageUrl(image.url) ?? ""}
-            alt={alt}
+            alt={altOf(index)}
             fill
             sizes="(max-width: 1023px) 100vw, 50vw"
             className="object-cover"

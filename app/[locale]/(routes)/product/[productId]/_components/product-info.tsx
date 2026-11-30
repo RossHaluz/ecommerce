@@ -9,6 +9,7 @@ import { FitHelpCard } from "./help/fit-help-card";
 import { StickyBuyBar } from "./buy-box/sticky-buy-bar";
 import type { Product } from "@/lib/types";
 import type { ProductPassport } from "@/entities/product/model/product-passport";
+import { productImageAlt } from "@/entities/product/model/product-image-alt";
 
 interface ProductInfoProps {
   initialData: Product;
@@ -32,7 +33,7 @@ const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternati
   <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-6">
     <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
       <div className={`order-1 ${SLOT}`}>
-        <ProductGallery images={initialData.images} title={initialData.title} />
+        <ProductGallery images={initialData.images} alt={productImageAlt(initialData)} />
       </div>
       <div className={`order-3 ${SLOT}`}>
         <CompatibilityCard models={initialData.models ?? []} catalogNumber={initialData.catalog_number} />

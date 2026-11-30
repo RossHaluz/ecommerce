@@ -115,6 +115,7 @@
     "modelSingular": "Model:",
     "modelPlural": "Modele:",
     "imageAlt": "Zdjęcie produktu",
+    "photoAlt": "{alt} — zdjęcie {number} z {total}",
     "description": "Opis",
     "negotiablePriceNote": "Cenę tego produktu skonsultuj z menedżerem.",
     "sold": "Sprzedane",
