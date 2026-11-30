@@ -41,7 +41,7 @@ export const ModelListing = async ({ locale, modelName, page = 1 }: ModelListing
   const faq = page === 1 && first.products.length ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
 
   return (
-    <MainSection title={seo.h1}>
+    <MainSection title={seo.h1} page={page}>
       {first.products.length ? (
         <Products
           products={first.products}

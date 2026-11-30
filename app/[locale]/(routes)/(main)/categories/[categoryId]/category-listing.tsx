@@ -41,7 +41,7 @@ export const CategoryListing = async ({ locale, categoryId, page = 1 }: Category
   const faq = isFirstPage ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
 
   return (
-    <MainSection title={seo.h1}>
+    <MainSection title={seo.h1} page={page}>
       {first.products.length ? (
         <Products
           key={categoryId}

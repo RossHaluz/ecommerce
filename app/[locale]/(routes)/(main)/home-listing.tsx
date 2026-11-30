@@ -32,7 +32,7 @@ export const HomeListing = async ({ locale, page = 1 }: { locale: string; page?:
   }
 
   return (
-    <MainSection title={seo.h1}>
+    <MainSection title={seo.h1} page={page}>
       <Products products={first.products} page={first.page} totalPages={first.totalPages} renderedFor={{ page }} />
       {/* Посилання, текст і FAQ — лише на першій сторінці: на сторінках 2+ вони були б дублями. */}
       {page === 1 && (
