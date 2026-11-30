@@ -25,6 +25,27 @@ describe("buildBreadcrumbTrail", () => {
     ]);
   });
 
+  describe("on page 2+ of a list", () => {
+    const pageLabel = (page: number) => `Сторінка ${page}`;
+
+    it("links the list to its first page and ends on the page number, never «Паге › 2»", () => {
+      expect(buildBreadcrumbTrail({ path: "/categories/optyka/audi-q7/page/3", pageLabel })).toEqual([
+        { label: "Оптика", href: "/categories/optyka" },
+        { label: latinToCyrillic("audi-q7"), href: "/categories/optyka/audi-q7" },
+        { label: "Сторінка 3", href: null },
+      ]);
+    });
+
+    it("shows only the page number on the home list, with the locale kept out", () => {
+      expect(buildBreadcrumbTrail({ path: "/page/2", pageLabel })).toEqual([{ label: "Сторінка 2", href: null }]);
+      expect(buildBreadcrumbTrail({ path: "/pl/page/2", locale: "pl", pageLabel })).toEqual([{ label: "Сторінка 2", href: null }]);
+    });
+
+    it("drops the page segments even without a label", () => {
+      expect(buildBreadcrumbTrail({ path: "/q7-4m/page/2" })).toEqual([{ label: latinToCyrillic("q7-4m"), href: null }]);
+    });
+  });
+
   it("returns nothing for the home page", () => {
     expect(buildBreadcrumbTrail({ path: "/" })).toEqual([]);
     expect(buildBreadcrumbTrail({ path: "/pl", locale: "pl" })).toEqual([]);

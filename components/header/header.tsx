@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 // next-intl: шлях без префікса мови — головна завжди «/», і на /pl теж.
 import { usePathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { listBasePath } from "@/features/catalog/lib/list-page-path";
 import { SearchBox } from "@/features/search";
 import SearchByVinCode from "@/components/search-by-vin-code/search-by-vin-code";
 import HeaderLogoLink from "./header-logo-link";
@@ -24,7 +25,8 @@ const Header = () => {
   // Сторінки списків: під шапкою прилипає панель моделі й фільтрів, тож шапка мусить триматися теж.
   const shouldBeFixed =
     pathname.includes("/categories") || pathname.startsWith("/search") || Boolean(params?.modelName);
-  const homePage = pathname === "/";
+  // /page/2… — той самий список головної: без прилиплої шапки панель фільтрів висіла посеред екрана.
+  const homePage = listBasePath(pathname) === "/";
   // На картці товару VIN є в блоці «Підходить до», а плаваюча кнопка на телефоні закривала «Купити».
   const isProductPage = pathname.includes("/product/");
 

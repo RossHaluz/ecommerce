@@ -6,6 +6,7 @@ import { ListToolbar } from "@/features/catalog/components/list-toolbar/list-too
 
 interface MainSectionProps {
   title: string;
+  page?: number;
   children: ReactNode;
   shouldBeCategories?: boolean;
   shouldBeModels?: boolean;
@@ -15,9 +16,9 @@ interface MainSectionProps {
  * Каркас сторінки списку, як у великих каталогах: панель моделі й фільтрів — на всю ширину й прилипає
  * під шапкою; категорії збоку прилипають під нею й гортаються своїм скролом, не відпускаючи товари.
  */
-const MainSection: FC<MainSectionProps> = ({ children, title, shouldBeCategories = true, shouldBeModels = true }) => (
+const MainSection: FC<MainSectionProps> = ({ children, title, page, shouldBeCategories = true, shouldBeModels = true }) => (
   <section className="container mb-6 mt-3 flex flex-col gap-3">
-    <ListHeading title={title} />
+    <ListHeading title={title} page={page} />
     <ListToolbar withModel={shouldBeModels} withCategories={shouldBeCategories} />
     <div className={cn("grid items-start gap-6", shouldBeCategories && "lg:grid-cols-[272px_minmax(0,1fr)]")}>
       {shouldBeCategories && (

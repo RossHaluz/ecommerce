@@ -19,7 +19,12 @@ const BreadcrumbsView: FC<{ searchValue?: string | null }> = ({ searchValue }) =
   const locale = useParams()?.locale as string | undefined;
   const t = useTranslations("nav");
 
-  const trail: Crumb[] = buildBreadcrumbTrail({ path: pathname, locale, searchValue });
+  const trail: Crumb[] = buildBreadcrumbTrail({
+    path: pathname,
+    locale,
+    searchValue,
+    pageLabel: (page) => t("page", { page }),
+  });
 
   return (
     <Breadcrumb className={cn({ hidden: pathname === "/" })}>

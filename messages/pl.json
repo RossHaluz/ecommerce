@@ -72,6 +72,7 @@
   },
   "nav": {
     "home": "Strona główna",
+    "page": "Strona {page}",
     "catalog": "Katalog",
     "catalogProducts": "Katalog produktów",
     "categories": "Kategorie",
