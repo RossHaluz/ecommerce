@@ -10,6 +10,8 @@ describe("gtag", () => {
     vi.resetModules();
     appended.length = 0;
     vi.stubGlobal("window", {});
+    // Node 18 не має глобального navigator — без нього тести падали, а не перевіряли.
+    vi.stubGlobal("navigator", { webdriver: false });
     vi.stubGlobal("document", {
       createElement: () => ({}),
       head: { appendChild: (el: { src: string; async: boolean }) => appended.push(el) },
