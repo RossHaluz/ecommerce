@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { loadAnalytics } from "@/lib/analytics/gtag";
+import { loadClarity } from "@/lib/analytics/clarity";
 
 const FIRST_INTERACTION_EVENTS = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
 
@@ -15,6 +16,7 @@ export const AnalyticsOnFirstInteraction = () => {
     const start = () => {
       FIRST_INTERACTION_EVENTS.forEach((event) => window.removeEventListener(event, start, true));
       loadAnalytics();
+      loadClarity();
     };
     FIRST_INTERACTION_EVENTS.forEach((event) =>
       window.addEventListener(event, start, { capture: true, passive: true })
