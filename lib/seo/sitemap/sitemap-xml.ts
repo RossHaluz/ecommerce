@@ -3,10 +3,23 @@ const escapeXml = (text: string) =>
 
 const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>';
 const NAMESPACE = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
+const IMAGE_NAMESPACE = 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"';
 
-/** Один sitemap: адреси сторінок одного типу. */
-export const buildUrlsetXml = (urls: string[]) =>
-  `${XML_HEAD}<urlset ${NAMESPACE}>${urls.map((url) => `<url><loc>${escapeXml(url)}</loc></url>`).join("")}</urlset>`;
+export interface UrlsetEntry {
+  loc: string;
+  images?: string[];
+}
+
+const imageTags = (images: string[] = []) =>
+  images.map((image) => `<image:image><image:loc>${escapeXml(image)}</image:loc></image:image>`).join("");
+
+/** Один sitemap: адреси сторінок одного типу, з фото там, де вони є (простір image — лише тоді). */
+export const buildUrlsetXml = (entries: UrlsetEntry[]) => {
+  const withImages = entries.some((entry) => entry.images?.length);
+  const namespaces = withImages ? `${NAMESPACE} ${IMAGE_NAMESPACE}` : NAMESPACE;
+  const urls = entries.map(({ loc, images }) => `<url><loc>${escapeXml(loc)}</loc>${imageTags(images)}</url>`).join("");
+  return `${XML_HEAD}<urlset ${namespaces}>${urls}</urlset>`;
+};
 
 /** Індекс: перелік sitemap, які Google читає за однією адресою /sitemap.xml. */
 export const buildSitemapIndexXml = (sitemapUrls: string[]) =>

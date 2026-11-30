@@ -13,6 +13,7 @@ export async function GET(_request: Request, { params }: { params: { file: strin
   const section = params.file.replace(/\.xml$/, "");
   if (!params.file.endsWith(".xml") || !isSitemapSection(section)) notFound();
 
-  const paths = SITEMAP_SECTIONS[section](await loadSitemapCatalog());
-  return new Response(buildUrlsetXml(paths.map((path) => `${SITE_URL}${path === "/" ? "" : path}`)), { headers: XML_HEADERS });
+  const entries = SITEMAP_SECTIONS[section](await loadSitemapCatalog());
+  const urlset = entries.map(({ path, images }) => ({ loc: `${SITE_URL}${path === "/" ? "" : path}`, images }));
+  return new Response(buildUrlsetXml(urlset), { headers: XML_HEADERS });
 }
