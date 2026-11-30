@@ -45,11 +45,20 @@ describe("buildProductMeta", () => {
     );
   });
 
-  it("keeps a sold part out of the index and says it is sold", () => {
+  it("keeps a part sold long ago (or undated) out of the index and says it is sold", () => {
     const meta = buildProductMeta({ ...product, isArchived: true });
     expect(meta.robots).toEqual({ index: false, follow: true });
     expect(meta.description).toContain("Продано");
     expect(buildProductMeta(product)).not.toHaveProperty("robots");
+  });
+
+  it("keeps a part sold within 60 days in the index, still saying it is sold", () => {
+    const meta = buildProductMeta(
+      { ...product, isArchived: true, archivedAt: "2026-11-20T10:00:00Z" },
+      new Date("2026-11-30T10:00:00Z"),
+    );
+    expect(meta).not.toHaveProperty("robots");
+    expect(meta.description).toContain("Продано");
   });
 
   it("does not call another brand Audi", () => {

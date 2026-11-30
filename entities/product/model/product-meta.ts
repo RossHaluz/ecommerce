@@ -1,13 +1,13 @@
 import { formatModelName } from "@/lib/seo/format-model-name";
 import { isAudiModel } from "@/lib/seo/model-brand";
 import { isInStock } from "./is-in-stock";
+import { hideSoldPageFromGoogle, type SoldPageSource } from "./sold-page-indexing";
 
-export interface ProductMetaSource {
+export interface ProductMetaSource extends SoldPageSource {
   title: string;
   catalog_number?: string | null;
   quantity: number;
   models?: { model?: { name?: string } | null }[];
-  isArchived?: boolean;
 }
 
 /** Більше двох моделей роздуває заголовок, а Google однаково його обріже. */
@@ -35,15 +35,15 @@ const forModels = (names: string[]) => {
  * OE-номер іде першим: за ним шукають найчастіше, а кінець довгого
  * заголовка Google обрізає.
  */
-export function buildProductMeta(product: ProductMetaSource) {
+export function buildProductMeta(product: ProductMetaSource, now: Date = new Date()) {
   const name = tidy(product.title);
   const oe = tidy(product.catalog_number ?? "");
   const models = modelNames(product);
   const stock = product.isArchived ? "Продано" : isInStock(product.quantity) ? "В наявності" : "Під замовлення";
 
   return {
-    // Продану сторінку лишаємо для старих посилань, але з пошуковика її прибираємо.
-    ...(product.isArchived && { robots: { index: false, follow: true } }),
+    // Продану сторінку 60 днів лишаємо в пошуку (позиції + схожі в наявності), далі — лише для старих посилань.
+    ...(hideSoldPageFromGoogle(product, now) && { robots: { index: false, follow: true } }),
     title: `${oe ? `${oe} — ` : ""}${capitalize(name)} ${forModels(models.slice(0, MAX_TITLE_MODELS))} | Audiparts`,
     description: `Купити ${name}${oe ? ` ${oe}` : ""} для ${forModels(models)}. ${stock}. Оригінальна запчастина, доставка Новою поштою по всій Україні за 2–3 дні.`,
   };
