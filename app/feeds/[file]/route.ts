@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { getAllProducts, getCategories } from "@/actions/get-data";
 import type { PassportTranslate } from "@/entities/product/model/product-passport";
@@ -7,9 +8,18 @@ import { categoryPaths } from "@/entities/product/model/merchant-product-type";
 import { buildMerchantFeedXml } from "@/lib/seo/merchant-feed-xml";
 import { SITE_URL } from "@/lib/seo/site-url";
 
+// Фід Google Merchant (/google-merchant.xml переписується сюди в next.config). Сегмент з параметром і без
+// generateStaticParams — щоб фід складався при першому зверненні, а не під час збірки (повний каталог на збірці
+// разом з рештою сторінок на секунди позбавляв API бази), і далі годину жив у кеші.
 export const revalidate = 3600;
+// Без цього маршрут з параметром рендериться на кожен запит — і кожен тягне повний каталог.
+export const dynamic = "force-static";
 
-export async function GET() {
+const MERCHANT_FEED = "google-merchant.xml";
+
+export async function GET(_request: Request, { params }: { params: { file: string } }) {
+  if (params.file !== MERCHANT_FEED) notFound();
+
   const [data, rate, categories, passportT] = await Promise.all([
     getAllProducts({ pageSize: 10000 }),
     fetchShopRate(),
