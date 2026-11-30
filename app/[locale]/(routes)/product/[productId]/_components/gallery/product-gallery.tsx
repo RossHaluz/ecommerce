@@ -12,16 +12,17 @@ import { slideIndexAt } from "./slide-index";
 
 interface ProductGalleryProps {
   images: { id: string; url: string }[];
-  title?: string;
+  /** Опис деталі для фото (productImageAlt); кожен слайд додає свій номер. */
+  alt?: string;
 }
 
 /** Фото 4:3 на всю ширину картки, лічильник, мініатюри; тап — повноекранний перегляд. */
-export const ProductGallery = ({ images, title }: ProductGalleryProps) => {
+export const ProductGallery = ({ images, alt: partAlt }: ProductGalleryProps) => {
   const t = useTranslations("product");
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [fullscreenFrom, setFullscreenFrom] = useState<number | null>(null);
-  const alt = title || t("imageAlt");
+  const alt = partAlt || t("imageAlt");
 
   if (!images?.length) {
     return (

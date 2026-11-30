@@ -115,6 +115,7 @@
     "modelSingular": "Модель:",
     "modelPlural": "Моделі:",
     "imageAlt": "Фото товару",
+    "photoAlt": "{alt} — фото {number} з {total}",
     "description": "Опис",
     "negotiablePriceNote": "Ціну до даного товару уточнюйте у менеджера.",
     "sold": "Продано",

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import ImageNotFound from "/public/images/image-not-found.jpg";
 import { productImageUrl } from "@/entities/product/model/product-image-url";
+import { productImageAlt } from "@/entities/product/model/product-image-alt";
 import { FavoriteButton } from "@/features/favorites";
 import { TitleBadges } from "@/entities/product/ui/title-badges";
 import type { Product } from "@/lib/types";
@@ -34,7 +35,7 @@ export const ProductCardImage = ({ item, href, index, prefetch, isList }: Produc
         {loading && <div className="absolute inset-0 animate-pulse bg-[#E4E4E4]" />}
         <Image
           src={productImageUrl(item.images?.[0]?.url) ?? ImageNotFound}
-          alt={item.title || t("imageAlt")}
+          alt={item.title ? productImageAlt(item) : t("imageAlt")}
           fill
           // Реальна ширина фото, а не колонки — інакше телефон тягне вдвічі більше пікселів.
           sizes={isList ? "(max-width: 767px) 40vw, 30vw" : "(max-width: 1279px) 46vw, (max-width: 1599px) 26vw, 20vw"}
