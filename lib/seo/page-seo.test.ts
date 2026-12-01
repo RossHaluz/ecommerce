@@ -44,12 +44,13 @@ describe("getPageSeo", () => {
 });
 
 describe("buildPageMetadata", () => {
-  it("кладе ті самі заголовок і опис у метадані й openGraph, з адресою сторінки", async () => {
+  // Картку посилання (openGraph) будує withSocialPreview уже з остаточного заголовка — тут її немає.
+  it("кладе ті самі заголовок і опис у метадані, з адресою сторінки", async () => {
     const meta = await buildPageMetadata("uk", "catalog", "/categories");
     const seo = await getPageSeo("uk", "catalog");
 
     expect(meta.title).toBe(seo.title);
-    expect(meta.openGraph).toEqual({ title: seo.title, description: seo.description });
+    expect(meta.description).toBe(seo.description);
     expect(String(meta.alternates?.canonical)).toContain("/categories");
   });
 });

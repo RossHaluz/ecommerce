@@ -23,13 +23,14 @@ describe("withPageNumber", () => {
 });
 
 describe("forListPage", () => {
-  const meta = { title: "Запчастини Audi Q8 (2018–2023) — купити, ціна | Audiparts", openGraph: { title: "x", description: "y" } };
+  const meta = { title: "Запчастини Audi Q8 (2018–2023) — купити, ціна | Audiparts", description: "y" };
 
-  it("numbers the title and the social preview of page 2 onwards", async () => {
+  // The social preview is built afterwards from this title (withSocialPreview), so it is numbered too.
+  it("numbers the title of page 2 onwards", async () => {
     const paged = await forListPage(meta, "uk", 2);
 
     expect(paged.title).toBe("Запчастини Audi Q8 (2018–2023) — купити, ціна — сторінка 2 | Audiparts");
-    expect(paged.openGraph).toEqual({ title: paged.title, description: "y" });
+    expect(paged.description).toBe("y");
   });
 
   it("leaves the first page as it is", async () => {

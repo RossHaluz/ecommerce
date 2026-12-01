@@ -6,6 +6,8 @@ import { notFoundOn404 } from "@/lib/api/not-found-on-404";
 import { listPagePath } from "@/features/catalog/lib/list-page-path";
 import { requirePageInRange } from "@/features/catalog/server/list-page";
 import { forListPage } from "@/lib/seo/list-page-metadata";
+import { withSocialPreview } from "@/lib/seo/social-preview";
+import { firstProductPreviewImage } from "@/entities/product/model/product-preview-image";
 import { getModelSeo } from "./model-seo";
 
 interface ModelMetadataParams {
@@ -34,5 +36,6 @@ export async function modelMetadata({ locale, modelName, page = 1 }: ModelMetada
     modelName: model.name,
     productCount: products.meta?.totalProducts ?? products.products.length,
   });
-  return forListPage({ alternates, title: seo.title, description: seo.description }, locale, page);
+  const meta = await forListPage({ alternates, title: seo.title, description: seo.description }, locale, page);
+  return withSocialPreview(meta, locale, firstProductPreviewImage(products.products));
 }

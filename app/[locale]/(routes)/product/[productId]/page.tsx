@@ -16,6 +16,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { buildProductJsonLd } from "@/entities/product/model/product-json-ld";
 import { buildProductPassport, passportText, type PassportTranslate } from "@/entities/product/model/product-passport";
 import { buildProductMeta } from "@/entities/product/model/product-meta";
+import { productPreviewImage } from "@/entities/product/model/product-preview-image";
+import { withSocialPreview } from "@/lib/seo/social-preview";
 import { buildProductHeading } from "@/entities/product/model/product-heading";
 import { buildProductBreadcrumbs } from "@/entities/product/model/product-breadcrumbs";
 import { toProductCard } from "@/entities/product/model/product-card";
@@ -39,10 +41,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { productId } = params;
   const { product } = await loadProduct(productId, params.locale);
 
-  return {
-    alternates: buildAlternates(`/product/${productId}`, params.locale),
-    ...buildProductMeta(product),
-  };
+  return withSocialPreview(
+    { alternates: buildAlternates(`/product/${productId}`, params.locale), ...buildProductMeta(product) },
+    params.locale,
+    productPreviewImage(product),
+  );
 }
 
 const ProductPage = async ({ params }: ProductPageProps) => {

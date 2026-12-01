@@ -11,6 +11,5 @@ export const withPageNumber = (title: string, label: string) => {
 export async function forListPage(meta: Metadata, locale: string, page: number): Promise<Metadata> {
   if (page <= 1 || typeof meta.title !== "string") return meta;
   const t = await getTranslations({ locale, namespace: "seo" });
-  const title = withPageNumber(meta.title, t("pageNumber", { page }));
-  return { ...meta, title, ...(meta.openGraph && { openGraph: { ...meta.openGraph, title } }) };
+  return { ...meta, title: withPageNumber(meta.title, t("pageNumber", { page })) };
 }
