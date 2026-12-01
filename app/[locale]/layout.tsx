@@ -28,6 +28,7 @@ import { prefetchCatalog } from "@/features/catalog/prefetch-catalog";
 import { fetchShopRate } from "@/lib/api/exchange-rate";
 import { ExchangeRateProvider } from "@/components/providers/exchange-rate-provider";
 import { SITE_URL } from "@/lib/seo/site-url";
+import { withSocialPreview } from "@/lib/seo/social-preview";
 import {
   DEFAULT_LOCALE,
   LOCALES,
@@ -57,22 +58,17 @@ export async function generateMetadata({
   const locale = isLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
   const t = await getTranslations({ locale, namespace: "meta" });
 
-  return {
-    metadataBase: new URL(SITE_URL),
-    title: t("defaultTitle"),
-    description: t("defaultDescription"),
-    // canonical/hreflang/og:url — лише в сторінках (buildAlternates): layout не
-    // знає шляху, і раніше всі сторінки оголошували себе копією головної.
-    icons: { icon: "/favicon.ico" },
-    openGraph: {
-      type: "website",
-      siteName: t("siteName"),
+  // canonical/hreflang/og:url — лише в сторінках (buildAlternates): layout не
+  // знає шляху, і раніше всі сторінки оголошували себе копією головної.
+  return withSocialPreview(
+    {
+      metadataBase: new URL(SITE_URL),
       title: t("defaultTitle"),
       description: t("defaultDescription"),
-      locale: LOCALE_HTML_LANG[locale].replace("-", "_"),
+      icons: { icon: "/favicon.ico" },
     },
-    twitter: { card: "summary_large_image" },
-  };
+    locale,
+  );
 }
 
 const LocaleLayout = async ({

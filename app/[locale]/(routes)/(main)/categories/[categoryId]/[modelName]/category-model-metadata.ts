@@ -4,6 +4,8 @@ import { buildAlternates } from "@/lib/seo/alternates";
 import { listPagePath } from "@/features/catalog/lib/list-page-path";
 import { requirePageInRange } from "@/features/catalog/server/list-page";
 import { forListPage } from "@/lib/seo/list-page-metadata";
+import { withSocialPreview } from "@/lib/seo/social-preview";
+import { firstProductPreviewImage } from "@/entities/product/model/product-preview-image";
 import { getCategoryModelSeo } from "./category-model-seo";
 
 interface CategoryModelParams {
@@ -32,5 +34,6 @@ export async function categoryModelMetadata({ locale, categoryId, modelName, pag
     modelName: model.name,
     productCount: category.meta?.totalItem ?? category.products.length,
   });
-  return forListPage({ alternates, title: seo.title, description: seo.description }, locale, page);
+  const meta = await forListPage({ alternates, title: seo.title, description: seo.description }, locale, page);
+  return withSocialPreview(meta, locale, firstProductPreviewImage(category.products));
 }

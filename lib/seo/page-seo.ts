@@ -18,5 +18,5 @@ export async function getPageSeo(locale: string, page: SeoPage) {
 
 export async function buildPageMetadata(locale: string, page: SeoPage, path: string): Promise<Metadata> {
   const { title, description } = await getPageSeo(locale, page);
-  return { title, description, openGraph: { title, description }, alternates: buildAlternates(path, locale) };
+  return { title, description, alternates: buildAlternates(path, locale) };
 }
