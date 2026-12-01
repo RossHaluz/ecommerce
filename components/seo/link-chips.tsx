@@ -16,7 +16,8 @@ export const LinkChips = ({ title, links }: { title: string; links: LinkChip[] }
             <Link
               href={href}
               prefetch={false}
-              className="inline-flex min-h-[32px] items-center rounded-[5px] bg-[#FFFDFD] px-3 text-sm text-[#484848] hover:text-[#c0092a]"
+              // 44px на телефоні: Clarity показав дотики між 32-піксельними чипами, що нічого не відкривали.
+              className="inline-flex min-h-11 items-center rounded-[5px] border border-[#E2E2E2] bg-[#FFFDFD] px-3.5 text-sm text-[#484848] hover:border-[#c0092a] hover:text-[#c0092a] lg:min-h-9"
             >
               {label}
             </Link>
