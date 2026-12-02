@@ -11,7 +11,6 @@ const order: StoredOrder = {
   address: "",
   postService: "novaPoshta",
   paymentMethod: "cashOnDelivary",
-  orderType: "RETAIL",
 };
 
 describe("toSuccessView", () => {
@@ -37,15 +36,6 @@ describe("toSuccessView", () => {
     const view = toSuccessView({ ...order, postService: "pickup", city: "", separation: "" });
     expect(view.nextSteps).toEqual(["call", "pickup"]);
     expect(view.deliveryPlace).toBe("");
-  });
-
-  it("дропшипер: отримувач — його клієнт", () => {
-    const view = toSuccessView({
-      ...order,
-      orderType: "DROPSHIP",
-      dropshipDetails: { clientFirstName: "Ірина", clientLastName: "Бойко", clientPhone: "+380 501 11 22 33" },
-    });
-    expect(view.recipient).toEqual({ name: "Ірина Бойко", phone: "+380 50 ••• •• 33" });
   });
 
   it("старий спосіб оплати (monobank) не показуємо як наш варіант", () => {

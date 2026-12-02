@@ -18,7 +18,7 @@ const addressFor = ({ deliveryMethod, city, ref_city, separation, ref_separation
 };
 
 /** Тіло POST /order/:store/create — ті самі поля, що слала стара форма; контракт бекенду не змінюємо. */
-export const buildOrderPayload = (values: CheckoutValues, items: CartLine[], isDrop: boolean) => ({
+export const buildOrderPayload = (values: CheckoutValues, items: CartLine[]) => ({
   postService: toPostService(values.deliveryMethod),
   paymentMethod: values.paymentMethod,
   firstName: values.firstName.trim(),
@@ -27,11 +27,6 @@ export const buildOrderPayload = (values: CheckoutValues, items: CartLine[], isD
   email: values.email.trim(),
   comment: values.comment.trim(),
   ...addressFor(values),
-  ...(isDrop && {
-    clientFirstName: values.clientFirstName.trim(),
-    clientLastName: values.clientLastName.trim(),
-    clientPhone: values.clientPhone,
-  }),
   products: items.map((item) => ({
     productId: item.id,
     quantity: item.quantity,

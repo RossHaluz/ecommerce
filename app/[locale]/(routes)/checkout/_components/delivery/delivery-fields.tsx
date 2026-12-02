@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { DeliveryMethod } from "@/entities/order/model/order-options";
+import type { CheckoutDeliveryMethod } from "@/entities/order/model/order-options";
 import { TextField } from "../fields/text-field";
 import { NpCityInput } from "./np-city-input";
 import { NpWarehouseInput } from "./np-warehouse-input";
@@ -27,26 +27,14 @@ const CourierFields = () => {
   );
 };
 
-// Перевізник не з довідника Нової пошти — назви вводять вручну.
-const TransporterFields = () => {
-  const t = useTranslations("checkout");
-  return (
-    <TwoColumns>
-      <TextField name="city" label={t("city")} required autoComplete="address-level2" />
-      <TextField name="separation" label={t("transporterBranch")} optionalNote={t("optional")} />
-    </TwoColumns>
-  );
-};
-
 /** Самовивіз: адресу магазину вже видно в описі варіанта. */
-const FIELDS: Record<DeliveryMethod, (() => JSX.Element) | null> = {
+const FIELDS: Record<CheckoutDeliveryMethod, (() => JSX.Element) | null> = {
   warehouse: WarehouseFields,
   courier: CourierFields,
-  transporter: TransporterFields,
   pickup: null,
 };
 
-export const DeliveryFields = ({ method }: { method: DeliveryMethod }) => {
+export const DeliveryFields = ({ method }: { method: CheckoutDeliveryMethod }) => {
   const Fields = FIELDS[method];
   return Fields ? <Fields /> : null;
 };

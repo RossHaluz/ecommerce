@@ -442,8 +442,6 @@
     "loginCta": "Увійти",
     "loginNote": "— дані підставимо",
     "stepContacts": "Ваші контакти",
-    "stepDropshipper": "Ваші дані дропшипера",
-    "stepRecipient": "Отримувач посилки",
     "stepDelivery": "Доставка",
     "stepPayment": "Оплата",
     "phone": "Телефон",
@@ -454,7 +452,6 @@
     "warehouse": "Відділення або поштомат",
     "address": "Адреса",
     "addressPlaceholder": "Вулиця, будинок, квартира",
-    "transporterBranch": "Відділення перевізника",
     "delivery": {
       "warehouse": {
         "title": "Нова пошта — відділення або поштомат",

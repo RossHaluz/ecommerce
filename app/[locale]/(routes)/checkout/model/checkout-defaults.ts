@@ -6,10 +6,7 @@ export interface CheckoutUser {
   lastName?: string;
   phoneNumber?: string;
   email?: string;
-  type?: string;
 }
-
-export const isDropshipper = (user: CheckoutUser | null | undefined) => user?.type === "drop";
 
 /** Залогіненому — його дані з профілю; доставка на відділення й оплата при отриманні — найчастіший вибір. */
 export const checkoutDefaults = (user: CheckoutUser | null | undefined): CheckoutValues => ({
@@ -25,7 +22,4 @@ export const checkoutDefaults = (user: CheckoutUser | null | undefined): Checkou
   ref_separation: "",
   address: "",
   comment: "",
-  clientFirstName: "",
-  clientLastName: "",
-  clientPhone: "",
 });

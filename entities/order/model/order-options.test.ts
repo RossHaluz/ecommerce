@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DELIVERY_METHODS, deliveryMethodOf, deliveryMethodsFor, isPaymentMethod, toPostService } from "./order-options";
+import { CHECKOUT_DELIVERY_METHODS, DELIVERY_METHODS, deliveryMethodOf, isPaymentMethod, toPostService } from "./order-options";
 
 describe("order-options", () => {
   it("відділення й кур'єр для бекенду — обидва novaPoshta", () => {
@@ -22,9 +22,9 @@ describe("order-options", () => {
     }
   });
 
-  it("перевізник — лише дропшиперам", () => {
-    expect(deliveryMethodsFor(false)).not.toContain("transporter");
-    expect(deliveryMethodsFor(true)).toContain("transporter");
+  it("на оформленні немає «Іншого перевізника» — він лишився лише в старих замовленнях", () => {
+    expect(CHECKOUT_DELIVERY_METHODS).not.toContain("transporter");
+    expect(deliveryMethodOf({ postService: "transporter" })).toBe("transporter");
   });
 
   it("невідомий спосіб оплати зі старих замовлень (напр. monobank) не видається за наш", () => {

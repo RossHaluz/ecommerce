@@ -13,14 +13,14 @@ import { buildOrderPayload } from "../model/build-order-payload";
 import type { CheckoutValues } from "../model/checkout-schema";
 
 /** Відправка → аналітика → чистий кошик → «Дякуємо». Кошик чистимо лише після підтвердженого замовлення. */
-export const usePlaceOrder = (items: OrderItem[], isDrop: boolean) => {
+export const usePlaceOrder = (items: OrderItem[]) => {
   const t = useTranslations("checkout");
   const dispatch = useDispatch();
   const router = useRouter();
 
   return async (values: CheckoutValues) => {
     try {
-      const order = await submitOrder(buildOrderPayload(values, items, isDrop), createOrder);
+      const order = await submitOrder(buildOrderPayload(values, items), createOrder);
       trackEvent("purchase", purchaseEvent(order.orderNumber, items, "checkout"));
       dispatch(setOrderDetails({ ...order, orderItems: items }));
       dispatch(cleareOrderItems());
