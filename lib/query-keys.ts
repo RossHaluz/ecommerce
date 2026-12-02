@@ -1,21 +1,19 @@
+import { LIST_QUERY_KEYS, type ListQuery } from "@/lib/api/list-query";
+
 export interface ProductListIdentity {
   categoryId?: string;
   modelId?: string;
-  searchParams: {
-    sortByPrice?: string;
-    stockStatus?: string;
-    searchValue?: string;
-  };
+  searchParams: ListQuery & { searchValue?: string };
 }
 
 export const queryKeys = {
+  // Кожен фільтр — у ключі: інакше новий фільтр показував би закешований список без нього.
   productList: ({ categoryId, modelId, searchParams }: ProductListIdentity) =>
     [
       "products",
       categoryId ?? null,
       modelId ?? null,
-      searchParams.sortByPrice ?? null,
-      searchParams.stockStatus ?? null,
+      ...LIST_QUERY_KEYS.map((key) => searchParams[key] ?? null),
       searchParams.searchValue ?? null,
     ] as const,
   categories: () => ["categories"] as const,

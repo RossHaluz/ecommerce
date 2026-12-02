@@ -1,16 +1,15 @@
 import { CACHE_TAGS, ENDPOINTS } from "./endpoints";
 import { request, orNull, STORE_ID, type RequestOptions } from "./http";
 import type { Category } from "@/lib/types";
+import { pickListQuery, type ListQuery } from "./list-query";
 
 export interface CategoryListParams {
   limit?: string;
 }
 
-export interface CategoryProductsParams {
+export interface CategoryProductsParams extends ListQuery {
   categorySlug: string;
   page?: string | number;
-  sortByPrice?: string;
-  stockStatus?: string;
   pageSize?: string | number;
   modelSlug?: string;
 }
@@ -28,20 +27,14 @@ export function fetchCategories(params: CategoryListParams = {}) {
 export const getCategories = (limit?: string) =>
   orNull("categories", fetchCategories({ limit }));
 
-export function fetchCategoryProducts({
-  categorySlug,
-  page = 1,
-  sortByPrice,
-  stockStatus,
-  pageSize = 50,
-  modelSlug,
-}: CategoryProductsParams) {
+export function fetchCategoryProducts(params: CategoryProductsParams) {
+  const { categorySlug, page = 1, pageSize = 50, modelSlug } = params;
   const path = modelSlug
     ? ENDPOINTS.categoryByModel(STORE_ID, categorySlug, modelSlug)
     : ENDPOINTS.categoryDetails(STORE_ID, categorySlug);
 
   const options: RequestOptions = {
-    params: { page, sortByPrice, stockStatus, pageSize },
+    params: { page, pageSize, ...pickListQuery(params) },
     revalidate: CATALOG_TTL,
     tags: [CACHE_TAGS.catalog, CACHE_TAGS.category(categorySlug)],
   };

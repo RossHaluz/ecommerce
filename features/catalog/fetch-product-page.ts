@@ -8,6 +8,7 @@ import {
 import type { Product } from "@/lib/types";
 import { toProductCard } from "@/entities/product/model/product-card";
 import type { ProductListIdentity } from "@/lib/query-keys";
+import { pickListQuery } from "@/lib/api/list-query";
 
 export interface ProductPage {
   products: Product[];
@@ -30,8 +31,8 @@ export async function fetchProductPage(
   { categoryId, modelId, searchParams }: ProductListSource,
   page: number
 ): Promise<ProductPage> {
-  const { sortByPrice, stockStatus, searchValue } = searchParams;
-  const common = { page: String(page), sortByPrice, stockStatus };
+  const { searchValue } = searchParams;
+  const common = { ...pickListQuery(searchParams), page: String(page) };
 
   if (categoryId && modelId) {
     return toProductPage(await getCategoryByModel({ ...common, categoryId, modelName: modelId, pageSize: "50" }), page);
