@@ -12,9 +12,10 @@ const catalog = {
       product_name: "fara-q7",
       categories: [{ categoryId: "c2" }],
       models: [{ model: { modelName: "q7-4m" } }],
+      updatedAt: "2026-11-23T09:10:08.613Z",
       images: [{ url: "8530-1.jpg" }, { url: "8530-2.jpg" }],
     },
-    { product_name: "bez-modeli", categories: [{ categoryId: "c2" }], models: [] },
+    { product_name: "bez-modeli", categories: [{ categoryId: "c2" }], models: [], updatedAt: "not a date" },
   ],
 };
 
@@ -29,13 +30,15 @@ describe("SITEMAP_SECTIONS", () => {
     expect(paths(SITEMAP_SECTIONS["category-models"](catalog))).toEqual(["/categories/fary/q7-4m"]);
   });
 
-  it("products: every product, with its photos for Google Images", () => {
+  it("products: every product, with the day it changed and its photos for Google Images", () => {
     expect(SITEMAP_SECTIONS.products(catalog)).toEqual([
       {
         path: "/product/fara-q7",
+        lastmod: "2026-11-23",
         images: ["https://api.audiparts.test/products/8530-1.jpg", "https://api.audiparts.test/products/8530-2.jpg"],
       },
-      { path: "/product/bez-modeli", images: [] },
+      // A broken date is left out: an invalid <lastmod> makes Google reject the whole file.
+      { path: "/product/bez-modeli", lastmod: undefined, images: [] },
     ]);
   });
 });

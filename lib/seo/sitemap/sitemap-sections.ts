@@ -9,14 +9,18 @@ export interface SitemapCategory {
 
 export interface SitemapCatalog {
   categories: SitemapCategory[];
-  products: (CatalogPlacement & { product_name: string; images?: { url: string }[] })[];
+  products: (CatalogPlacement & { product_name: string; updatedAt?: string; images?: { url: string }[] })[];
 }
 
-/** Одна сторінка в sitemap: шлях і, для товару, його фото — так Google знаходить їх для Картинок. */
+/** Одна сторінка в sitemap: шлях і, для товару, дата зміни й фото — так Google знаходить їх для Картинок. */
 export interface SitemapEntry {
   path: string;
+  lastmod?: string;
   images?: string[];
 }
+
+// Лише дата: точний час зайвий, а невалідне значення Google відкидає разом з усім файлом.
+const lastmodOf = (updatedAt?: string) => (updatedAt && /^\d{4}-\d{2}-\d{2}/.test(updatedAt) ? updatedAt.slice(0, 10) : undefined);
 
 const pathsOnly = (paths: string[]): SitemapEntry[] => paths.map((path) => ({ path }));
 
@@ -34,8 +38,9 @@ export const SITEMAP_SECTIONS = {
     ]),
   "category-models": ({ categories, products }: SitemapCatalog) => pathsOnly(categoryModelPaths(products, categories)),
   products: ({ products }: SitemapCatalog) =>
-    products.map(({ product_name, images }) => ({
+    products.map(({ product_name, updatedAt, images }) => ({
       path: `/product/${product_name}`,
+      lastmod: lastmodOf(updatedAt),
       images: (images ?? []).map((image) => productImageUrl(image.url)).filter((url): url is string => url !== null),
     })),
 } satisfies Record<string, (catalog: SitemapCatalog) => SitemapEntry[]>;

@@ -9,6 +9,12 @@ describe("buildUrlsetXml", () => {
     );
   });
 
+  it("tells Google the day a page changed, right after its address", () => {
+    expect(buildUrlsetXml([{ loc: "https://audiparts.test/product/fara", lastmod: "2026-11-23" }, { loc: "https://audiparts.test/b" }])).toContain(
+      "<url><loc>https://audiparts.test/product/fara</loc><lastmod>2026-11-23</lastmod></url><url><loc>https://audiparts.test/b</loc></url>",
+    );
+  });
+
   it("adds each page's photos in Google's image tags", () => {
     const xml = buildUrlsetXml([
       { loc: "https://audiparts.test/product/fara", images: ["https://api.test/products/1.jpg", "https://api.test/products/2.jpg"] },
