@@ -4,6 +4,8 @@ const post = vi.fn();
 vi.mock("@/lib/browser-client", () => ({ default: { post: (...args: unknown[]) => post(...args) } }));
 const trackEvent = vi.fn();
 vi.mock("@/lib/analytics/gtag", () => ({ trackEvent: (...args: unknown[]) => trackEvent(...args) }));
+const browserAdSource = vi.fn(() => null as string | null);
+vi.mock("@/lib/analytics/ad-visit", () => ({ browserAdSource: () => browserAdSource() }));
 vi.hoisted(() => {
   process.env.STORE_ID = "store-1";
 });
@@ -14,6 +16,17 @@ describe("submitLead", () => {
   beforeEach(() => {
     post.mockReset().mockResolvedValue({});
     trackEvent.mockReset();
+    browserAdSource.mockReset().mockReturnValue(null);
+  });
+
+  it("каже бекенду, що відвідувач прийшов із реклами Google, і мовчить, якщо ні", async () => {
+    browserAdSource.mockReturnValue("google-ads");
+    await submitLead({ phone: "+380 67 123 45 67" }, "call_me");
+    expect((post.mock.calls[0][1] as FormData).get("source")).toBe("google-ads");
+
+    browserAdSource.mockReturnValue(null);
+    await submitLead({ phone: "+380 67 123 45 67" }, "call_me");
+    expect((post.mock.calls[1][1] as FormData).get("source")).toBeNull();
   });
 
   // Регресія: після рефакторингу 2026-09-27 форми слали відносний /call-me/… на адресу сайту — 404.
