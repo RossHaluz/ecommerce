@@ -16,6 +16,6 @@ export async function GET(_request: Request, { params }: { params: { file: strin
   if (!params.file.endsWith(".xml") || !isSitemapSection(section)) notFound();
 
   const entries = SITEMAP_SECTIONS[section](await loadSitemapCatalog());
-  const urlset = entries.map(({ path, images }) => ({ loc: `${SITE_URL}${path === "/" ? "" : path}`, images }));
+  const urlset = entries.map(({ path, lastmod, images }) => ({ loc: `${SITE_URL}${path === "/" ? "" : path}`, lastmod, images }));
   return new Response(buildUrlsetXml(urlset), { headers: XML_HEADERS });
 }

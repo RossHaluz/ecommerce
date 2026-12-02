@@ -7,6 +7,8 @@ const IMAGE_NAMESPACE = 'xmlns:image="http://www.google.com/schemas/sitemap-imag
 
 export interface UrlsetEntry {
   loc: string;
+  /** YYYY-MM-DD — коли сторінка змінилась; Google першими перечитує змінені. */
+  lastmod?: string;
   images?: string[];
 }
 
@@ -17,7 +19,9 @@ const imageTags = (images: string[] = []) =>
 export const buildUrlsetXml = (entries: UrlsetEntry[]) => {
   const withImages = entries.some((entry) => entry.images?.length);
   const namespaces = withImages ? `${NAMESPACE} ${IMAGE_NAMESPACE}` : NAMESPACE;
-  const urls = entries.map(({ loc, images }) => `<url><loc>${escapeXml(loc)}</loc>${imageTags(images)}</url>`).join("");
+  const urls = entries
+    .map(({ loc, lastmod, images }) => `<url><loc>${escapeXml(loc)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}${imageTags(images)}</url>`)
+    .join("");
   return `${XML_HEAD}<urlset ${namespaces}>${urls}</urlset>`;
 };
 
