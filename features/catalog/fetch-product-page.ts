@@ -6,6 +6,7 @@ import {
   getSearchProducts,
 } from "@/actions/get-data";
 import type { Product } from "@/lib/types";
+import type { SearchFacet } from "@/features/search/model/types";
 import { toProductCard } from "@/entities/product/model/product-card";
 import type { ProductListIdentity } from "@/lib/query-keys";
 import { pickListQuery } from "@/lib/api/list-query";
@@ -14,6 +15,8 @@ export interface ProductPage {
   products: Product[];
   page: number;
   totalPages: number;
+  /** Ознаки для чипів над списком («Ліва 26»), пораховані по всіх товарах, а не по сторінці. */
+  facets?: SearchFacet[];
 }
 
 /** Те, що визначає ендпоінт списку — зрізи каталогу, а не довільні провайдери. */
@@ -24,6 +27,7 @@ export const toProductPage = (data: any, fallbackPage = 1): ProductPage => ({
   products: (data?.products ?? []).map(toProductCard),
   page: Number(data?.meta?.page ?? fallbackPage),
   totalPages: Number(data?.meta?.totalPages ?? fallbackPage),
+  facets: data?.facets ?? [],
 });
 
 /** Одна сторінка списку для будь-якого зрізу каталогу. */
