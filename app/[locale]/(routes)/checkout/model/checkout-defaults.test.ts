@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkoutDefaults, isDropshipper } from "./checkout-defaults";
+import { checkoutDefaults } from "./checkout-defaults";
 
 describe("checkoutDefaults", () => {
   it("постійному покупцю підставляє профіль, телефон — у форматі маски", () => {
@@ -16,13 +16,5 @@ describe("checkoutDefaults", () => {
 
   it("гість — порожні контакти", () => {
     expect(checkoutDefaults(null)).toMatchObject({ phone: "", firstName: "", lastName: "", email: "" });
-  });
-});
-
-describe("isDropshipper", () => {
-  it("лише тип drop", () => {
-    expect(isDropshipper({ type: "drop" })).toBe(true);
-    expect(isDropshipper({ type: "user" })).toBe(false);
-    expect(isDropshipper(null)).toBe(false);
   });
 });

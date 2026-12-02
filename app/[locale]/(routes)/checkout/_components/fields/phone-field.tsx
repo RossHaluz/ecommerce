@@ -8,7 +8,7 @@ import { FieldShell } from "./field-shell";
 import { inputClass } from "./input-class";
 
 interface PhoneFieldProps {
-  name: "phone" | "clientPhone";
+  name: "phone";
   label: string;
 }
 

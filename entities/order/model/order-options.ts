@@ -4,9 +4,9 @@ export type DeliveryMethod = (typeof DELIVERY_METHODS)[number];
 
 export type PostService = "novaPoshta" | "pickup" | "transporter";
 
-/** «transporter» — лише для дропшиперів, як і раніше. */
-export const deliveryMethodsFor = (isDrop: boolean): readonly DeliveryMethod[] =>
-  isDrop ? DELIVERY_METHODS : DELIVERY_METHODS.filter((method) => method !== "transporter");
+/** «Інший перевізник» лишився тільки в старих дроп-замовленнях (до 2026-12): на оформленні його немає. */
+export const CHECKOUT_DELIVERY_METHODS = ["warehouse", "courier", "pickup"] as const satisfies readonly DeliveryMethod[];
+export type CheckoutDeliveryMethod = (typeof CHECKOUT_DELIVERY_METHODS)[number];
 
 const POST_SERVICE: Record<DeliveryMethod, PostService> = {
   warehouse: "novaPoshta",

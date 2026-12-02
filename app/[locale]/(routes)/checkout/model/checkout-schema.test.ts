@@ -16,13 +16,11 @@ const valid: CheckoutValues = {
   ref_separation: "wh-ref",
   address: "",
   comment: "",
-  clientFirstName: "",
-  clientLastName: "",
-  clientPhone: "",
 };
 
-const errors = (values: Partial<CheckoutValues>, isDrop = false) => {
-  const result = createCheckoutSchema(t, isDrop).safeParse({ ...valid, ...values });
+// Record, а не Partial<CheckoutValues>: тести навмисно шлють значення, яких форма не дозволяє.
+const errors = (values: Record<string, unknown>) => {
+  const result = createCheckoutSchema(t).safeParse({ ...valid, ...values });
   // Перша помилка поля — та, що бачить людина під полем.
   return result.success ? {} : Object.fromEntries(result.error.issues.reverse().map((i) => [i.path.join("."), i.message]));
 };
@@ -62,17 +60,8 @@ describe("createCheckoutSchema", () => {
     expect(errors({ deliveryMethod: "pickup", city: "", ref_city: "", ref_separation: "" })).toEqual({});
   });
 
-  it("перевізник: досить назви міста без довідника", () => {
-    expect(errors({ deliveryMethod: "transporter", ref_city: "", ref_separation: "" })).toEqual({});
-    expect(errors({ deliveryMethod: "transporter", city: "" , ref_city: "" })).toEqual({ city: "cityRequired" });
-  });
-
-  it("дропшипер мусить вказати отримувача; роздрібному ці поля не потрібні", () => {
-    expect(errors({}, true)).toEqual({
-      clientFirstName: "firstNameRequired",
-      clientLastName: "lastNameRequired",
-      clientPhone: "phoneRequired",
-    });
-    expect(errors({ clientFirstName: "Ірина", clientLastName: "Бойко", clientPhone: "+380 501 11 22 33" }, true)).toEqual({});
+  // Регресія: дропшипер бачив «Іншого перевізника» й окремий блок отримувача — магазин продає лише в роздріб.
+  it("не приймає «Іншого перевізника»", () => {
+    expect(errors({ deliveryMethod: "transporter" })).toHaveProperty("deliveryMethod");
   });
 });

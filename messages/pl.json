@@ -442,8 +442,6 @@
     "loginCta": "Zaloguj się",
     "loginNote": "— uzupełnimy dane",
     "stepContacts": "Twoje dane kontaktowe",
-    "stepDropshipper": "Dane dropshippera",
-    "stepRecipient": "Odbiorca przesyłki",
     "stepDelivery": "Dostawa",
     "stepPayment": "Płatność",
     "phone": "Telefon",
@@ -454,7 +452,6 @@
     "warehouse": "Oddział lub paczkomat",
     "address": "Adres",
     "addressPlaceholder": "Ulica, numer domu, mieszkanie",
-    "transporterBranch": "Oddział przewoźnika",
     "delivery": {
       "warehouse": {
         "title": "Nova Poshta — oddział lub paczkomat",

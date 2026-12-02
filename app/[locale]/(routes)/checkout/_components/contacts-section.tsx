@@ -8,16 +8,15 @@ import { TextField } from "./fields/text-field";
 
 interface ContactsSectionProps {
   step: number;
-  isDrop: boolean;
   isSignedIn: boolean;
 }
 
 /** Телефон першим: за ним менеджер підтверджує замовлення, а покупець його точно знає. */
-export const ContactsSection = ({ step, isDrop, isSignedIn }: ContactsSectionProps) => {
+export const ContactsSection = ({ step, isSignedIn }: ContactsSectionProps) => {
   const t = useTranslations("checkout");
 
   return (
-    <SectionCard step={step} title={t(isDrop ? "stepDropshipper" : "stepContacts")} aside={!isSignedIn && <LoginPrompt />}>
+    <SectionCard step={step} title={t("stepContacts")} aside={!isSignedIn && <LoginPrompt />}>
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
         <PhoneField name="phone" label={t("phone")} />
         <div className="grid grid-cols-2 gap-3 lg:contents">
