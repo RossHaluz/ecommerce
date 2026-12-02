@@ -3,6 +3,7 @@ import { request, orNull, STORE_ID } from "./http";
 import type { Meta, Product } from "@/lib/types";
 import type { RelatedCategory } from "@/components/seo/related-category-links";
 import type { SearchFacet } from "@/features/search/model/types";
+import type { ListQuery } from "./list-query";
 
 export interface ProductsResponse {
   products: Product[];
@@ -13,10 +14,8 @@ export interface ProductsResponse {
   facets?: SearchFacet[];
 }
 
-export interface ProductListParams {
+export interface ProductListParams extends ListQuery {
   page?: string | number;
-  sortByPrice?: string;
-  stockStatus?: string;
   pageSize?: string | number;
   searchValue?: string;
   modelId?: string;

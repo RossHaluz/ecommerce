@@ -7,6 +7,7 @@ import { useListParams, useProductList, type CatalogScope } from "@/features/cat
 import type { ProductPage } from "@/features/catalog/fetch-product-page";
 import type { ListParams } from "@/features/catalog/lib/list-params";
 import { ProductListLayout } from "./product-list-layout";
+import { FeatureChips } from "@/features/catalog/components/feature-chips/feature-chips";
 
 interface LiveProductsProps {
   scope: CatalogScope;
@@ -18,7 +19,7 @@ interface LiveProductsProps {
 /** Список, що слідує за адресою: сторінка, сортування, наявність. */
 export const LiveProducts: FC<LiveProductsProps> = ({ scope, firstPage, renderedFor, inline }) => {
   const t = useTranslations("filters");
-  const { page: urlPage } = useListParams();
+  const { page: urlPage, searchValue } = useListParams();
   const search = useSearchParams().toString();
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isPlaceholderData } =
     useProductList(scope, firstPage, renderedFor);
@@ -34,23 +35,33 @@ export const LiveProducts: FC<LiveProductsProps> = ({ scope, firstPage, rendered
   const pages = data.pages;
   const lastPage = pages[pages.length - 1];
   const items = pages.flatMap((p) => p.products);
+  // У пошуку свої чипи «Уточніть» (дописують слово до запиту) — двох рядів схожих чипів не треба.
+  const chips = !searchValue && <FeatureChips facets={pages[0].facets ?? []} />;
 
   // Фільтр з адреси (напр. «в наявності») може не дати нічого — раніше це казав сервер.
   if (!isPlaceholderData && items.length === 0) {
-    return <NotFoundItems text={t("notFoundInCategory")} />;
+    return (
+      <>
+        {chips}
+        <NotFoundItems text={t("notFoundInCategory")} />
+      </>
+    );
   }
 
   return (
-    <ProductListLayout
-      items={items}
-      page={lastPage.page}
-      totalPages={lastPage.totalPages}
-      canShowMore={Boolean(hasNextPage)}
-      isFetchingMore={isFetchingNextPage}
-      isStale={isPlaceholderData}
-      onShowMore={() => fetchNextPage()}
-      inline={inline}
-      search={search}
-    />
+    <>
+      {chips}
+      <ProductListLayout
+        items={items}
+        page={lastPage.page}
+        totalPages={lastPage.totalPages}
+        canShowMore={Boolean(hasNextPage)}
+        isFetchingMore={isFetchingNextPage}
+        isStale={isPlaceholderData}
+        onShowMore={() => fetchNextPage()}
+        inline={inline}
+        search={search}
+      />
+    </>
   );
 };

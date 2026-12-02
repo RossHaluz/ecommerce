@@ -29,7 +29,6 @@ const SearchPage: FC<SearchPageProps> = async ({ searchParams }) => {
       ...listParams,
       page: String(listParams.page),
       searchValue: listParams.searchValue ?? "",
-      modelId: searchParams.modelId,
     }),
     getTranslations("search"),
   ]);

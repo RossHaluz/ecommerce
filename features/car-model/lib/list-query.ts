@@ -1,6 +1,8 @@
-const KEPT = ["sortByPrice", "stockStatus", "searchValue"] as const;
+import { LIST_QUERY_KEYS } from "@/lib/api/list-query";
 
-/** Сортування, наявність і пошук переживають зміну моделі; сторінка — ні, в іншої моделі їх інша кількість. */
+const KEPT = [...LIST_QUERY_KEYS, "searchValue"] as const;
+
+/** Фільтри й пошук переживають зміну моделі; сторінка — ні, в іншої моделі їх інша кількість. */
 export const keptListQuery = (search: string) => {
   const current = new URLSearchParams(search);
   const kept = new URLSearchParams();

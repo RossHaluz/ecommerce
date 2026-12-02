@@ -13,6 +13,10 @@ const BADGES = [
 
 export type BadgeKey = (typeof BADGES)[number]["key"];
 
+export const BADGE_KEYS: readonly BadgeKey[] = BADGES.map(({ key }) => key);
+
+export const isBadgeKey = (value: string): value is BadgeKey => BADGE_KEYS.includes(value as BadgeKey);
+
 // Більше трьох на фото вже не читаються.
 const MAX_BADGES = 3;
 

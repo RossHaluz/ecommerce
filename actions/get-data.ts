@@ -4,38 +4,28 @@ import * as api from "@/lib/api";
 import type { Product } from "@/lib/types";
 import { toProductCard } from "@/entities/product/model/product-card";
 import { safePathSegments } from "@/lib/validation/path-segments";
+import { pickListQuery, type ListQuery } from "@/lib/api/list-query";
 
 export const getCategories = (limit?: string) => api.getCategories(limit);
 
-export const getCategoryDetails = (data: {
-  categoryId: string;
+interface ListPage extends ListQuery {
   page?: string;
-  sortByPrice?: string;
-  stockStatus?: string;
-  pageSize?: string;
-}) =>
+}
+
+export const getCategoryDetails = (data: ListPage & { categoryId: string; pageSize?: string }) =>
   api.getCategoryProducts({
+    ...pickListQuery(data),
     categorySlug: data.categoryId,
     page: data.page,
-    sortByPrice: data.sortByPrice,
-    stockStatus: data.stockStatus,
     pageSize: data.pageSize,
   });
 
-export const getCategoryByModel = (data: {
-  categoryId: string;
-  modelName: string;
-  page?: string;
-  stockStatus?: string;
-  sortByPrice?: string;
-  pageSize?: string;
-}) =>
+export const getCategoryByModel = (data: ListPage & { categoryId: string; modelName: string; pageSize?: string }) =>
   api.getCategoryProducts({
+    ...pickListQuery(data),
     categorySlug: data.categoryId,
     modelSlug: data.modelName,
     page: data.page,
-    sortByPrice: data.sortByPrice,
-    stockStatus: data.stockStatus,
     pageSize: data.pageSize ?? 52,
   });
 
@@ -65,32 +55,19 @@ export const getFavoriteProducts = async (slugs: unknown): Promise<Record<string
 export const getSimilarProducts = (productId: string) =>
   api.getSimilarProducts(productId);
 
-export const getAllProducts = (data: {
-  page?: string;
-  stockStatus?: string;
-  sortByPrice?: string;
-  pageSize?: number;
-}) => api.getProducts(data);
+export const getAllProducts = (data: ListPage & { pageSize?: number }) =>
+  api.getProducts({ ...pickListQuery(data), page: data.page, pageSize: data.pageSize });
 
-export const getSearchProducts = (data: {
-  searchValue?: string;
-  page?: string;
-  sortByPrice?: string;
-  stockStatus?: string;
-  modelId?: string;
-}) => api.getProducts(data);
+export const getSearchProducts = (data: ListPage & { searchValue?: string }) =>
+  api.getProducts({ ...pickListQuery(data), page: data.page, searchValue: data.searchValue });
 
-export const getProductsByModel = (data: {
-  page?: string;
-  sortByPrice?: string;
-  stockStatus?: string;
-  searchValue?: string;
-  modelName?: string;
-  pageSize?: number;
-}) => {
-  const { modelName = "", ...params } = data;
-  return api.getProductsByModel(modelName, params);
-};
+export const getProductsByModel = (data: ListPage & { searchValue?: string; modelName?: string; pageSize?: number }) =>
+  api.getProductsByModel(data.modelName ?? "", {
+    ...pickListQuery(data),
+    page: data.page,
+    searchValue: data.searchValue,
+    pageSize: data.pageSize,
+  });
 
 export const getModels = () => api.getModels();
 

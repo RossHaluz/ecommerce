@@ -1,17 +1,16 @@
+import { LIST_QUERY_KEYS, type ListQuery } from "@/lib/api/list-query";
 import { pageFromPath } from "./list-page-path";
 
 /** Що з адреси визначає вміст списку товарів. */
-export interface ListParams {
+export interface ListParams extends ListQuery {
   page: number;
-  sortByPrice?: string;
-  stockStatus?: string;
   searchValue?: string;
 }
 
 /** Те, що сервер рендерить для кешованих сторінок: перша сторінка без фільтрів. */
 export const DEFAULT_LIST_PARAMS: ListParams = { page: 1 };
 
-const FILTER_KEYS = ["sortByPrice", "stockStatus", "searchValue"] as const;
+const FILTER_KEYS = [...LIST_QUERY_KEYS, "searchValue"] as const;
 
 /** Каталог несе сторінку в адресі (/page/2), пошук — у ?page=2; адреса переважає. */
 export function parseListParams(query: { get(key: string): string | null }, pathname = ""): ListParams {
