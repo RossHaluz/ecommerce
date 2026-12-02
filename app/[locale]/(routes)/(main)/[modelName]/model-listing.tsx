@@ -47,6 +47,7 @@ export const ModelListing = async ({ locale, modelName, page = 1 }: ModelListing
           products={first.products}
           page={first.page}
           totalPages={first.totalPages}
+          facets={first.facets}
           renderedFor={{ page }}
           modelId={modelName}
         />

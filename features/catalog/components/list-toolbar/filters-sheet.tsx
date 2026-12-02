@@ -22,18 +22,19 @@ export const FiltersSheet = ({ open, onOpenChange, filters, onApply }: FiltersSh
   const labels = useFilterLabels();
   const isPhone = useIsSmallScreen(1023);
   const [draft, setDraft] = useState(filters);
-
-  const handleOpenChange = (next: boolean) => {
-    if (next) setDraft(filters);
-    onOpenChange(next);
-  };
+  const [wasOpen, setWasOpen] = useState(open);
+  // Чипи над списком міняють фільтри повз вікно: без свіжої чернетки «Показати» скидав вибрану «Права».
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setDraft(filters);
+  }
   const apply = (next: ListFilters) => {
     onApply(next);
     onOpenChange(false);
   };
 
   return (
-    <Sheet open={open} onOpenChange={handleOpenChange}>
+    <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side={isPhone ? "bottom" : "right"}
         className="flex flex-col gap-0 bg-white p-0 text-[#484848] max-lg:max-h-[90vh] max-lg:rounded-t-2xl sm:max-w-[420px]"

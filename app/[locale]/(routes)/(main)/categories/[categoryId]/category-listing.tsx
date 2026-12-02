@@ -48,6 +48,7 @@ export const CategoryListing = async ({ locale, categoryId, page = 1 }: Category
           products={first.products}
           page={first.page}
           totalPages={first.totalPages}
+          facets={first.facets}
           renderedFor={{ page }}
           categoryId={categoryId}
         />
