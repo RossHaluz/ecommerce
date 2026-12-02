@@ -12,6 +12,8 @@ import { ProductCardTitle } from "./product-card-title";
 import { ProductCardMeta } from "./product-card-meta";
 import { ProductCardPrice } from "./product-card-price";
 import { ProductCardBuy } from "./product-card-buy";
+import { ProductCardOpening } from "./product-card-opening";
+import { opensInPlace } from "../../lib/opens-in-place";
 
 interface ProductCardProps {
   item: Product;
@@ -25,13 +27,17 @@ export const ProductCard = ({ item, index, className }: ProductCardProps) => {
   // Повне підвантаження картки — лише коли людина вже тягнеться до неї: до кліку лишається 100–300 мс.
   const [prefetch, setPrefetch] = useState(false);
   const warm = () => setPrefetch(true);
+  const [opening, setOpening] = useState(false);
 
   return (
     <li
       onMouseEnter={warm}
       onTouchStart={warm}
+      // Capture: Link сам скасовує клік (preventDefault) для переходу без перезавантаження — після нього клік виглядає скасованим.
+      onClickCapture={(event) => opensInPlace(event) && setOpening(true)}
+      aria-busy={opening}
       className={cn(
-        "flex rounded-xl bg-white p-2 transition-shadow hover:shadow-[0_8px_24px_rgba(0,0,0,0.10)] md:p-3",
+        "relative flex rounded-xl bg-white p-2 transition-shadow hover:shadow-[0_8px_24px_rgba(0,0,0,0.10)] md:p-3",
         isList ? "flex-row gap-3 md:gap-5" : "flex-col gap-2",
         className
       )}
@@ -46,6 +52,7 @@ export const ProductCard = ({ item, index, className }: ProductCardProps) => {
           <ProductCardBuy item={item} />
         </div>
       </div>
+      {opening && <ProductCardOpening />}
     </li>
   );
 };
