@@ -7,7 +7,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import type { PhoneLogin } from "../hooks/use-phone-login";
 import { LoginError } from "./login-error";
-import { UaPhoneField, UA_NATIONAL_PATTERN, toNational } from "./ua-phone-field";
+import { UA_NATIONAL_PATTERN } from "@/lib/format/ua-phone";
+import { UaPhoneField, toNational } from "./ua-phone-field";
 
 type Props = Pick<PhoneLogin, "phone" | "failure" | "sendCode" | "isSending">;
 

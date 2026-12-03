@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 
 // The country code is fixed text, so a person types only the 9 digits they know by heart.
 export const UA_NATIONAL_MASK = "99 999 99 99";
-export const UA_NATIONAL_PATTERN = /^\d{2} \d{3} \d{2} \d{2}$/;
 
 // react-input-mask reads `children` as a render function, so a plain input's children cannot pass through.
 type Props = Omit<ComponentProps<"input">, "ref" | "children"> & { invalid?: boolean };
