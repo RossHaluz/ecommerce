@@ -364,7 +364,7 @@
   },
   "orderOneClick": {
     "phoneRequired": "Numer telefonu jest wymagany",
-    "phoneInvalid": "Wprowadź poprawny numer w formacie +380 XXX XX XX XX",
+    "phoneInvalid": "Sprawdź numer: po +380 od razu kod operatora, bez zera — np. 67, 97, 50, 63",
     "phonePlaceholder": "+380 999 99 99 99",
     "sheetTitle": "Kup w 1 klik",
     "phoneLabel": "Twój numer telefonu",
@@ -502,7 +502,7 @@
     "trustCallback": "<b>Menedżer zadzwoni</b> i potwierdzi dostępność oraz dostawę",
     "errors": {
       "phoneRequired": "Podaj numer telefonu",
-      "phoneInvalid": "Wpisz pełny numer: +380 XXX XX XX XX",
+      "phoneInvalid": "Sprawdź numer: po +380 od razu kod operatora, bez zera — np. 67, 97, 50, 63",
       "firstNameRequired": "Podaj imię",
       "lastNameRequired": "Podaj nazwisko — Nova Poshta wymaga go przy wydaniu",
       "emailInvalid": "Sprawdź email — wygląda na błędny",
