@@ -5,6 +5,9 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Бекенд віддає фото з max-age=0, і без цього стиснене фото «старіло» за 60 с: кожен наступний перегляд стискав його
+    // знову на єдиному процесорі. Імена фото унікальні (uuid) і не перезаписуються, тож 30 днів безпечно.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       {
         protocol: "https",
