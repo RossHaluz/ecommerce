@@ -22,6 +22,7 @@ import { buildProductHeading } from "@/entities/product/model/product-heading";
 import { buildProductBreadcrumbs } from "@/entities/product/model/product-breadcrumbs";
 import { toProductCard } from "@/entities/product/model/product-card";
 import { splitSimilar } from "@/entities/product/model/split-similar";
+import { allFitModel } from "@/entities/product/model/all-fit-model";
 import type { Product } from "@/lib/types";
 import { TrackViewItem } from "./_components/track-view-item";
 
@@ -63,6 +64,8 @@ const ProductPage = async ({ params }: ProductPageProps) => {
 
   const heading = buildProductHeading(product);
   const similar = splitSimilar<Product>((similarProducts ?? []).map(toProductCard), Boolean(product.isArchived));
+  const onlyModel = product.models?.length === 1 ? product.models[0].model : undefined;
+  const similarModel = onlyModel && allFitModel(similar.below, onlyModel.id) ? brandedModelName(onlyModel.name) : undefined;
   const trail = buildProductBreadcrumbs({ ...product, title: heading });
   // Російські фрази — лише на українській сторінці: на польській вони були б третьою мовою.
   const passport = buildProductPassport(product, passportT as unknown as PassportTranslate, { withRussianPhrases: locale === "uk" });
@@ -89,10 +92,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
       <Separator />
       <ProductInfo initialData={product} heading={heading} soldAlternatives={similar.inSoldBox} passport={passport} />
       <Separator />
-      <SimilarProducts
-        similarProducts={similar.below}
-        model={product.models?.length === 1 ? brandedModelName(product.models[0].model.name) : undefined}
-      />
+      <SimilarProducts similarProducts={similar.below} model={similarModel} />
     </div>
   );
 };
