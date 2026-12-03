@@ -5,6 +5,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import CustomInputMask from "@/utils/phone-mask";
+import { UA_PHONE_PATTERN } from "@/lib/format/ua-phone";
 import { cn } from "@/lib/utils";
 import { Textarea } from "../ui/textarea";
 import { Input } from "../ui/input";
@@ -28,7 +29,7 @@ const fieldClass = (invalid: boolean) =>
 const buildSchema = (t: (key: string) => string, tPhone: (key: string) => string) =>
   z.object({
     vinCode: z.string().length(VIN_LENGTH, { message: t("vinRequired") }),
-    phone: z.string().regex(/^\+380\s?\d{3}\s?\d{2}\s?\d{2}\s?\d{2}$/, tPhone("phoneInvalid")),
+    phone: z.string().regex(UA_PHONE_PATTERN, tPhone("phoneInvalid")),
     desc: z.string().optional(),
   });
 

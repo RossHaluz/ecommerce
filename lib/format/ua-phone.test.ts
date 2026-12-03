@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { UA_PHONE_PATTERN, toMaskedPhone } from "./ua-phone";
+import { UA_NATIONAL_PATTERN, UA_PHONE_PATTERN, toMaskedPhone } from "./ua-phone";
+
+describe("UA_NATIONAL_PATTERN (вхід за номером)", () => {
+  it("пропускає номер з кодом оператора й не пропускає нуль на початку", () => {
+    expect(UA_NATIONAL_PATTERN.test("67 123 45 67")).toBe(true);
+    expect(UA_NATIONAL_PATTERN.test("09 719 35 41")).toBe(false);
+    expect(UA_NATIONAL_PATTERN.test("12 345 67 89")).toBe(false);
+  });
+});
 
 describe("toMaskedPhone", () => {
   it("будь-який запис українського номера — у формат маски, який пропускає перевірка", () => {

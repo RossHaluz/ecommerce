@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "../ui/button"
 import { Input } from "../ui/input"
 import CustomInputMask from "@/utils/phone-mask"
+import { UA_PHONE_PATTERN } from "@/lib/format/ua-phone"
 import { cn } from "@/lib/utils"
 import { toast } from "react-toastify"
 import { Dispatch, FC, SetStateAction } from "react"
@@ -19,8 +20,8 @@ const formSchema = z.object({
   phone: z
     .string()
     .min(1, { message: "Це поле є обов'язковим для заповнення" })
-    .regex(/^\+([1-9]\d{0,3}(\s?\d{2,3}){2,5})$/, {
-      message: "Введіть коректний номер телефону у міжнародному форматі",
+    .regex(UA_PHONE_PATTERN, {
+      message: "Перевірте номер: після +380 одразу код оператора, без нуля — наприклад 67, 97, 50, 63",
     }),
   name: z.string().optional(),
 });
