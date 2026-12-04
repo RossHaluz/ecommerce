@@ -8,8 +8,19 @@ import { test, expect } from "./fixtures";
  * прив'язуватись до ключів localStorage усе одно не варто: такий тест упав би
  * від будь-якої зміни персисту й дав хибну тривогу замість справжньої регресії.
  */
+// Назва кнопки «Кошик: N», а не «перший span із цифрами»: на сторінці товару раніше стоїть артикул.
 const cartCounter = (page: import("@playwright/test").Page) =>
-  page.locator("span").filter({ hasText: /^\d+$/ }).first();
+  page.getByRole("button", { name: /^Кошик: \d+$/ }).first();
+const cartLabel = (count: number) => `Кошик: ${count}`;
+
+/** «Купити» відкриває вікно «Додано в кошик»; поки воно відкрите, шапка з лічильником недоступна — закриваємо. */
+const buyAndCloseConfirmation = async (page: import("@playwright/test").Page) => {
+  await page.getByRole("button", { name: "Купити" }).first().click();
+  const confirmation = page.getByRole("dialog", { name: "Додано в кошик" });
+  await expect(confirmation).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(confirmation).toBeHidden();
+};
 
 test.describe("кошик", () => {
   test("товар додається — лічильник росте, показується підтвердження", async ({
@@ -18,12 +29,11 @@ test.describe("кошик", () => {
   }) => {
     await page.goto(`/product/${catalog.productSlug}`);
 
-    await expect(cartCounter(page)).toHaveText("0");
+    await expect(cartCounter(page)).toHaveAccessibleName(cartLabel(0));
 
-    await page.getByRole("button", { name: "Купити" }).first().click();
+    await buyAndCloseConfirmation(page);
 
-    await expect(page.getByText("Товар доданий до Вашого кошика!")).toBeVisible();
-    await expect(cartCounter(page)).toHaveText("1");
+    await expect(cartCounter(page)).toHaveAccessibleName(cartLabel(1));
   });
 
   /**
@@ -33,18 +43,18 @@ test.describe("кошик", () => {
    */
   test("кошик виживає перезавантаження", async ({ page, catalog }) => {
     await page.goto(`/product/${catalog.productSlug}`);
-    await page.getByRole("button", { name: "Купити" }).first().click();
-    await expect(cartCounter(page)).toHaveText("1");
+    await buyAndCloseConfirmation(page);
+    await expect(cartCounter(page)).toHaveAccessibleName(cartLabel(1));
 
     await page.reload();
 
-    await expect(cartCounter(page)).toHaveText("1");
+    await expect(cartCounter(page)).toHaveAccessibleName(cartLabel(1));
   });
 
   test("доданий товар доходить до чекауту", async ({ page, catalog }) => {
     await page.goto(`/product/${catalog.productSlug}`);
-    await page.getByRole("button", { name: "Купити" }).first().click();
-    await expect(cartCounter(page)).toHaveText("1");
+    await buyAndCloseConfirmation(page);
+    await expect(cartCounter(page)).toHaveAccessibleName(cartLabel(1));
 
     await page.goto("/checkout");
 
