@@ -24,7 +24,7 @@ describe("legacyPageRedirect", () => {
   });
 
   it("leaves search, the account and other pages alone", () => {
-    for (const path of ["/search?page=2", "/account/orders?page=2", "/contacts?page=2", "/product/fara-8530?page=2", "/q7-4m-2015-2019"]) {
+    for (const path of ["/search?page=2", "/account/orders?page=2", "/contacts?page=2", "/privacy?page=2", "/product/fara-8530?page=2", "/q7-4m-2015-2019"]) {
       expect(target(path)).toBeNull();
     }
   });

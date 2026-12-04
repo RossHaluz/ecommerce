@@ -6,4 +6,5 @@
 export const INFO_LINKS = [
   { href: "/contacts", labelKey: "contacts" },
   { href: "/returns", labelKey: "returns" },
+  { href: "/privacy", labelKey: "privacy" },
 ] as const;

@@ -46,6 +46,82 @@
       }
     }
   },
+  "privacy": {
+    "metaTitle": "Polityka prywatności | Audiparts",
+    "metaDescription": "Jakie dane osobowe zbiera Audiparts przy zamówieniu części Audi, w jakim celu, komu przekazuje je do dostawy i jak je poprawić lub usunąć.",
+    "pageTitle": "Polityka prywatności",
+    "sections": {
+      "controller": {
+        "title": "Kto przetwarza Twoje dane",
+        "text": "Serwis audiparts.com.ua należy do [imię i nazwisko przedsiębiorcy lub nazwa firmy], [numer identyfikacyjny], [adres]. To on decyduje, w jakim celu i w jaki sposób przetwarzane są Twoje dane, i odpowiada za to zgodnie z ukraińską ustawą o ochronie danych osobowych."
+      },
+      "collected": {
+        "title": "Jakie dane zbieramy",
+        "items": [
+          "Przy składaniu zamówienia: imię, nazwisko, telefon, e-mail (jeśli go podasz), miasto, oddział lub adres Nowej Poczty oraz komentarz.",
+          "W formularzach «Kup w 1 kliknięciu», «Zapytaj o cenę» i «Oddzwońcie do mnie»: telefon, a także numer VIN lub zdjęcie, jeśli je wyślesz.",
+          "W koncie klienta: telefon i imię; przy logowaniu przez Google także imię i e-mail z konta Google.",
+          "Podczas korzystania z serwisu: które strony otwierasz i co klikasz, urządzenie, przeglądarka, przybliżone miasto i z jakiej reklamy przyszedłeś."
+        ]
+      },
+      "purpose": {
+        "title": "W jakim celu",
+        "items": [
+          "aby przyjąć i dostarczyć zamówienie oraz skontaktować się z Tobą w jego sprawie;",
+          "aby sprawdzić, czy część pasuje do Twojego auta;",
+          "aby pokazywać Twoje zamówienia i ulubione w koncie;",
+          "aby znajdować niewygodne miejsca w serwisie i oceniać, która reklama przyprowadza kupujących;",
+          "aby prowadzić ewidencję sprzedaży wymaganą przez prawo."
+        ]
+      },
+      "basis": {
+        "title": "Podstawy",
+        "text": "Twoja zgoda, wyrażona przez wysłanie formularza; wykonanie umowy sprzedaży; nasz prawnie uzasadniony interes w ulepszaniu serwisu; wymogi prawa dotyczące ewidencji."
+      },
+      "recipients": {
+        "title": "Komu przekazujemy dane",
+        "items": [
+          "Nowa Poczta: imię, telefon i oddział lub adres, aby dostarczyć przesyłkę.",
+          "TurboSMS: numer telefonu, aby wysłać kod logowania do konta.",
+          "Brevo: e-mail, aby wysłać wiadomość w sprawie zamówienia.",
+          "Telegram: menedżerowie otrzymują tam powiadomienia o nowych zamówieniach i zgłoszeniach.",
+          "Google (Analytics, Ads, logowanie przez Google): statystyki odwiedzin i skuteczność reklam.",
+          "Opinie konsumenckie Google: e-mail i numer zamówienia, tylko jeśli po zamówieniu zgodziłeś się na ankietę w oknie Google.",
+          "Microsoft Clarity: jak odwiedzający korzystają ze stron (kliknięcia, przewijanie), abyśmy widzieli, co przeszkadza."
+        ]
+      },
+      "notSold": {
+        "title": "Nie sprzedajemy Twoich danych",
+        "text": "Dane otrzymują tylko usługi z powyższej listy i tylko w podanym celu. Niektóre z nich (Google, Microsoft, Brevo) przechowują dane na serwerach poza Ukrainą."
+      },
+      "storage": {
+        "title": "Co jest zapisywane w Twojej przeglądarce",
+        "text": "Serwis zapisuje w Twojej przeglądarce koszyk, ulubione, walutę, Twój model Audi, ostatnie wyszukiwania, dane ostatniego zamówienia dla strony «Dziękujemy» oraz informację, że przyszedłeś z reklamy. Google Analytics i Microsoft Clarity włączają się po Twojej pierwszej czynności na stronie i zapisują własne pliki cookie. Możesz je usunąć lub zablokować w ustawieniach przeglądarki; serwis i zamówienia będą działać bez nich."
+      },
+      "retention": {
+        "title": "Jak długo przechowujemy",
+        "text": "Dane zamówień — tak długo, jak jest to potrzebne do ewidencji, spraw gwarancyjnych i zwrotów, i nie dłużej, niż wymaga prawo. Dane konta — dopóki konto istnieje. Statystyki odwiedzin — zgodnie z ustawieniami Google Analytics i Microsoft Clarity."
+      },
+      "rights": {
+        "title": "Twoje prawa",
+        "items": [
+          "dowiedzieć się, jakie Twoje dane posiadamy i komu je przekazaliśmy;",
+          "poprawić nieprawidłowe dane;",
+          "wycofać zgodę i poprosić o usunięcie danych, jeśli prawo nie wymaga ich przechowywania;",
+          "sprzeciwić się przetwarzaniu do celów analityki i reklamy;",
+          "złożyć skargę do Rzecznika Praw Człowieka Rady Najwyższej Ukrainy."
+        ]
+      },
+      "contact": {
+        "title": "Jak się z nami skontaktować",
+        "text": "Napisz na [e-mail w sprawie danych] albo na Viber lub Telegram z działu «Kontakt». Odpowiemy w ciągu 30 dni."
+      },
+      "updated": {
+        "title": "Zmiany",
+        "text": "Wersja z dnia [data]. Jeśli polityka się zmieni, nowa wersja pojawi się na tej stronie."
+      }
+    }
+  },
   "common": {
     "currency": "Waluta",
     "language": "Język",
@@ -79,6 +155,7 @@
     "categories": "Kategorie",
     "contacts": "Kontakt",
     "returns": "Zwroty i wymiana",
+    "privacy": "Polityka prywatności",
     "about": "O nas",
     "deliveryPayment": "Dostawa i płatność",
     "account": "Konto",
