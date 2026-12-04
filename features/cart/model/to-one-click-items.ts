@@ -8,6 +8,7 @@ export const toOneClickItems = (items: OrderItem[]): OneClickItem[] =>
     productId: item.id,
     title: item.title,
     article: item.article,
+    product_name: item.product_name,
     price: unitPrice(item),
     quantity: item.quantity,
   }));

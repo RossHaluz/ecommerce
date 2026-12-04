@@ -1,11 +1,11 @@
 import { unitPrice, type PricedLine } from "@/entities/order-item/model/unit-price";
+import { merchantOfferId, type OfferIdSource } from "@/entities/product/model/merchant-offer-id";
 import type { Product } from "@/lib/types";
 
 /** Каталог веде ціни в доларах — так їх і рахує GA4. */
 const CURRENCY = "USD";
 
-export interface AnalyticsItem extends PricedLine {
-  id: string;
+export interface AnalyticsItem extends PricedLine, OfferIdSource {
   title: string;
   quantity?: number;
   categories?: Product["categories"];
@@ -23,7 +23,7 @@ const gaCategories = (categories: AnalyticsItem["categories"]) => {
 };
 
 const toGaItem = (item: AnalyticsItem) => ({
-  item_id: item.id,
+  item_id: merchantOfferId(item),
   item_name: item.title,
   price: unitPrice(item),
   quantity: item.quantity ?? 1,

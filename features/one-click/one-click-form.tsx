@@ -40,8 +40,7 @@ export const OneClickForm = ({ items, variant, onPlaced }: OneClickFormProps) =>
   const onSubmit = async ({ phone }: z.infer<typeof schema>) => {
     try {
       const orderNumber = await placeOneClickOrder(phone, items, createOrder);
-      const analyticsItems = items.map(({ productId, title, price, quantity }) => ({ id: productId, title, price, quantity }));
-      trackEvent("purchase", purchaseEvent(orderNumber, analyticsItems, "one_click"));
+      trackEvent("purchase", purchaseEvent(orderNumber, items, "one_click"));
       form.reset();
       onPlaced(orderNumber, phone);
     } catch {

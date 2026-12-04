@@ -34,6 +34,7 @@ export const BuyBox = ({ product, heading }: { product: Product; heading: string
               quantity: 1,
               title: product.title,
               article: product.article,
+              product_name: product.product_name,
             },
           ]}
         />

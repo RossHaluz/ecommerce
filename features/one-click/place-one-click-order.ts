@@ -6,6 +6,8 @@ export interface OneClickItem {
   /** Лише для аналітики: бекенд бере ціну з бази. */
   price: number | string;
   article: string;
+  /** Лише для аналітики: запасний id товару в Google, коли артикула немає. */
+  product_name: string;
   quantity: number;
 }
 

@@ -87,7 +87,13 @@ const ProductPage = async ({ params }: ProductPageProps) => {
         })}
       />
       <TrackViewItem
-        item={{ id: product.id, title: product.title, price: product.price, categories: product.categories }}
+        item={{
+          article: product.article,
+          product_name: product.product_name,
+          title: product.title,
+          price: product.price,
+          categories: product.categories,
+        }}
       />
       <Separator />
       <ProductInfo initialData={product} heading={heading} soldAlternatives={similar.inSoldBox} passport={passport} />

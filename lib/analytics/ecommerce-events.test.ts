@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { merchantOfferId } from "@/entities/product/model/merchant-offer-id";
 import { cartEvent, purchaseEvent } from "./ecommerce-events";
 
-const bumper = { id: "p1", title: "Обвіс SQ8", price: "3500" };
-const trim = { id: "p2", title: "Накладка дверки", price: 30, quantity: 2 };
+const bumper = { article: "8530", product_name: "obvis-sq8-8530", title: "Обвіс SQ8", price: "3500" };
+const trim = { article: "", product_name: "nakladka-dverky", title: "Накладка дверки", price: 30, quantity: 2 };
 
 describe("ecommerce-events", () => {
   it("рахує суму з ціни й кількості, ціна з бекенда буває рядком", () => {
@@ -10,14 +11,19 @@ describe("ecommerce-events", () => {
       currency: "USD",
       value: 3560,
       items: [
-        { item_id: "p1", item_name: "Обвіс SQ8", price: 3500, quantity: 1 },
-        { item_id: "p2", item_name: "Накладка дверки", price: 30, quantity: 2 },
+        { item_id: "8530", item_name: "Обвіс SQ8", price: 3500, quantity: 1 },
+        { item_id: "nakladka-dverky", item_name: "Накладка дверки", price: 30, quantity: 2 },
       ],
     });
   });
 
+  // Динамічний ремаркетинг зводить переглянуті товари з фідом Merchant за цим id.
+  it("називає товар тим самим id, що й фід Merchant", () => {
+    expect(cartEvent([bumper]).items[0].item_id).toBe(merchantOfferId(bumper));
+  });
+
   it("рядок кошика (price — сума рядка) рахується за ціною штуки, а не множиться вдруге", () => {
-    const cartLine = { id: "p2", title: "Накладка дверки", price: 60, priceForOne: 30, quantity: 2 };
+    const cartLine = { ...trim, price: 60, priceForOne: 30 };
     expect(cartEvent([cartLine])).toMatchObject({ value: 60, items: [{ price: 30, quantity: 2 }] });
   });
 

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { placeOneClickOrder } from "./place-one-click-order";
 
-const item = { productId: "p1", title: "Обвіс SQ8", price: "3500", article: "3362", quantity: 1 };
-const trim = { productId: "p2", title: "Накладка дверки", price: 30, article: "1573", quantity: 2 };
+const item = { productId: "p1", title: "Обвіс SQ8", price: "3500", article: "3362", product_name: "obvis-sq8-3362", quantity: 1 };
+const trim = { productId: "p2", title: "Накладка дверки", price: 30, article: "1573", product_name: "nakladka-1573", quantity: 2 };
 
 describe("placeOneClickOrder", () => {
   it("шле телефон і товар з тими самими доставкою/оплатою, що й раніше, і повертає номер", async () => {
