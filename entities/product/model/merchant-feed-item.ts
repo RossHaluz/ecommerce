@@ -2,7 +2,7 @@ import { usdToUah } from "@/lib/format/price";
 import { type ProductHeadingSource } from "./product-heading";
 import { merchantTitle } from "./merchant-title";
 import { productHref } from "./product-href";
-import { productImageUrl } from "./product-image-url";
+import { merchantImageUrl } from "./merchant-image-url";
 import { isInStock } from "./is-in-stock";
 import { merchantProductType, type CategoryPaths } from "./merchant-product-type";
 import { leadWithLargePhoto, type SizedPhoto } from "./lead-with-large-photo";
@@ -60,7 +60,7 @@ export function toMerchantFeedItem(
   }: { siteUrl: string; usdToUahRate: number; categoryPaths?: CategoryPaths; passportT: PassportTranslate }
 ): MerchantFeedItem | null {
   const priceUsd = Number(product.price);
-  const images = leadWithLargePhoto(product.images ?? []).map((image) => productImageUrl(image.url)).filter((url): url is string => url !== null);
+  const images = leadWithLargePhoto(product.images ?? []).map(merchantImageUrl).filter((url): url is string => url !== null);
   if (!(priceUsd > 0) || images.length === 0 || !isInStock(product.quantity) || !product.condition) return null;
 
   const title = merchantTitle(product);
