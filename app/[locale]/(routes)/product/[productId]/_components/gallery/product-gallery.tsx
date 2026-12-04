@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ZoomIn } from "lucide-react";
-import FullscreenGallery from "@/components/large-photo-image";
+import FullscreenGallery from "./fullscreen-gallery";
 import ImageNotFound from "/public/images/image-not-found.jpg";
 import { GallerySlides } from "./gallery-slides";
 import { GalleryThumbs } from "./gallery-thumbs";
@@ -63,6 +63,7 @@ export const ProductGallery = ({ images, alt: partAlt }: ProductGalleryProps) =>
 
       {fullscreenFrom !== null && (
         <FullscreenGallery
+          alt={alt}
           initialIndex={fullscreenFrom}
           onClose={() => setFullscreenFrom(null)}
           images={images.map((image) => image.url)}

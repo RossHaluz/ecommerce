@@ -10,6 +10,7 @@ import ProductBtn from "../product-btn";
 import { FavoriteButton } from "@/features/favorites";
 import { AskPriceButton } from "@/features/ask-price";
 import { MAIN_BUY_CTA_ID } from "./main-buy-cta";
+import { isStickyBarVisible, STICKY_BAR_THRESHOLD } from "./sticky-bar-visibility";
 
 /** Телефон: ціна й «Купити» завжди під пальцем, поки гортають фото й характеристики. */
 export const StickyBuyBar = ({ product }: { product: Product }) => {
@@ -20,16 +21,16 @@ export const StickyBuyBar = ({ product }: { product: Product }) => {
   useEffect(() => {
     const cta = document.getElementById(MAIN_BUY_CTA_ID);
     if (!cta) return;
-    // Лише коли кнопку прогорнули (вона вище екрана), а не коли до неї ще не дійшли.
-    const observer = new IntersectionObserver(([entry]) =>
-      setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0)
-    );
+    const observer = new IntersectionObserver(([entry]) => setVisible(isStickyBarVisible(entry)), {
+      threshold: STICKY_BAR_THRESHOLD,
+    });
     observer.observe(cta);
     return () => observer.disconnect();
   }, []);
 
   return (
     <div
+      data-testid="sticky-buy-bar"
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 bg-[#FFFDFD] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.12)] transition-transform duration-200 lg:hidden",
         // invisible, а не aria-hidden: прихована кнопка не має ловити фокус клавіатури.

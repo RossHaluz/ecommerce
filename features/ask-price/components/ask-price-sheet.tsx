@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { productTitle } from "@/entities/product/model/product-heading";
 import { useIsSmallScreen } from "@/hooks/useIsSmallScreen";
 import { askPriceText, type AskPriceSubject } from "../model/ask-price-text";
+import { trackAskPriceOpen } from "../model/track-ask-price-open";
 import { AskPriceForm } from "./ask-price-form";
 import { AskPriceMessengers } from "./ask-price-messengers";
 
@@ -24,7 +25,10 @@ export const AskPriceSheet = ({ product, renderTrigger }: AskPriceSheetProps) =>
 
   return (
     <>
-      {renderTrigger(() => setOpen(true))}
+      {renderTrigger(() => {
+        setOpen(true);
+        trackAskPriceOpen(product.id);
+      })}
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent
           side={isPhone ? "bottom" : "right"}

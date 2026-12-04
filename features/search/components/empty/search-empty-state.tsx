@@ -3,6 +3,7 @@ import { Link } from "@/i18n/routing";
 import { searchResultsHref } from "../../model/results-href";
 import { FindForMeForm } from "./find-for-me-form";
 import { SearchTips } from "./search-tips";
+import { TrackNoResults } from "./track-no-results";
 
 /**
  * Нічого не знайшли — не глухий кут, а заявка: менеджер шукає деталь під замовлення.
@@ -13,6 +14,7 @@ export const SearchEmptyState = ({ query, withinModel = false }: { query: string
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <TrackNoResults query={query} withinModel={withinModel} />
       <section className="flex flex-col gap-4 rounded-xl bg-white p-4 lg:p-6">
         <div className="flex flex-col gap-1.5">
           <h2 className="m-0 text-xl font-extrabold text-[#2E2E2E]">{t("emptyTitle")}</h2>
