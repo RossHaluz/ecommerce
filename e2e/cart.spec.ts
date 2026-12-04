@@ -13,6 +13,15 @@ const cartCounter = (page: import("@playwright/test").Page) =>
   page.getByRole("button", { name: /^Кошик: \d+$/ }).first();
 const cartLabel = (count: number) => `Кошик: ${count}`;
 
+/** «Купити» відкриває вікно «Додано в кошик»; поки воно відкрите, шапка з лічильником недоступна — закриваємо. */
+const buyAndCloseConfirmation = async (page: import("@playwright/test").Page) => {
+  await page.getByRole("button", { name: "Купити" }).first().click();
+  const confirmation = page.getByRole("dialog", { name: "Додано в кошик" });
+  await expect(confirmation).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(confirmation).toBeHidden();
+};
+
 test.describe("кошик", () => {
   test("товар додається — лічильник росте, показується підтвердження", async ({
     page,
@@ -22,9 +31,8 @@ test.describe("кошик", () => {
 
     await expect(cartCounter(page)).toHaveAccessibleName(cartLabel(0));
 
-    await page.getByRole("button", { name: "Купити" }).first().click();
+    await buyAndCloseConfirmation(page);
 
-    await expect(page.getByText("Товар доданий до Вашого кошика!")).toBeVisible();
     await expect(cartCounter(page)).toHaveAccessibleName(cartLabel(1));
   });
 
@@ -35,7 +43,7 @@ test.describe("кошик", () => {
    */
   test("кошик виживає перезавантаження", async ({ page, catalog }) => {
     await page.goto(`/product/${catalog.productSlug}`);
-    await page.getByRole("button", { name: "Купити" }).first().click();
+    await buyAndCloseConfirmation(page);
     await expect(cartCounter(page)).toHaveAccessibleName(cartLabel(1));
 
     await page.reload();
@@ -45,7 +53,7 @@ test.describe("кошик", () => {
 
   test("доданий товар доходить до чекауту", async ({ page, catalog }) => {
     await page.goto(`/product/${catalog.productSlug}`);
-    await page.getByRole("button", { name: "Купити" }).first().click();
+    await buyAndCloseConfirmation(page);
     await expect(cartCounter(page)).toHaveAccessibleName(cartLabel(1));
 
     await page.goto("/checkout");
