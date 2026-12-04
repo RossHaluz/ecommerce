@@ -1,10 +1,10 @@
-export interface ReturnsSectionContent {
+export interface PolicySectionContent {
   title: string;
   text?: string;
   items?: string[];
 }
 
-export const ReturnsSection = ({ title, text, items }: ReturnsSectionContent) => (
+export const PolicySection = ({ title, text, items }: PolicySectionContent) => (
   <section className="flex flex-col gap-2">
     <h2 className="text-base font-bold text-[#111111]">{title}</h2>
     {text && <p className="text-[15px] leading-6 text-[#484848]">{text}</p>}
