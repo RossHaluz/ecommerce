@@ -38,11 +38,14 @@ export const StickyBuyBar = ({ product }: { product: Product }) => {
       )}
     >
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="text-xl font-extrabold text-[#C0092A]">{Number(product.price) ? format(product.price) : t("negotiablePrice")}</span>
+        <span className="text-lg font-extrabold text-[#C0092A] min-[375px]:text-xl">
+          {Number(product.price) ? format(product.price) : t("negotiablePrice")}
+        </span>
         <StockStatus quantity={product.quantity} className="text-xs font-bold" />
       </div>
-      <FavoriteButton product={product} variant="outline" className="h-12 w-12" />
-      <div className="w-[160px]">
+      <FavoriteButton product={product} variant="outline" className="h-12 w-12 shrink-0" />
+      {/* A fixed 160px button left a 320–360px phone ~60px for the price, so it wrapped under the heart. */}
+      <div className="min-w-0 max-w-[160px] flex-1">
         {Number(product.price) ? (
           <ProductBtn item={product} compact className="h-12 text-base" />
         ) : (
