@@ -15,6 +15,19 @@ describe("buildProductMeta", () => {
     );
   });
 
+  it("does not repeat a model the manager already wrote into the name, nor call a Jeep part Audi", () => {
+    const jeep = {
+      ...product,
+      title: "Захист днища jeep grand cherokee wk2 (2010–2022)",
+      catalog_number: "68191341",
+      models: [{ model: { name: "Jeep Grand Cherokee WK2 (2010–2022)" } }],
+    };
+    const meta = buildProductMeta(jeep);
+
+    expect(meta.title).toBe("68191341 — Захист днища jeep grand cherokee wk2 (2010–2022) | Audiparts");
+    expect(meta.description).toMatch(/^Купити Захист днища jeep grand cherokee wk2 \(2010–2022\) 68191341\. В наявності\./);
+  });
+
   it("keeps the title short by naming at most two models", () => {
     const models = ["Q7 4M 2015-2019", "Q7 4M 2020-2024", "Q8 2018- 2023"].map((name) => ({
       model: { name },
