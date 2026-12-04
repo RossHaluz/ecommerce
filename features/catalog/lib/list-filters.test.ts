@@ -16,8 +16,13 @@ describe("readFilters", () => {
     expect(readFilters("?sortByPrice=random&stockStatus=x&feature=turbo&priced=yes")).toEqual(DEFAULT_FILTERS);
   });
 
-  it("shows the newest parts first by default", () => {
-    expect(DEFAULT_FILTERS.sort).toBe("new");
+  it("shows the most viewed parts first by default", () => {
+    expect(DEFAULT_FILTERS.sort).toBe("popular");
+  });
+
+  it("keeps «new arrivals» as an explicit choice in the address", () => {
+    expect(readFilters("?sortByPrice=new").sort).toBe("new");
+    expect(filtersQuery("", { ...DEFAULT_FILTERS, sort: "new" })).toBe("?sortByPrice=new");
   });
 
   it("ignores a repeated feature", () => {
