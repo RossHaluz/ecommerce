@@ -14,6 +14,15 @@ describe("buildProductHeading", () => {
     expect(buildProductHeading({ title: "фара ліва", models: [model("TOUAREG 2018-")] })).toBe("Фара ліва для TOUAREG (2018+)");
   });
 
+  it("не повторює модель, яку менеджер уже вписав у назву", () => {
+    expect(
+      buildProductHeading({
+        title: "захист днища jeep grand cherokee wk2 (2010–2022)",
+        models: [model("Jeep Grand Cherokee WK2 (2010–2022)")],
+      })
+    ).toBe("Захист днища jeep grand cherokee WK2 (2010–2022)");
+  });
+
   it("кілька моделей у заголовок не пхає — для них є блок «Підходить до»", () => {
     expect(buildProductHeading({ title: "решітка", models: [model("Q7 4M 2015-2019"), model("Q8 2018- 2023")] })).toBe(
       "Решітка"

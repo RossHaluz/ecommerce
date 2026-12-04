@@ -1,6 +1,7 @@
 import { formatModelName } from "@/lib/seo/format-model-name";
 import { isAudiModel } from "@/lib/seo/model-brand";
 import { isInStock } from "./is-in-stock";
+import { titleNamesModel } from "./title-names-model";
 import { hideSoldPageFromGoogle, type SoldPageSource } from "./sold-page-indexing";
 
 export interface ProductMetaSource extends SoldPageSource {
@@ -31,6 +32,13 @@ const forModels = (names: string[]) => {
   return tidy([...audiPart, ...other].join(", "));
 };
 
+// A model the manager already wrote into the name is not repeated; when that was every model, nothing is added,
+// or a Jeep part would get the shop-wide «Audi (Ауді)».
+const forModelsNotInTitle = (title: string, names: string[]) => {
+  const missing = names.filter((name) => !titleNamesModel(title, name));
+  return names.length && !missing.length ? "" : forModels(missing);
+};
+
 /**
  * OE-номер іде першим: за ним шукають найчастіше, а кінець довгого
  * заголовка Google обрізає.
@@ -39,12 +47,14 @@ export function buildProductMeta(product: ProductMetaSource, now: Date = new Dat
   const name = tidy(product.title);
   const oe = tidy(product.catalog_number ?? "");
   const models = modelNames(product);
+  const titleModels = forModelsNotInTitle(name, models.slice(0, MAX_TITLE_MODELS));
+  const descriptionModels = forModelsNotInTitle(name, models);
   const stock = product.isArchived ? "Продано" : isInStock(product.quantity) ? "В наявності" : "Під замовлення";
 
   return {
     // Продану сторінку 60 днів лишаємо в пошуку (позиції + схожі в наявності), далі — лише для старих посилань.
     ...(hideSoldPageFromGoogle(product, now) && { robots: { index: false, follow: true } }),
-    title: `${oe ? `${oe} — ` : ""}${capitalize(name)} ${forModels(models.slice(0, MAX_TITLE_MODELS))} | Audiparts`,
-    description: `Купити ${name}${oe ? ` ${oe}` : ""} для ${forModels(models)}. ${stock}. Оригінальна запчастина, доставка Новою поштою по всій Україні за 2–3 дні.`,
+    title: tidy(`${oe ? `${oe} — ` : ""}${capitalize(name)} ${titleModels} | Audiparts`),
+    description: `Купити ${name}${oe ? ` ${oe}` : ""}${descriptionModels && ` для ${descriptionModels}`}. ${stock}. Оригінальна запчастина, доставка Новою поштою по всій Україні за 2–3 дні.`,
   };
 }
