@@ -67,7 +67,7 @@ test.describe("сторінка товару", () => {
 
     // price = 0 означає «Ціна договірна» — це легітимний стан, не дефект.
     await expect(
-      page.getByText(/\$[\d,.]+|Ціна договірна/).first()
+      page.getByText(/\d[\d\s]*₴|\$[\d,.]+|Ціна договірна/).first()
     ).toBeVisible();
   });
 
