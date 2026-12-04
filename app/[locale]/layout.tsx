@@ -10,6 +10,7 @@ import {
 import { AnalyticsOnFirstInteraction } from "@/components/analytics/analytics-on-first-interaction";
 import { RememberAdVisit } from "@/components/analytics/remember-ad-visit";
 import { TrackPhoneClicks } from "@/components/analytics/track-phone-clicks";
+import { ReportInp } from "@/components/analytics/report-inp";
 import { ToastContainer } from "react-toastify";
 import { HydrationBoundary } from "@tanstack/react-query";
 
@@ -116,6 +117,7 @@ const LocaleLayout = async ({
       <AnalyticsOnFirstInteraction />
       <RememberAdVisit />
       <TrackPhoneClicks />
+      <ReportInp />
     </html>
   );
 };
