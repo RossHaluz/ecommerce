@@ -7,6 +7,7 @@ export interface StoredOrder {
   firstName?: string;
   lastName?: string;
   phone?: string;
+  email?: string;
   city?: string;
   separation?: string;
   address?: string;
