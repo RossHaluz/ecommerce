@@ -1,54 +1,49 @@
 "use client";
-import { MouseEvent, useState } from "react";
-import Image from "next/image";
+
+import { useState, type MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSwipeable } from "react-swipeable";
+import { useTranslations } from "next-intl";
+import { FullscreenControl } from "./fullscreen-control";
+import { ZoomablePhoto } from "./zoomable-photo";
 
 interface FullscreenGalleryProps {
   images: string[];
+  alt: string;
   initialIndex?: number;
   onClose: () => void;
 }
 
-const FullscreenGallery: React.FC<FullscreenGalleryProps> = ({
-  images,
-  initialIndex = 0,
-  onClose,
-}) => {
+const FullscreenGallery = ({ images, alt, initialIndex = 0, onClose }: FullscreenGalleryProps) => {
+  const t = useTranslations("a11y");
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [isPrev, setIsPrev] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
 
-  const handlers = useSwipeable({
-    onSwipedLeft: () => handleNext(),
-    onSwipedRight: () => handlePrev(),
-    preventScrollOnSwipe: true,
-  });
-
-  const handleCloseBackdrop = (e: MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget) {
-      onClose();
-    }
-  };
-
-  const handleNext = () => {
+  const showNext = () => {
     setIsPrev(false);
-    setCurrentIndex((prevIndex) =>
-      prevIndex === images.length - 1 ? 0 : prevIndex + 1
-    );
+    setZoomed(false);
+    setCurrentIndex((index) => (index + 1) % images.length);
   };
 
-  const handlePrev = () => {
+  const showPrev = () => {
     setIsPrev(true);
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? images.length - 1 : prevIndex - 1
-    );
+    setZoomed(false);
+    setCurrentIndex((index) => (index - 1 + images.length) % images.length);
+  };
+
+  // A zoomed photo pans by dragging, so a drag must not flip to the next photo.
+  const swipeHandlers = useSwipeable({ onSwipedLeft: showNext, onSwipedRight: showPrev, preventScrollOnSwipe: true });
+
+  const closeOnBackdrop = (event: MouseEvent<HTMLDivElement>) => {
+    if (event.target === event.currentTarget) onClose();
   };
 
   return (
     <div
-      className="fixed top-0 left-0 w-full h-full bg-black/90 z-50 flex items-center justify-center"
-      {...handlers}
-      onClick={handleCloseBackdrop}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
+      {...(zoomed ? {} : swipeHandlers)}
+      onClick={closeOnBackdrop}
     >
       <AnimatePresence>
         <motion.div
@@ -59,38 +54,28 @@ const FullscreenGallery: React.FC<FullscreenGalleryProps> = ({
           transition={{ duration: 0.3, ease: "easeInOut" }}
           className="relative h-[90%] w-full"
         >
-          <Image
+          <ZoomablePhoto
             src={`${process.env.BACKEND_URL}/products/${images[currentIndex]}`}
-            alt="Gallery Image"
-            fill
-            objectFit="contain"
-            priority={true}
+            alt={alt}
+            zoomed={zoomed}
+            onToggle={() => setZoomed((value) => !value)}
           />
         </motion.div>
       </AnimatePresence>
 
-      {/* Кнопка закриття */}
-      <button
-        onClick={onClose}
-        className="absolute top-4 right-4 text-white text-2xl"
-      >
+      <FullscreenControl label={t("close")} onClick={onClose} className="right-4 top-4">
         &#10005;
-      </button>
-
-      {/* Кнопки навігації */}
-      <button
-        onClick={handlePrev}
-        className="absolute left-4 text-white text-2xl"
-      >
-        &#10094;
-      </button>
-
-      <button
-        onClick={handleNext}
-        className="absolute right-4 text-white text-2xl"
-      >
-        &#10095;
-      </button>
+      </FullscreenControl>
+      {images.length > 1 && (
+        <>
+          <FullscreenControl label={t("previousPhoto")} onClick={showPrev} className="left-4">
+            &#10094;
+          </FullscreenControl>
+          <FullscreenControl label={t("nextPhoto")} onClick={showNext} className="right-4">
+            &#10095;
+          </FullscreenControl>
+        </>
+      )}
     </div>
   );
 };

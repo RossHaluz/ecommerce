@@ -65,6 +65,7 @@
     "nextPhoto": "Наступне фото",
     "photo": "Фото {number}",
     "zoomPhoto": "Збільшити фото",
+    "unzoomPhoto": "Зменшити фото",
     "back": "Назад",
     "previousPage": "Попередня сторінка",
     "nextPage": "Наступна сторінка",

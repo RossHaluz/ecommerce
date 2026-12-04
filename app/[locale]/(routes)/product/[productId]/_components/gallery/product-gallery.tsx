@@ -63,6 +63,7 @@ export const ProductGallery = ({ images, alt: partAlt }: ProductGalleryProps) =>
 
       {fullscreenFrom !== null && (
         <FullscreenGallery
+          alt={alt}
           initialIndex={fullscreenFrom}
           onClose={() => setFullscreenFrom(null)}
           images={images.map((image) => image.url)}
