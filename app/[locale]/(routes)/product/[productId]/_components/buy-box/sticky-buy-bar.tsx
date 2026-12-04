@@ -10,7 +10,7 @@ import ProductBtn from "../product-btn";
 import { FavoriteButton } from "@/features/favorites";
 import { AskPriceButton } from "@/features/ask-price";
 import { MAIN_BUY_CTA_ID } from "./main-buy-cta";
-import { isStickyBarVisible } from "./sticky-bar-visibility";
+import { isStickyBarVisible, STICKY_BAR_THRESHOLD } from "./sticky-bar-visibility";
 
 /** Телефон: ціна й «Купити» завжди під пальцем, поки гортають фото й характеристики. */
 export const StickyBuyBar = ({ product }: { product: Product }) => {
@@ -21,7 +21,9 @@ export const StickyBuyBar = ({ product }: { product: Product }) => {
   useEffect(() => {
     const cta = document.getElementById(MAIN_BUY_CTA_ID);
     if (!cta) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(isStickyBarVisible(entry)));
+    const observer = new IntersectionObserver(([entry]) => setVisible(isStickyBarVisible(entry)), {
+      threshold: STICKY_BAR_THRESHOLD,
+    });
     observer.observe(cta);
     return () => observer.disconnect();
   }, []);

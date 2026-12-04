@@ -13,8 +13,8 @@ test("телефон: панель «Купити» видно, поки гол�
   const bar = page.getByTestId("sticky-buy-bar");
   const mainCta = page.locator("#main-buy-cta");
 
-  const ctaBelowFold = await mainCta.evaluate((el) => el.getBoundingClientRect().top >= innerHeight);
-  if (ctaBelowFold) await expect(bar).toBeVisible();
+  const ctaNotFullyShown = await mainCta.evaluate((el) => el.getBoundingClientRect().bottom > innerHeight);
+  if (ctaNotFullyShown) await expect(bar).toBeVisible();
   await mainCta.scrollIntoViewIfNeeded();
   await expect(bar).toBeHidden();
 });
