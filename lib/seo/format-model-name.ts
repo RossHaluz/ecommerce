@@ -6,7 +6,8 @@ const fullYear = (year: string) => (year.length === 2 ? `20${year}` : year);
  */
 export function formatModelName(raw: string): string {
   const name = raw.replace(/\s+/g, " ").trim();
-  const match = name.match(/^(.*?)\s*\(?\s*(\d{2,4})\s*(-)?\s*(\d{2,4})?\s*\)?$/);
+  // Managers type the year range with a hyphen as well as an en or em dash.
+  const match = name.match(/^(.*?)\s*\(?\s*(\d{2,4})\s*([-–—])?\s*(\d{2,4})?\s*\)?$/);
   if (!match || !match[1]) return name;
 
   const [, base, from, dash, to] = match;
