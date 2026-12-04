@@ -1,5 +1,6 @@
 import { usdToUah } from "@/lib/format/price";
-import { buildProductHeading, type ProductHeadingSource } from "./product-heading";
+import { type ProductHeadingSource } from "./product-heading";
+import { merchantTitle } from "./merchant-title";
 import { productHref } from "./product-href";
 import { productImageUrl } from "./product-image-url";
 import { isInStock } from "./is-in-stock";
@@ -57,7 +58,7 @@ export function toMerchantFeedItem(
   const images = leadWithLargePhoto(product.images ?? []).map((image) => productImageUrl(image.url)).filter((url): url is string => url !== null);
   if (!(priceUsd > 0) || images.length === 0 || !isInStock(product.quantity) || !product.condition) return null;
 
-  const title = buildProductHeading(product);
+  const title = merchantTitle(product);
   const productType =
     categoryPaths && merchantProductType((product.categories ?? []).map((ref) => ref.categoryId), categoryPaths);
   // Той самий опис, що на сторінці; російські фрази — лише для пошуку Google, не для Shopping. У списку категорії —
@@ -74,7 +75,7 @@ export function toMerchantFeedItem(
     availability: "in_stock",
     condition: product.condition,
     ...(isAudiPart(product.models) && { brand: "Audi" as const }),
-    ...(product.catalog_number && { mpn: product.catalog_number }),
+    ...(product.catalog_number?.trim() && { mpn: product.catalog_number.trim() }),
     ...(productType && { productType }),
   };
 }

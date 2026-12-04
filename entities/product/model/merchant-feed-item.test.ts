@@ -33,7 +33,7 @@ describe("toMerchantFeedItem", () => {
       brand: "Audi",
       mpn: "4M8941035",
     });
-    expect(item?.title).toBe("Комплект фар matrix Q8 для Audi Q8 (2018–2023)");
+    expect(item?.title).toBe("Комплект фар matrix Q8 для Audi Q8 (2018–2023) 4M8941035");
     expect(item?.imageLink).toMatch(/\/products\/8530-1\.JPG$/);
     expect(item?.additionalImageLinks).toHaveLength(1);
   });
