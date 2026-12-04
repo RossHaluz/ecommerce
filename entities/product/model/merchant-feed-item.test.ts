@@ -71,8 +71,8 @@ describe("toMerchantFeedItem", () => {
     ];
     const item = toMerchantFeedItem({ ...product, images }, context);
 
-    expect(item?.imageLink).toMatch(/\/products\/8530-2\.webp$/);
-    expect(item?.additionalImageLinks[0]).toMatch(/\/products\/8530-1\.webp$/);
+    expect(item?.imageLink).toMatch(/\/products\/8530-2\.webp\?v=1600x900$/);
+    expect(item?.additionalImageLinks[0]).toMatch(/\/products\/8530-1\.webp\?v=800x450$/);
   });
 
   it("caps extra photos at the 10 Google accepts", () => {
