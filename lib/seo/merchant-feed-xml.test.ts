@@ -14,6 +14,7 @@ const item: MerchantFeedItem = {
   condition: "used",
   brand: "Audi",
   mpn: "4M8941035",
+  customLabels: ["price-10k-plus", "popular"],
 };
 
 const build = (items: MerchantFeedItem[]) => buildMerchantFeedXml(items, { siteUrl: "https://audiparts.com.ua" });
@@ -29,6 +30,12 @@ describe("buildMerchantFeedXml", () => {
     expect(xml).toContain("<g:condition>used</g:condition>");
     expect(xml).toContain("<g:mpn>4M8941035</g:mpn>");
     expect(xml).toContain("<g:additional_image_link>https://api.audiparts.com.ua/products/8530-2.JPG</g:additional_image_link>");
+  });
+
+  it("writes the bid-group labels as custom_label_0 and custom_label_1", () => {
+    const xml = build([item]);
+    expect(xml).toContain("<g:custom_label_0>price-10k-plus</g:custom_label_0>");
+    expect(xml).toContain("<g:custom_label_1>popular</g:custom_label_1>");
   });
 
   it("writes the brand only when the offer has one", () => {

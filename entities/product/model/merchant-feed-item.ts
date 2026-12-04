@@ -8,6 +8,7 @@ import { merchantProductType, type CategoryPaths } from "./merchant-product-type
 import { leadWithLargePhoto, type SizedPhoto } from "./lead-with-large-photo";
 import { buildProductPassport, passportText, type PassportTranslate } from "./product-passport";
 import { isAudiPart } from "./is-audi-part";
+import { popularityLabel, priceBandLabel } from "./merchant-custom-labels";
 
 export interface MerchantFeedSource extends ProductHeadingSource {
   product_name: string;
@@ -19,6 +20,7 @@ export interface MerchantFeedSource extends ProductHeadingSource {
   images?: SizedPhoto[];
   condition?: "used" | "new";
   categories?: { categoryId: string }[];
+  popularity?: number;
 }
 
 export interface MerchantFeedItem {
@@ -35,6 +37,8 @@ export interface MerchantFeedItem {
   brand?: "Audi";
   mpn?: string;
   productType?: string;
+  /** custom_label_0, custom_label_1 — price band and popularity, for bid groups in the Shopping campaign. */
+  customLabels: [string, string];
 }
 
 // Google takes at most 10 extra photos per offer.
@@ -59,6 +63,7 @@ export function toMerchantFeedItem(
   if (!(priceUsd > 0) || images.length === 0 || !isInStock(product.quantity) || !product.condition) return null;
 
   const title = merchantTitle(product);
+  const priceUah = usdToUah(priceUsd, usdToUahRate);
   const productType =
     categoryPaths && merchantProductType((product.categories ?? []).map((ref) => ref.categoryId), categoryPaths);
   // Той самий опис, що на сторінці; російські фрази — лише для пошуку Google, не для Shopping. У списку категорії —
@@ -71,11 +76,12 @@ export function toMerchantFeedItem(
     link: `${siteUrl}${productHref(product.product_name)}`,
     imageLink: images[0],
     additionalImageLinks: images.slice(1, 1 + MAX_EXTRA_IMAGES),
-    price: `${usdToUah(priceUsd, usdToUahRate)} UAH`,
+    price: `${priceUah} UAH`,
     availability: "in_stock",
     condition: product.condition,
     ...(isAudiPart(product.models) && { brand: "Audi" as const }),
     ...(product.catalog_number?.trim() && { mpn: product.catalog_number.trim() }),
     ...(productType && { productType }),
+    customLabels: [priceBandLabel(priceUah), popularityLabel(product.popularity)],
   };
 }

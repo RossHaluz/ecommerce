@@ -18,9 +18,18 @@ const product = {
   images: [{ url: "8530-1.JPG" }, { url: "8530-2.JPG" }],
   condition: "used" as const,
   models: [{ model: { name: "Q8 2018- 2023" } }],
+  popularity: 7,
 };
 
 describe("toMerchantFeedItem", () => {
+  it("labels the offer by its hryvnia price band and popularity for Shopping bid groups", () => {
+    expect(toMerchantFeedItem(product, context)?.customLabels).toEqual(["price-10k-plus", "popular"]);
+    expect(toMerchantFeedItem({ ...product, price: 10, popularity: undefined }, context)?.customLabels).toEqual([
+      "price-0-1k",
+      "not-viewed",
+    ]);
+  });
+
   it("builds the offer the product page shows: same heading, hryvnia price, condition, OE number", () => {
     const item = toMerchantFeedItem(product, context);
 

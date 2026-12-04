@@ -33,6 +33,7 @@ function itemXml(item: MerchantFeedItem) {
     ...(item.mpn ? [tag("mpn", item.mpn)] : []),
     tag("google_product_category", PRODUCT_CATEGORY),
     ...(item.productType ? [tag("product_type", item.productType)] : []),
+    ...item.customLabels.map((label, index) => tag(`custom_label_${index}`, label)),
     "</item>",
   ].join("");
 }
