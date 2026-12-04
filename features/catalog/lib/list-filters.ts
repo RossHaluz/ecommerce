@@ -1,6 +1,6 @@
 import { isBadgeKey, type BadgeKey } from "@/entities/product/model/title-badges";
 
-export const SORTS = ["new", "desc", "asc"] as const;
+export const SORTS = ["popular", "new", "desc", "asc"] as const;
 export const STOCKS = ["all", "in_stock", "pre_order"] as const;
 
 export type Sort = (typeof SORTS)[number];
@@ -15,8 +15,8 @@ export interface ListFilters {
   priced: boolean;
 }
 
-// Бекенд без параметра показує спершу нові надходження з ціною — це й є «за замовчуванням».
-export const DEFAULT_FILTERS: ListFilters = { sort: "new", stock: "all", features: [], priced: false };
+// Бекенд без параметра показує спершу найпереглядуваніші товари з ціною — це й є «за замовчуванням».
+export const DEFAULT_FILTERS: ListFilters = { sort: "popular", stock: "all", features: [], priced: false };
 
 const pick = <T extends string>(allowed: readonly T[], value: string | null, fallback: T): T =>
   allowed.includes(value as T) ? (value as T) : fallback;
