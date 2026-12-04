@@ -9,7 +9,7 @@ export const TrackViewItem = ({ item }: { item: AnalyticsItem }) => {
   useEffect(() => {
     trackDeferredEvent("view_item", cartEvent([item]));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- одна подія на товар, не на кожен рендер
-  }, [item.id]);
+  }, [item.product_name]);
 
   return null;
 };

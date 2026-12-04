@@ -9,6 +9,7 @@ import { leadWithLargePhoto, type SizedPhoto } from "./lead-with-large-photo";
 import { buildProductPassport, passportText, type PassportTranslate } from "./product-passport";
 import { isAudiPart } from "./is-audi-part";
 import { popularityLabel, priceBandLabel } from "./merchant-custom-labels";
+import { merchantOfferId } from "./merchant-offer-id";
 
 export interface MerchantFeedSource extends ProductHeadingSource {
   product_name: string;
@@ -70,7 +71,7 @@ export function toMerchantFeedItem(
   // лише id, а опису вони потрібні тільки для тих фраз.
   const passport = buildProductPassport({ ...product, categories: undefined }, passportT, { withRussianPhrases: false });
   return {
-    id: product.article || product.product_name,
+    id: merchantOfferId(product),
     title,
     description: passportText(passport, product.description),
     link: `${siteUrl}${productHref(product.product_name)}`,
