@@ -18,11 +18,14 @@ export const suggestionModel = (items: CartLineLike[] | undefined): string | nul
   return null;
 };
 
-/** Без того, що вже в кошику, і без повторів: «купіть ще раз те саме» — не порада. */
+/**
+ * Без того, що вже в кошику, і без повторів: «купіть ще раз те саме» — не порада.
+ * Без ціни — теж: «+» поклав би рядок за 0 ₴ прямо в замовлення.
+ */
 export const pickSuggestions = (products: Product[] | undefined, items: CartLineLike[] | undefined): Product[] => {
   const seen = new Set((items ?? []).map((item) => item.id));
   return (products ?? []).filter((product) => {
-    if (seen.has(product.id)) return false;
+    if (!(Number(product.price) > 0) || seen.has(product.id)) return false;
     seen.add(product.id);
     return true;
   });
