@@ -1,11 +1,9 @@
 "use client";
 import { ChevronUp } from "lucide-react";
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
-import { hasStickyBottomBar } from "@/lib/routing/has-sticky-bottom-bar";
 import { useDispatch } from "react-redux";
 import { handleIsShowScrollUp } from "@/redux/scroll-up/slice";
 import { useSelector } from "react-redux";
@@ -15,7 +13,6 @@ const ScrollUp = () => {
  const dispatch = useDispatch();
  const isShow = useSelector(selectIsShow);
  const t = useTranslations("a11y");
- const hideOnPhone = hasStickyBottomBar(usePathname());
 
   useEffect(() => {
     const toggleVisibility = () => {
@@ -40,10 +37,10 @@ const ScrollUp = () => {
       type="button"
       aria-label={t("scrollToTop")}
       onClick={handleScrollUp}
-      className={cn('fixed group right-8 bottom-36 lg:bottom-32  z-[11] h-12 w-12 p-3 rounded-full cursor-pointer shadow-custom-shadow bg-[#ffffff]  text-[#303030] border-none transition-all duration-300 flex items-center justify-center', {
+      // Телефон: кнопка лягала на «Купити» в картці, а знизу вже є меню навігації.
+      className={cn('fixed group right-8 bottom-32 max-lg:hidden z-[11] h-12 w-12 p-3 rounded-full cursor-pointer shadow-custom-shadow bg-[#ffffff]  text-[#303030] border-none transition-all duration-300 flex items-center justify-center', {
         "opacity-100 translate-y-0": isShow,
         "opacity-0 translate-y-10 pointer-events-none": !isShow,
-        "max-lg:hidden": hideOnPhone,
       })}
     >
       <ChevronUp size={36} className=" group-hover:stroke-white" />

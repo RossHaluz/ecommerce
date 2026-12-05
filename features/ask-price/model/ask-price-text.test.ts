@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { askPriceText } from "./ask-price-text";
+import { askPriceText, partQuestionText } from "./ask-price-text";
 
 describe("askPriceText", () => {
   it("names the part, its numbers and its page so the manager opens exactly it", () => {
@@ -10,5 +10,13 @@ describe("askPriceText", () => {
 
   it("leaves out numbers the part does not have", () => {
     expect(askPriceText({ id: "p2", title: "фара", product_name: "fara" })).toBe("Хочу дізнатися ціну до: Фара, https://audiparts.com.ua/product/fara");
+  });
+});
+
+describe("partQuestionText", () => {
+  it("asks about a priced part with the same numbers and link", () => {
+    expect(partQuestionText({ id: "p3", title: "крило a6 c7 r", catalog_number: "4G0821102", article: "5811", product_name: "krylo-5811" })).toBe(
+      "Питання щодо: Крило A6 C7 r, OE 4G0821102, арт. 5811, https://audiparts.com.ua/product/krylo-5811",
+    );
   });
 });
