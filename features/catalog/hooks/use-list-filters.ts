@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/routing";
-import { DEFAULT_FILTERS, filtersQuery, readFilters, type ListFilters } from "../lib/list-filters";
+import { clearFilters, filtersQuery, readFilters, type ListFilters } from "../lib/list-filters";
 
 /** Потребує <Suspense> вище: інакше useSearchParams зробив би сторінку списку некешованою. */
 export const useListFilters = () => {
@@ -13,5 +13,5 @@ export const useListFilters = () => {
 
   const apply = (next: ListFilters) => router.push(`${pathname}${filtersQuery(search, next)}`, { scroll: false });
 
-  return { filters, apply, reset: () => apply(DEFAULT_FILTERS) };
+  return { filters, apply, reset: () => apply(clearFilters(filters)) };
 };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_FILTERS, activeFilterCount, filtersQuery, readFilters, toggleFeature } from "./list-filters";
+import { DEFAULT_FILTERS, activeFilterCount, clearFilters, filtersQuery, readFilters, toggleFeature } from "./list-filters";
 
 describe("readFilters", () => {
   it("reads sort, stock, features and «with a price» from the address", () => {
@@ -56,7 +56,17 @@ describe("filtersQuery", () => {
 describe("activeFilterCount", () => {
   it("counts only what differs from the defaults, each feature separately", () => {
     expect(activeFilterCount(DEFAULT_FILTERS)).toBe(0);
-    expect(activeFilterCount({ sort: "asc", stock: "pre_order", features: ["left", "matrix"], priced: true })).toBe(5);
+    expect(activeFilterCount({ sort: "popular", stock: "pre_order", features: ["left", "matrix"], priced: true })).toBe(4);
+  });
+
+  it("does not count the sort order — it narrows nothing and has its own button", () => {
+    expect(activeFilterCount({ ...DEFAULT_FILTERS, sort: "asc" })).toBe(0);
+  });
+});
+
+describe("clearFilters", () => {
+  it("drops every filter but keeps the chosen sort order", () => {
+    expect(clearFilters({ sort: "asc", stock: "in_stock", features: ["left"], priced: true })).toEqual({ ...DEFAULT_FILTERS, sort: "asc" });
   });
 });
 

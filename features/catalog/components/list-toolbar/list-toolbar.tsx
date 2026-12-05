@@ -6,6 +6,7 @@ import CustomizerLayout from "@/components/сustomizer-layout";
 import { FiltersButton, FiltersButtonPlaceholder } from "./filters-button";
 import { ActiveFilterChips } from "./active-filter-chips";
 import { CategoryChips } from "./category-chips";
+import { SortSelect, SortSelectPlaceholder } from "./sort-select";
 
 /** Модель і фільтри прилипають під шапкою: що звужує список, видно й змінюється з будь-якого місця. */
 // withCategories: у пошуку чипи розділів каталогу не про запит — там свої «Уточніть».
@@ -20,8 +21,13 @@ export const ListToolbar = ({ withModel = true, withCategories = true }: { withM
         <Suspense fallback={null}>
           <ActiveFilterChips />
         </Suspense>
-        <div className="ml-auto hidden md:block">
-          <CustomizerLayout />
+        <div className="ml-auto flex items-center gap-2 md:gap-3">
+          <Suspense fallback={<SortSelectPlaceholder />}>
+            <SortSelect />
+          </Suspense>
+          <div className="hidden md:block">
+            <CustomizerLayout />
+          </div>
         </div>
       </div>
     </div>

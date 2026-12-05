@@ -47,11 +47,14 @@ export const filtersQuery = (search: string, next: ListFilters) => {
   return text ? `?${text}` : "";
 };
 
+// Без сортування: воно не звужує список і видне на власній кнопці.
 export const activeFilterCount = (filters: ListFilters) =>
-  Number(filters.sort !== DEFAULT_FILTERS.sort) +
   Number(filters.stock !== DEFAULT_FILTERS.stock) +
   filters.features.length +
   Number(filters.priced);
+
+/** «Скинути» знімає фільтри, а вибраний порядок лишає: він на власній кнопці, не у вікні фільтрів. */
+export const clearFilters = (filters: ListFilters): ListFilters => ({ ...DEFAULT_FILTERS, sort: filters.sort });
 
 /** Тап по чипу ознаки: додає її або знімає, якщо вже вибрана. */
 export const toggleFeature = (filters: ListFilters, key: BadgeKey): ListFilters => ({

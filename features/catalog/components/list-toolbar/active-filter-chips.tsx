@@ -13,7 +13,6 @@ export const ActiveFilterChips = () => {
   const { filters, apply, reset } = useListFilters();
   const chips = [
     filters.stock !== DEFAULT_FILTERS.stock && { name: labels.stock[filters.stock], clear: () => apply({ ...filters, stock: DEFAULT_FILTERS.stock }) },
-    filters.sort !== DEFAULT_FILTERS.sort && { name: labels.sort[filters.sort], clear: () => apply({ ...filters, sort: DEFAULT_FILTERS.sort }) },
     filters.priced && { name: t("priced"), clear: () => apply({ ...filters, priced: false }) },
   ].filter((chip): chip is { name: string; clear: () => void } => Boolean(chip));
 

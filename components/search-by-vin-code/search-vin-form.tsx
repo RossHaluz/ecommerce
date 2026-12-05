@@ -2,10 +2,8 @@
 import { useForm } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "../ui/form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import CustomInputMask from "@/utils/phone-mask";
-import { UA_PHONE_PATTERN } from "@/lib/format/ua-phone";
 import { cn } from "@/lib/utils";
 import { Textarea } from "../ui/textarea";
 import { Input } from "../ui/input";
@@ -14,37 +12,31 @@ import { Button } from "../ui/button";
 import { toast } from "react-toastify";
 import { submitLead } from "@/features/leads/submit-lead";
 import { NumberedStep } from "./numbered-step";
+import { PhotoPicker } from "./photo-picker";
+import { VIN_LENGTH, buildVinFormSchema, type VinFormValues } from "./vin-form-schema";
 
 interface SearchVinFormProps {
   setIsSuccess: Dispatch<SetStateAction<boolean>>;
 }
 
-const VIN_LENGTH = 17;
 const fieldClass = (invalid: boolean) =>
   cn(
     "py-3 lg:py-2 px-[15px] bg-[#FFFDFD] outline-none text-[#484848] text-base lg:font-semibold border border-solid rounded-[5px]",
     invalid ? "border-red-500" : "border-[#484848]"
   );
 
-const buildSchema = (t: (key: string) => string, tPhone: (key: string) => string) =>
-  z.object({
-    vinCode: z.string().length(VIN_LENGTH, { message: t("vinRequired") }),
-    phone: z.string().regex(UA_PHONE_PATTERN, tPhone("phoneInvalid")),
-    desc: z.string().optional(),
-  });
-
 const SearchVinForm: FC<SearchVinFormProps> = ({ setIsSuccess }) => {
   const t = useTranslations("vin");
   const tPhone = useTranslations("orderOneClick");
   const tCommon = useTranslations("common");
-  const formSchema = buildSchema(t, tPhone);
-  const form = useForm<z.infer<typeof formSchema>>({
+  const formSchema = buildVinFormSchema({ vinLength: t("vinRequired"), vinOrParts: t("vinOrParts"), phoneInvalid: tPhone("phoneInvalid") });
+  const form = useForm<VinFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: { vinCode: "", phone: "", desc: "" },
   });
   const [selectFiles, setSelectFiles] = useState<File[]>([]);
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  const onSubmit = async (values: VinFormValues) => {
     try {
       await submitLead({ ...values, files: selectFiles }, "vin");
       setIsSuccess(true);
@@ -61,10 +53,7 @@ const SearchVinForm: FC<SearchVinFormProps> = ({ setIsSuccess }) => {
             name="vinCode"
             render={({ field, fieldState }) => (
               <FormItem className="flex flex-col gap-1 w-full">
-                <FormLabel>
-                  {t("vinLabel")}
-                  <span className="text-red-600">*</span>
-                </FormLabel>
+                <FormLabel>{t("vinLabel")}</FormLabel>
                 <FormControl>
                   <Input
                     placeholder={t("vinPlaceholder")}
@@ -110,27 +99,19 @@ const SearchVinForm: FC<SearchVinFormProps> = ({ setIsSuccess }) => {
         <NumberedStep n={3}>
           <FormField
             name="desc"
-            render={({ field }) => (
+            render={({ field, fieldState }) => (
               <FormItem className="flex flex-col gap-1 w-full">
                 <FormLabel>{t("partsLabel")}</FormLabel>
                 <FormControl>
-                  <Textarea placeholder={t("partsPlaceholder")} {...field} className={fieldClass(false)} />
+                  <Textarea placeholder={t("partsPlaceholder")} {...field} className={fieldClass(fieldState.invalid)} />
                 </FormControl>
+                <FormMessage className="text-red-500" />
               </FormItem>
             )}
           />
         </NumberedStep>
 
-        <label className="flex flex-col gap-1 text-sm font-medium text-[#484848]">
-          {t("filesLabel")}
-          <Input
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={(e) => setSelectFiles(e.target.files ? Array.from(e.target.files) : [])}
-            className="max-w-max cursor-pointer border border-solid border-gray-300 rounded-lg"
-          />
-        </label>
+        <PhotoPicker files={selectFiles} onChange={setSelectFiles} />
         <Button type="submit" className="max-w-max" disabled={form.formState.isSubmitting}>
           {t("submit")}
         </Button>
