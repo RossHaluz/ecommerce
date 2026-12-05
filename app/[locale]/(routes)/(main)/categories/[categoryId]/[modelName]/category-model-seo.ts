@@ -1,18 +1,20 @@
 import { getTranslations } from "next-intl/server";
-import { formatCategoryName } from "@/lib/seo/format-category-name";
+import { localizedCategoryName } from "@/entities/category/model/category-name-pl";
 import { brandedModelName } from "@/lib/seo/model-brand";
 
 interface CategoryModelSeoInput {
   locale: string;
+  categorySlug: string;
   categoryName: string;
   modelName: string;
   productCount: number;
 }
 
 /** Заголовок, H1 і опис під запит «деталь + модель» — одні й ті самі для метаданих і сторінки. */
-export async function getCategoryModelSeo({ locale, categoryName, modelName, productCount }: CategoryModelSeoInput) {
+export async function getCategoryModelSeo({ locale, categorySlug, categoryName, modelName, productCount }: CategoryModelSeoInput) {
   const t = await getTranslations({ locale, namespace: "seo" });
-  const values = { category: formatCategoryName(categoryName), model: brandedModelName(modelName) };
+  const category = localizedCategoryName({ slug: categorySlug, name: categoryName, locale });
+  const values = { category, model: brandedModelName(modelName) };
   const counted = { ...values, count: productCount };
 
   return {

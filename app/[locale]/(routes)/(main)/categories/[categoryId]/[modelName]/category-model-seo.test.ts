@@ -11,7 +11,7 @@ vi.mock("next-intl/server", () => ({
     createTranslator({ locale, messages: MESSAGES[locale], namespace: namespace as never }),
 }));
 
-const bumpersQ8 = { categoryName: "Бампери", modelName: "Q8 2018- 2023", productCount: 18 };
+const bumpersQ8 = { categorySlug: "bampera", categoryName: "Бампери", modelName: "Q8 2018- 2023", productCount: 18 };
 
 describe("getCategoryModelSeo", () => {
   it("називає кількість і «б/у та нові» в заголовку — те, за що клікають у видачі", async () => {
@@ -28,10 +28,11 @@ describe("getCategoryModelSeo", () => {
     expect(seo.description).not.toMatch(/цін/);
   });
 
-  it("польська — ті самі факти", async () => {
+  it("польська — ті самі факти, і назва категорії польською, а не кирилицею", async () => {
     const seo = await getCategoryModelSeo({ locale: "pl", ...bumpersQ8, productCount: 1 });
 
-    expect(seo.title).toBe("Бампери Audi Q8 (2018–2023) — 1 szt., używane i nowe | Audiparts");
+    expect(seo.title).toBe("Zderzaki Audi Q8 (2018–2023) — 1 szt., używane i nowe | Audiparts");
+    expect(seo.h1).toBe("Zderzaki Audi Q8 (2018–2023)");
     expect(seo.description).toContain("1 część w katalogu");
   });
 });
