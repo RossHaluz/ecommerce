@@ -7,6 +7,7 @@ import { usePathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { listBasePath } from "@/features/catalog/lib/list-page-path";
 import { SearchBox } from "@/features/search";
+import { HIDE_UP_ON_SCROLL } from "@/features/scroll-bars";
 import SearchByVinCode from "@/components/search-by-vin-code/search-by-vin-code";
 import HeaderLogoLink from "./header-logo-link";
 import { HeaderCatalogMenu } from "./catalog-menu/header-catalog-menu";
@@ -35,7 +36,7 @@ const Header = () => {
     <>
       <HeaderTopBar />
       <header
-        className={cn("bg-[#FFFDFD] z-20 has-[[data-search-open]]:z-[60]", {
+        className={cn("bg-[#FFFDFD] z-20 has-[[data-search-open]]:z-[60]", HIDE_UP_ON_SCROLL, {
           // sticky, не fixed: шапка займає своє місце, і сторінкам не треба вгадувати її висоту відступом.
           "sticky top-0": shouldBeFixed || homePage,
           // Панель каталогу позиціюється від шапки — їй потрібен positioned-предок і без sticky.

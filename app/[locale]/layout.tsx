@@ -23,6 +23,7 @@ import ProviderWrapper from "@/redux/provider";
 import ReactQueryProvider from "@/components/react-query-provider";
 import ScrollToTop from "@/components/scroll-to-top";
 import ScrollUp from "@/components/scroll-up";
+import { HideBarsOnScroll } from "@/features/scroll-bars";
 import ContactsWidget from "@/components/contacts-widget";
 import { FavoritesSync } from "@/features/favorites/components/favorites-sync";
 import { NavigationProgress } from "@/components/navigation-progress";
@@ -101,6 +102,7 @@ const LocaleLayout = async ({
                 <NavigationProgress />
                 <ScrollToTop />
                 <ScrollUp />
+                <HideBarsOnScroll />
                 <ContactsWidget />
                 <FavoritesSync />
 
