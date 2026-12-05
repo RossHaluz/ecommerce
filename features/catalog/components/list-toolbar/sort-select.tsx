@@ -8,7 +8,8 @@ import { useFilterLabels } from "./use-filter-labels";
 
 const BUTTON = "relative flex h-11 shrink-0 items-center gap-1.5 rounded-[10px] border border-[#CFCFCF] bg-white px-3 text-[15px] font-extrabold text-[#2E2E2E]";
 // Телефон: лише значок — з підписом назва вибраної моделі поруч обрізалась до «Q7 4M (2…».
-const LABEL = "max-sm:hidden";
+// md, не sm: у tailwind.config sm = 319px, тож max-sm не ховав нічого.
+const LABEL = "max-md:hidden";
 
 /** Заглушка для Suspense: та сама кнопка, щоб у кешованому HTML нічого не стрибало. */
 export const SortSelectPlaceholder = () => {
@@ -37,7 +38,7 @@ export const SortSelect = () => {
         {labels.sort[filters.sort]}
       </span>
       {filters.sort !== DEFAULT_FILTERS.sort && (
-        <span aria-hidden className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#C0092A] sm:hidden" />
+        <span aria-hidden className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#C0092A] md:hidden" />
       )}
       <select
         aria-label={t("sortFirst")}
