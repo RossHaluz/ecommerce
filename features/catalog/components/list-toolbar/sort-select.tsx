@@ -2,11 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { ArrowUpDown } from "lucide-react";
-import { SORTS, type Sort } from "../../lib/list-filters";
+import { DEFAULT_FILTERS, SORTS, type Sort } from "../../lib/list-filters";
 import { useListFilters } from "../../hooks/use-list-filters";
 import { useFilterLabels } from "./use-filter-labels";
 
 const BUTTON = "relative flex h-11 shrink-0 items-center gap-1.5 rounded-[10px] border border-[#CFCFCF] bg-white px-3 text-[15px] font-extrabold text-[#2E2E2E]";
+// Телефон: лише значок — з підписом назва вибраної моделі поруч обрізалась до «Q7 4M (2…».
+const LABEL = "max-sm:hidden";
 
 /** Заглушка для Suspense: та сама кнопка, щоб у кешованому HTML нічого не стрибало. */
 export const SortSelectPlaceholder = () => {
@@ -14,7 +16,7 @@ export const SortSelectPlaceholder = () => {
   return (
     <span className={BUTTON} aria-hidden>
       <ArrowUpDown size={18} />
-      {labels.sort.popular}
+      <span className={LABEL}>{labels.sort.popular}</span>
     </span>
   );
 };
@@ -31,7 +33,12 @@ export const SortSelect = () => {
   return (
     <label className={BUTTON}>
       <ArrowUpDown size={18} aria-hidden />
-      <span aria-hidden>{labels.sort[filters.sort]}</span>
+      <span aria-hidden className={LABEL}>
+        {labels.sort[filters.sort]}
+      </span>
+      {filters.sort !== DEFAULT_FILTERS.sort && (
+        <span aria-hidden className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#C0092A] sm:hidden" />
+      )}
       <select
         aria-label={t("sortFirst")}
         value={filters.sort}
