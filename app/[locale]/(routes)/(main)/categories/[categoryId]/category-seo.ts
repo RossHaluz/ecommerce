@@ -1,10 +1,17 @@
 import { getTranslations } from "next-intl/server";
-import { formatCategoryName } from "@/lib/seo/format-category-name";
+import { localizedCategoryName } from "@/entities/category/model/category-name-pl";
+
+interface CategorySeoInput {
+  locale: string;
+  categorySlug: string;
+  categoryName: string;
+  productCount: number;
+}
 
 /** Заголовок, H1 і опис під запит «деталь + Audi» — одні для метаданих і сторінки. */
-export async function getCategorySeo({ locale, categoryName, productCount }: { locale: string; categoryName: string; productCount: number }) {
+export async function getCategorySeo({ locale, categorySlug, categoryName, productCount }: CategorySeoInput) {
   const t = await getTranslations({ locale, namespace: "seo" });
-  const category = formatCategoryName(categoryName);
+  const category = localizedCategoryName({ slug: categorySlug, name: categoryName, locale });
 
   return {
     category,

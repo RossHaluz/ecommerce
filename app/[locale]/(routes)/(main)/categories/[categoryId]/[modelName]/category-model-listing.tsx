@@ -39,6 +39,7 @@ export const CategoryModelListing = async ({ locale, categoryId, modelName, page
     category?.category?.name && model?.name
       ? await getCategoryModelSeo({
           locale,
+          categorySlug: categoryId,
           categoryName: category.category.name,
           modelName: model.name,
           productCount,

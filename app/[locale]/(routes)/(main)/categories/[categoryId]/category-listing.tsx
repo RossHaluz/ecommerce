@@ -35,7 +35,7 @@ export const CategoryListing = async ({ locale, categoryId, page = 1 }: Category
   const first = toProductPage(category, page);
   requirePageInRange(page, first.totalPages);
   const productCount = category.meta?.totalItem ?? first.products.length;
-  const seo = await getCategorySeo({ locale, categoryName: category.category.name, productCount });
+  const seo = await getCategorySeo({ locale, categorySlug: categoryId, categoryName: category.category.name, productCount });
   // Текст і FAQ — лише на першій сторінці: на тридцяти однакових Google бачить дублі.
   const isFirstPage = page === 1;
   const faq = isFirstPage ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;

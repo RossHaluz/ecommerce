@@ -30,6 +30,7 @@ export async function categoryModelMetadata({ locale, categoryId, modelName, pag
 
   const seo = await getCategoryModelSeo({
     locale,
+    categorySlug: categoryId,
     categoryName: category.category.name,
     modelName: model.name,
     productCount: category.meta?.totalItem ?? category.products.length,

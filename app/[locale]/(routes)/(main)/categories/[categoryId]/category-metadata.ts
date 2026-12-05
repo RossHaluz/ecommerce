@@ -28,6 +28,7 @@ export async function categoryMetadata({ locale, categoryId, page = 1 }: Categor
 
   const seo = await getCategorySeo({
     locale,
+    categorySlug: categoryId,
     categoryName: category.category.name,
     productCount: category.meta?.totalItem ?? category.products.length,
   });
