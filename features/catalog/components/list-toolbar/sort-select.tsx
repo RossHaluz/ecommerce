@@ -44,7 +44,8 @@ export const SortSelect = () => {
         aria-label={t("sortFirst")}
         value={filters.sort}
         onChange={(event) => apply({ ...filters, sort: event.target.value as Sort })}
-        className="absolute inset-0 cursor-pointer opacity-0"
+        // Явні w/h: iOS Safari давав select ширину найдовшого варіанту попри inset-0 — сторінка ставала ширшою за екран.
+        className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
       >
         {SORTS.map((sort) => (
           <option key={sort} value={sort}>

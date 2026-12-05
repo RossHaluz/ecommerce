@@ -7,6 +7,7 @@ import HomeIcon from "/public/images/home-icon.svg";
 import ShopIcon from "/public/images/shop-icon.svg";
 import CatalogIcon from "/public/images/catalog-icon.svg";
 import { cn } from "@/lib/utils";
+import { HIDE_DOWN_ON_SCROLL } from "@/features/scroll-bars";
 import { Button } from "./ui/button";
 import { selectOrderItems } from "@/redux/order/selector";
 import { selectFavorites } from "@/redux/favorites/selectors";
@@ -32,7 +33,7 @@ const MobileSidebar = () => {
 
   return (
     <>
-      <div className="fixed w-full bottom-0 right-0 py-2.5 z-[12] shadow-custom-shadow container bg-[#FFFDFD] flex items-center justify-between gap-2 lg:hidden">
+      <div className={cn("fixed w-full bottom-0 right-0 py-2.5 z-[12] shadow-custom-shadow container bg-[#FFFDFD] flex items-center justify-between gap-2 lg:hidden", HIDE_DOWN_ON_SCROLL)}>
         {/* prefetch={false}: панель видно на кожній мобільній сторінці, і Next щоразу
             тягнув 56 КБ головної, відбираючи канал у головного фото. */}
         <Link href="/" prefetch={false} className={cn(ITEM_CLASS, { "text-[#C0092A]": isHome })}>
