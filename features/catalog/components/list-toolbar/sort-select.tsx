@@ -1,0 +1,49 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { ArrowUpDown } from "lucide-react";
+import { SORTS, type Sort } from "../../lib/list-filters";
+import { useListFilters } from "../../hooks/use-list-filters";
+import { useFilterLabels } from "./use-filter-labels";
+
+const BUTTON = "relative flex h-11 shrink-0 items-center gap-1.5 rounded-[10px] border border-[#CFCFCF] bg-white px-3 text-[15px] font-extrabold text-[#2E2E2E]";
+
+/** Заглушка для Suspense: та сама кнопка, щоб у кешованому HTML нічого не стрибало. */
+export const SortSelectPlaceholder = () => {
+  const labels = useFilterLabels();
+  return (
+    <span className={BUTTON} aria-hidden>
+      <ArrowUpDown size={18} />
+      {labels.sort.popular}
+    </span>
+  );
+};
+
+/**
+ * Порядок видно й міняється одним тапом, а не з вікна «Фільтри».
+ * Нативний select поверх підпису: системний вибір на телефоні, а ширина — за поточним варіантом, не за найдовшим.
+ */
+export const SortSelect = () => {
+  const t = useTranslations("filters");
+  const labels = useFilterLabels();
+  const { filters, apply } = useListFilters();
+
+  return (
+    <label className={BUTTON}>
+      <ArrowUpDown size={18} aria-hidden />
+      <span aria-hidden>{labels.sort[filters.sort]}</span>
+      <select
+        aria-label={t("sortFirst")}
+        value={filters.sort}
+        onChange={(event) => apply({ ...filters, sort: event.target.value as Sort })}
+        className="absolute inset-0 cursor-pointer opacity-0"
+      >
+        {SORTS.map((sort) => (
+          <option key={sort} value={sort}>
+            {labels.sort[sort]}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+};
