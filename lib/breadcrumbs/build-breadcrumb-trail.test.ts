@@ -46,6 +46,14 @@ describe("buildBreadcrumbTrail", () => {
     });
   });
 
+  it("uses a known segment name and transliterates the rest", () => {
+    const segmentLabel = (segment: string) => (segment === "fary-peredni" ? "Reflektory przednie" : undefined);
+    expect(buildBreadcrumbTrail({ path: "/pl/categories/fary-peredni/q7-4m", locale: "pl", segmentLabel })).toEqual([
+      { label: "Reflektory przednie", href: "/pl/categories/fary-peredni" },
+      { label: latinToCyrillic("q7-4m"), href: null },
+    ]);
+  });
+
   it("returns nothing for the home page", () => {
     expect(buildBreadcrumbTrail({ path: "/" })).toEqual([]);
     expect(buildBreadcrumbTrail({ path: "/pl", locale: "pl" })).toEqual([]);

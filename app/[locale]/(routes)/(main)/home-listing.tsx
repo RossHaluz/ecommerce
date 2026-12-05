@@ -7,6 +7,7 @@ import { toProductPage } from "@/features/catalog/fetch-product-page";
 import { getPageSeo } from "@/lib/seo/page-seo";
 import { requirePageInRange } from "@/features/catalog/server/list-page";
 import { HomeFirstPageExtras } from "./home-first-page-extras";
+import { localizeCategoryTree } from "@/entities/category/model/category-name-pl";
 
 const Products = dynamic(() => import("../_components/products"), {
   ssr: true,
@@ -40,7 +41,7 @@ export const HomeListing = async ({ locale, page = 1 }: { locale: string; page?:
           locale={locale}
           productCount={data?.meta?.totalProducts ?? first.products.length}
           models={models ?? []}
-          categories={categories ?? []}
+          categories={localizeCategoryTree(categories ?? [], locale)}
         />
       )}
     </MainSection>

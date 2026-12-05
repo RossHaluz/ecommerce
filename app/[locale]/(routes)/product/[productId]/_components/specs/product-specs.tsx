@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { orderedCategories } from "@/entities/product/model/product-breadcrumbs";
-import { formatCategoryName } from "@/lib/seo/format-category-name";
+import { categoryLabel } from "@/entities/category/model/category-name-pl";
 import { brandedModelName } from "@/lib/seo/model-brand";
 import type { Product } from "@/lib/types";
 
@@ -13,6 +13,7 @@ const LINK = "font-bold text-[#C0092A] underline";
 /** Факти про деталь таблицею. Лише те, що є в базі, — порожні рядки не малюємо. */
 export const ProductSpecs = ({ product }: { product: Product }) => {
   const t = useTranslations("product");
+  const locale = useLocale();
   const leaf = orderedCategories(product.categories).at(-1);
   const model = product.models?.length === 1 ? product.models[0].model : null;
 
@@ -24,7 +25,7 @@ export const ProductSpecs = ({ product }: { product: Product }) => {
       label: t("category"),
       value: (
         <Link href={`/categories/${leaf.category_name}`} prefetch={false} className={LINK}>
-          {formatCategoryName(leaf.name)}
+          {categoryLabel(leaf, locale)}
         </Link>
       ),
     });

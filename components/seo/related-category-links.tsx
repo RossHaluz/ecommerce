@@ -1,4 +1,5 @@
-import { formatCategoryName } from "@/lib/seo/format-category-name";
+import { useLocale } from "next-intl";
+import { categoryLabel } from "@/entities/category/model/category-name-pl";
 import { LinkChips } from "./link-chips";
 
 export interface RelatedCategory {
@@ -15,12 +16,16 @@ export const RelatedCategoryLinks = ({
   title: string;
   categories: RelatedCategory[];
   modelSlug: string;
-}) => (
-  <LinkChips
-    title={title}
-    links={categories.map((c) => ({
-      href: `/categories/${c.category_name}/${modelSlug}`,
-      label: formatCategoryName(c.name),
-    }))}
-  />
-);
+}) => {
+  const locale = useLocale();
+
+  return (
+    <LinkChips
+      title={title}
+      links={categories.map((c) => ({
+        href: `/categories/${c.category_name}/${modelSlug}`,
+        label: categoryLabel(c, locale),
+      }))}
+    />
+  );
+};

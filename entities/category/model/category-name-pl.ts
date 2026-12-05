@@ -60,4 +60,26 @@ interface CategoryNameInput {
 
 /** Назва категорії мовою сторінки; нова категорія без перекладу лишається з назвою з бази. */
 export const localizedCategoryName = ({ slug, name, locale }: CategoryNameInput) =>
-  (locale === "pl" && CATEGORY_NAMES_PL[slug]) || formatCategoryName(name);
+  translatedCategoryName(slug, locale) || formatCategoryName(name);
+
+/** Лише переклад, без запасної назви з бази: там, де відомий тільки slug з адреси. */
+export const translatedCategoryName = (slug: string, locale: string): string | undefined =>
+  locale === "pl" ? CATEGORY_NAMES_PL[slug] : undefined;
+
+interface NamedCategory {
+  name: string;
+  category_name: string;
+}
+
+export const categoryLabel = (category: NamedCategory, locale: string) =>
+  localizedCategoryName({ slug: category.category_name, name: category.name, locale });
+
+type CategoryNode = NamedCategory & { children?: CategoryNode[] };
+
+/** Дерево з API мовою сторінки: меню, футер і сайдбар беруть назви звідси, а не кожен окремо. */
+export const localizeCategoryTree = <T extends CategoryNode>(categories: T[], locale: string): T[] =>
+  categories.map((category) => ({
+    ...category,
+    name: categoryLabel(category, locale),
+    ...(category.children && { children: localizeCategoryTree(category.children, locale) }),
+  }));

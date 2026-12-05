@@ -66,7 +66,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
   const similar = splitSimilar<Product>((similarProducts ?? []).map(toProductCard), Boolean(product.isArchived));
   const onlyModel = product.models?.length === 1 ? product.models[0].model : undefined;
   const similarModel = onlyModel && allFitModel(similar.below, onlyModel.id) ? brandedModelName(onlyModel.name) : undefined;
-  const trail = buildProductBreadcrumbs({ ...product, title: heading });
+  const trail = buildProductBreadcrumbs({ ...product, title: heading }, locale);
   // Російські фрази — лише на українській сторінці: на польській вони були б третьою мовою.
   const passport = buildProductPassport(product, passportT as unknown as PassportTranslate, { withRussianPhrases: locale === "uk" });
   const productJsonLd = buildProductJsonLd(

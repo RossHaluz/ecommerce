@@ -13,6 +13,8 @@ interface BuildBreadcrumbTrailOptions {
   searchValue?: string | null;
   /** Підпис останньої крихти на /…/page/N — «Сторінка 2»; без нього крихти лишаються як у першої сторінки. */
   pageLabel?: (page: number) => string;
+  /** Справжня назва сегмента (переклад категорії); undefined — транслітом, як раніше. */
+  segmentLabel?: (segment: string) => string | undefined;
 }
 
 const STRUCTURAL_SEGMENTS = new Set(["categories", "product", "search"]);
@@ -27,11 +29,12 @@ export function buildBreadcrumbTrail({
   locale,
   searchValue,
   pageLabel,
+  segmentLabel,
 }: BuildBreadcrumbTrailOptions): Crumb[] {
   // «page» і номер — не розділи сайту: транслітом вони ставали крихтами «Паге › 2».
   const page = pageFromPath(path);
   const basePath = listBasePath(path);
-  const trail = segmentTrail(basePath, locale, searchValue);
+  const trail = segmentTrail(basePath, locale, searchValue, segmentLabel);
   if (!page || !pageLabel) return trail;
 
   // Список стає посиланням на свою першу сторінку, а поточною крихтою — номер сторінки.
@@ -39,7 +42,12 @@ export function buildBreadcrumbTrail({
   return [...listCrumbs, { label: pageLabel(page), href: null }];
 }
 
-function segmentTrail(path: string, locale?: string, searchValue?: string | null): Crumb[] {
+function segmentTrail(
+  path: string,
+  locale?: string,
+  searchValue?: string | null,
+  segmentLabel?: (segment: string) => string | undefined,
+): Crumb[] {
   const visible: { segment: string; href: string }[] = [];
   let href = "";
 
@@ -58,7 +66,7 @@ function segmentTrail(path: string, locale?: string, searchValue?: string | null
     const label =
       isCurrent && visible.length === 1 && searchValue
         ? searchValue
-        : latinToCyrillic(segment);
+        : segmentLabel?.(segment) ?? latinToCyrillic(segment);
     return { label, href: isCurrent ? null : href };
   });
 }

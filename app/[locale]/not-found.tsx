@@ -1,7 +1,8 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
 import { getCategories } from "@/lib/api";
+import { localizeCategoryTree } from "@/entities/category/model/category-name-pl";
 import { DEFAULT_LOCALE } from "@/i18n/locales";
 
 // not-found не отримує params, а метадані рендеряться поза layout із setRequestLocale:
@@ -23,8 +24,8 @@ export async function generateMetadata() {
  * яка шукала деталь за старим посиланням, лишається на сайті.
  */
 const NotFound = async () => {
-  const t = await getTranslations("notFound");
-  const categories = (await getCategories())?.slice(0, 8) ?? [];
+  const [t, locale] = await Promise.all([getTranslations("notFound"), getLocale()]);
+  const categories = localizeCategoryTree((await getCategories())?.slice(0, 8) ?? [], locale);
 
   return (
     <section className="container my-16 flex flex-col items-center gap-6 text-center">

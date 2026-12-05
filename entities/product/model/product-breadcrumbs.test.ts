@@ -7,7 +7,7 @@ const q8 = { model: { name: "Q8 2018- 2023", modelName: "q8-2018--2023" } };
 
 describe("buildProductBreadcrumbs", () => {
   it("батьківська категорія → підкатегорія → підкатегорія для моделі → товар", () => {
-    expect(buildProductBreadcrumbs({ title: "Обвіс SQ8", categories: [bumpers, body], models: [q8] })).toEqual([
+    expect(buildProductBreadcrumbs({ title: "Обвіс SQ8", categories: [bumpers, body], models: [q8] }, "uk")).toEqual([
       { label: "Кузовні частини", href: "/categories/kuzovni-chastyny" },
       { label: "Бампери", href: "/categories/bampera" },
       { label: "Audi Q8 (2018–2023)", href: "/categories/bampera/q8-2018--2023" },
@@ -15,9 +15,17 @@ describe("buildProductBreadcrumbs", () => {
     ]);
   });
 
+  it("на польській сторінці категорії в шляху польською", () => {
+    expect(buildProductBreadcrumbs({ title: "Obwód SQ8", categories: [bumpers, body], models: [] }, "pl").map((c) => c.label)).toEqual([
+      "Części karoserii",
+      "Zderzaki",
+      "Obwód SQ8",
+    ]);
+  });
+
   it("ланка моделі іншої марки — без «Audi»", () => {
     const skoda = { model: { name: "SKODA OCTAVIA", modelName: "skoda-octavia" } };
-    expect(buildProductBreadcrumbs({ title: "Бампер", categories: [bumpers], models: [skoda] })[1]).toEqual({
+    expect(buildProductBreadcrumbs({ title: "Бампер", categories: [bumpers], models: [skoda] }, "uk")[1]).toEqual({
       label: "SKODA OCTAVIA",
       href: "/categories/bampera/skoda-octavia",
     });
@@ -25,7 +33,7 @@ describe("buildProductBreadcrumbs", () => {
 
   it("без категорій і з кількома моделями лишається лише сам товар", () => {
     const q7 = { model: { name: "Q7 4M 2015-2019", modelName: "q7-4m-2015-2019" } };
-    expect(buildProductBreadcrumbs({ title: "Салон", categories: [], models: [q8, q7] })).toEqual([
+    expect(buildProductBreadcrumbs({ title: "Салон", categories: [], models: [q8, q7] }, "uk")).toEqual([
       { label: "Салон", href: null },
     ]);
   });
