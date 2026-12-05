@@ -43,7 +43,7 @@ export const AskPriceSheet = ({ product, renderTrigger }: AskPriceSheetProps) =>
             {product.catalog_number && <span className="text-[#6B6B6B]">OE {product.catalog_number}</span>}
           </p>
           <AskPriceForm text={text} productId={product.id} />
-          <AskPriceMessengers text={text} />
+          <AskPriceMessengers text={text} label={t("orWrite")} />
         </SheetContent>
       </Sheet>
     </>

@@ -17,6 +17,7 @@ import { HeaderFavoritesLink } from "./header-favorites-link";
 import { CheckoutHeader } from "./checkout-header";
 import { HeaderTopBar } from "./header-top-bar";
 import { HeaderMenuButton } from "./header-menu-button";
+import { HeaderCallButton } from "./header-call-button";
 
 const Header = () => {
   const [isShowCatalog, setIsShowCatalog] = useState(false);
@@ -27,8 +28,6 @@ const Header = () => {
     pathname.includes("/categories") || pathname.startsWith("/search") || Boolean(params?.modelName);
   // /page/2… — той самий список головної: без прилиплої шапки панель фільтрів висіла посеред екрана.
   const homePage = listBasePath(pathname) === "/";
-  // На картці товару VIN є в блоці «Підходить до», а плаваюча кнопка на телефоні закривала «Купити».
-  const isProductPage = pathname.includes("/product/");
 
   if (pathname.includes("/checkout")) return <CheckoutHeader />;
 
@@ -55,11 +54,12 @@ const Header = () => {
             />
 
             <SearchBox />
-            <div className={isProductPage ? "hidden md:contents" : "contents"}>
+            {/* Телефон: плаваюча VIN-кнопка закривала «Купити»; VIN є в меню, на картці й у футері. */}
+            <div className="hidden md:contents">
               <SearchByVinCode />
             </div>
 
-            {/* Телефон: логотип живе в меню, а тут — кошик (телефон є в меню й у віджеті зв'язку). */}
+            <HeaderCallButton />
             <div className="shrink-0 lg:hidden">
               <HeaderCartMenu compact />
             </div>
