@@ -1,5 +1,5 @@
 import type { Crumb } from "@/lib/breadcrumbs/build-breadcrumb-trail";
-import { formatCategoryName } from "@/lib/seo/format-category-name";
+import { categoryLabel } from "@/entities/category/model/category-name-pl";
 import { brandedModelName } from "@/lib/seo/model-brand";
 
 interface CategoryRef {
@@ -28,9 +28,9 @@ export function orderedCategories(categories: CategoryRef[] = []): Category[] {
  * Шлях з даних самого товару, а не з ?from=: Google приходить без параметра і
  * раніше бачив лише назву. Головну додає той, хто рендерить (іконка / JSON-LD).
  */
-export function buildProductBreadcrumbs({ title, categories = [], models = [] }: ProductBreadcrumbsSource): Crumb[] {
+export function buildProductBreadcrumbs({ title, categories = [], models = [] }: ProductBreadcrumbsSource, locale: string): Crumb[] {
   const ordered = orderedCategories(categories);
-  const trail: Crumb[] = ordered.map((c) => ({ label: formatCategoryName(c.name), href: `/categories/${c.category_name}` }));
+  const trail: Crumb[] = ordered.map((c) => ({ label: categoryLabel(c, locale), href: `/categories/${c.category_name}` }));
 
   const leaf = ordered.at(-1);
   const model = models.length === 1 ? models[0].model : null;

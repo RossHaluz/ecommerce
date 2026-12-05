@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { cn } from "@/lib/utils";
 import { buildBreadcrumbTrail, type Crumb } from "@/lib/breadcrumbs/build-breadcrumb-trail";
+import { translatedCategoryName } from "@/entities/category/model/category-name-pl";
 
 const BreadcrumbsView: FC<{ searchValue?: string | null }> = ({ searchValue }) => {
   const pathname = usePathname();
@@ -24,6 +25,7 @@ const BreadcrumbsView: FC<{ searchValue?: string | null }> = ({ searchValue }) =
     locale,
     searchValue,
     pageLabel: (page) => t("page", { page }),
+    segmentLabel: (segment) => translatedCategoryName(segment, locale ?? ""),
   });
 
   return (

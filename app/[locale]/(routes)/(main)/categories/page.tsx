@@ -4,6 +4,7 @@ import { getCategories } from "@/actions/get-data";
 import Section from "@/components/section";
 import { buildPageMetadata, getPageSeo } from "@/lib/seo/page-seo";
 import { withSocialPreview } from "@/lib/seo/social-preview";
+import { localizeCategoryTree } from "@/entities/category/model/category-name-pl";
 
 export const revalidate = 60;
 
@@ -16,7 +17,7 @@ const CategoriesPage = async ({ params }: { params: { locale: string } }) => {
 
   return (
     <Section title={seo.h1} titleAs="h1">
-      <Categories categories={categories ?? []} />
+      <Categories categories={localizeCategoryTree(categories ?? [], params.locale)} />
     </Section>
   );
 };
