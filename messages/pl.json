@@ -216,7 +216,7 @@
     "sentTitle": "Zapytanie wysłane",
     "sentText": "Menedżer skontaktuje się z Tobą pod numerem {phone} i poda cenę.",
     "orWrite": "Albo napisz od razu — wiadomość jest już gotowa:",
-    "questionWrite": "Masz pytanie o stan lub dopasowanie? Napisz — wiadomość jest już gotowa:"
+    "morePhotos": "Na zdjęciach — dokładnie ta część. Chcesz lepiej obejrzeć stan? Wyślemy więcej zdjęć lub wideo:"
   },
   "search": {
     "placeholder": "Nazwa części, model lub numer OE",
