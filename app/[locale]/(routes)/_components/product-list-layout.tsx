@@ -61,7 +61,8 @@ export const ProductListLayout: FC<ProductListLayoutProps> = ({
     <div className="flex flex-col gap-6 w-full">
       <ul
         aria-busy={isStale}
-        className={cn("grid grid-cols-1 gap-2.5 transition-opacity md:gap-4", {
+        // Телефон: сітка заходить у поля контейнера (16 → 8 px) — дві картки в ряд ширші.
+        className={cn("-mx-2 grid grid-cols-1 gap-2 transition-opacity md:mx-0 md:gap-4", {
           "grid-cols-1": currentCustomizer === "list",
           // Поруч бічне меню категорій: 4 колонки давали картку ~250 px — фото й ціна дрібні.
           "grid-cols-2 lg:grid-cols-3 min-[1600px]:grid-cols-4": currentCustomizer === "grid",

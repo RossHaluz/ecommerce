@@ -31,7 +31,7 @@ export const ProductCardImage = ({ item, href, index, prefetch, isList }: Produc
 
   return (
     <div className={cn("relative shrink-0", isList && "w-[42%] md:w-[38%]")}>
-      <Link href={href} prefetch={prefetch} scroll={false} className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-white">
+      <Link href={href} prefetch={prefetch} scroll={false} className="relative block aspect-square overflow-hidden rounded-lg bg-white md:aspect-[4/3]">
         {loading && <div className="absolute inset-0 animate-pulse bg-[#E4E4E4]" />}
         <Image
           src={productImageUrl(item.images?.[0]?.url) ?? ImageNotFound}
