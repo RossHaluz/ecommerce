@@ -40,19 +40,22 @@ export const SortSelect = () => {
       {filters.sort !== DEFAULT_FILTERS.sort && (
         <span aria-hidden className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#C0092A] md:hidden" />
       )}
-      <select
-        aria-label={t("sortFirst")}
-        value={filters.sort}
-        onChange={(event) => apply({ ...filters, sort: event.target.value as Sort })}
-        // Явні w/h: iOS Safari давав select ширину найдовшого варіанту попри inset-0 — сторінка ставала ширшою за екран.
-        className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-      >
-        {SORTS.map((sort) => (
-          <option key={sort} value={sort}>
-            {labels.sort[sort]}
-          </option>
-        ))}
-      </select>
+      {/* Обрізка лише навколо select: його невидимий текст у Safari вилазив за кнопку й розширював
+          сторінку до 422 px — iOS зменшував масштаб, і товари «стрибали». На кнопці не можна: зріже крапку. */}
+      <span className="absolute inset-0 overflow-hidden rounded-[10px]">
+        <select
+          aria-label={t("sortFirst")}
+          value={filters.sort}
+          onChange={(event) => apply({ ...filters, sort: event.target.value as Sort })}
+          className="h-full w-full cursor-pointer opacity-0"
+        >
+          {SORTS.map((sort) => (
+            <option key={sort} value={sort}>
+              {labels.sort[sort]}
+            </option>
+          ))}
+        </select>
+      </span>
     </label>
   );
 };
