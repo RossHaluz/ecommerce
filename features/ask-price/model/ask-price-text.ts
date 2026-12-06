@@ -26,5 +26,5 @@ const partMessage = (lead: string, product: AskPriceSubject) =>
 
 export const askPriceText = (product: AskPriceSubject) => partMessage("Хочу дізнатися ціну до", product);
 
-/** Деталь з ціною: людина питає про стан чи сумісність, а не про ціну. */
-export const partQuestionText = (product: AskPriceSubject) => partMessage("Питання щодо", product);
+/** Вживану деталь купують очима: людина гортає фото й хоче побачити стан ближче. */
+export const morePhotosText = (product: AskPriceSubject) => partMessage("Надішліть, будь ласка, більше фото чи відео", product);

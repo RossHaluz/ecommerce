@@ -2,7 +2,7 @@ import type { Product } from "@/lib/types";
 import ProductBtn from "../product-btn";
 import { OrderOneClick } from "@/features/one-click/order-one-click";
 import { FavoriteButton } from "@/features/favorites";
-import { AskPriceButton, PartQuestionMessengers } from "@/features/ask-price";
+import { AskPriceButton } from "@/features/ask-price";
 import { ProductHeadline } from "./product-headline";
 import { PriceBlock } from "./price-block";
 import { StockLine } from "@/entities/product/ui/stock-line";
@@ -39,7 +39,6 @@ export const BuyBox = ({ product, heading }: { product: Product; heading: string
           ]}
         />
       )}
-      {!negotiable && <PartQuestionMessengers product={product} />}
       <TrustList condition={product.condition} />
     </section>
   );
