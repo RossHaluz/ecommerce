@@ -22,8 +22,16 @@ const catalog = {
 const paths = (entries: { path: string }[]) => entries.map(({ path }) => path);
 
 describe("SITEMAP_SECTIONS", () => {
-  it("pages: home, every category and subcategory, models that have products", () => {
-    expect(paths(SITEMAP_SECTIONS.pages(catalog))).toEqual(["/", "/categories/optyka", "/categories/fary", "/q7-4m"]);
+  it("pages: home, info pages, every category and subcategory, models that have products", () => {
+    expect(paths(SITEMAP_SECTIONS.pages(catalog))).toEqual([
+      "/",
+      "/delivery",
+      "/returns",
+      "/contacts",
+      "/categories/optyka",
+      "/categories/fary",
+      "/q7-4m",
+    ]);
   });
 
   it("category-models: only pairs with a product", () => {

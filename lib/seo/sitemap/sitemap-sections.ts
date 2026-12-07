@@ -1,4 +1,5 @@
 import { productImageUrl } from "@/entities/product/model/product-image-url";
+import { INFO_LINKS } from "@/lib/navigation/info-links";
 import { categoryModelPaths, modelPaths, type CatalogPlacement } from "../catalog-paths";
 
 export interface SitemapCategory {
@@ -33,6 +34,7 @@ export const SITEMAP_SECTIONS = {
   pages: ({ categories, products }: SitemapCatalog) =>
     pathsOnly([
       "/",
+      ...INFO_LINKS.map(({ href }) => href),
       ...categories.flatMap((category) => [category, ...(category.children ?? [])]).map((category) => `/categories/${category.category_name}`),
       ...modelPaths(products),
     ]),

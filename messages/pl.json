@@ -325,6 +325,26 @@
     "success": "Każdą nową część ze zdjęciem i ceną publikujemy na kanale — łatwo śledzić części do Twojego Audi.",
     "subscribe": "Subskrybuj"
   },
+  "deliveryPage": {
+    "metaTitle": "Dostawa i płatność części Audi — Nova Poshta, płatność przy odbiorze | Audiparts",
+    "metaDescription": "Dostawa części Audi przez Nova Poshta po Ukrainie w 2–3 dni, kurierem lub odbiór osobisty w Chmielnickim. Płatność przy odbiorze po obejrzeniu części lub na kartę.",
+    "pageTitle": "Dostawa i płatność",
+    "deliveryTitle": "Sposoby dostawy",
+    "timeTitle": "Terminy",
+    "timeText": "Przez Nova Poshta przesyłka idzie po Ukrainie 2–3 dni.",
+    "paymentTitle": "Sposoby płatności",
+    "inspectTitle": "Obejrzyj część przed zapłatą",
+    "inspectText": "Wybierając płatność przy odbiorze, otwierasz przesyłkę w oddziale Nova Poshta i oglądasz część przed zapłatą. Jeśli nie odpowiada opisowi lub zdjęciom, odmów przyjęcia przesyłki, a dostawę w obie strony opłacimy my.",
+    "orderTitle": "Jak przebiega zamówienie",
+    "orderItems": [
+      "Składasz zamówienie na stronie.",
+      "Menedżer dzwoni i potwierdza dostępność, dostawę i płatność.",
+      "Jeśli wyślesz numer VIN, sprawdzimy dopasowanie części przed wysyłką.",
+      "Wysyłamy przesyłkę wybranym sposobem."
+    ],
+    "returnsTitle": "Zwrot",
+    "returnsText": "Część można wymienić lub zwrócić w ciągu 14 dni. Wszystkie warunki — na stronie „Zwroty i wymiana”."
+  },
   "contact": {
     "callMe": "Oddzwoń do mnie",
     "orderCall": "Zamów rozmowę",
