@@ -329,8 +329,8 @@
       "bohdan": "Bohdan"
     },
     "addressValue": "Chmielnicki, ul. Mołodiżna 15/1",
-    "scheduleWeekdays": "Pon.-Pt.: 10:00 - 19:00",
-    "scheduleWeekend": "Sob.-Niedz.: nieczynne",
+    "scheduleWeekdays": "Pon.-Pt.: 09:00 - 18:00",
+    "scheduleWeekend": "Sob.: 10:00 - 15:00, Niedz.: nieczynne",
     "callMeDialogThanks": "Dziękujemy za zgłoszenie!",
     "callMeDialogDescription": "Masz pytania lub potrzebujesz konsultacji? Zostaw swój numer telefonu, a oddzwonimy.",
     "callMeDialogSuccessDescription": "Nasz konsultant skontaktuje się z Tobą wkrótce.",
@@ -477,7 +477,7 @@
       },
       "pickup": {
         "title": "Odbiór osobisty w Chmielnickim",
-        "description": "ul. Mołodiżna 15/1 · pon.–pt. 10:00–19:00 · bezpłatnie",
+        "description": "ul. Mołodiżna 15/1 · pon.–pt. 9:00–18:00, sob. 10:00–15:00 · bezpłatnie",
         "cost": "bezpłatnie"
       },
       "transporter": {
@@ -536,7 +536,7 @@
     "steps": {
       "call": {
         "title": "Telefon od menedżera",
-        "text": "Potwierdzimy dostępność i dostawę. Pon.–pt. 10:00–19:00."
+        "text": "Potwierdzimy dostępność i dostawę. Pon.–pt. 9:00–18:00, sob. 10:00–15:00."
       },
       "shipping": {
         "title": "Wysyłka",
