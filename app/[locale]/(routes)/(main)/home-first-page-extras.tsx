@@ -3,6 +3,8 @@ import { FaqSection } from "@/components/seo/faq-section";
 import { SeoText } from "@/components/seo/seo-text";
 import { CatalogShortcuts } from "@/components/seo/catalog-shortcuts";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
+import { SearchPhrases } from "@/components/seo/search-phrases";
+import { CATALOG_RUSSIAN_PHRASES } from "@/lib/seo/russian-search-phrases";
 import type { Category, Model } from "@/lib/types";
 
 interface HomeFirstPageExtrasProps {
@@ -28,6 +30,7 @@ export const HomeFirstPageExtras = async ({ locale, productCount, models, catego
       />
       <SeoText title={t("seo.home.title")} text={t("seo.home.text")} />
       <FaqSection title={t("seo.faqTitle")} items={faq} />
+      {locale === "uk" && <SearchPhrases title={t("product.passport.searchedTitle")} phrases={CATALOG_RUSSIAN_PHRASES} />}
     </>
   );
 };

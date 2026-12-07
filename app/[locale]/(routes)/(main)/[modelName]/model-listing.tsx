@@ -13,6 +13,8 @@ import { SeoText } from "@/components/seo/seo-text";
 import { modelSeoText } from "@/lib/seo/model-texts/model-seo-text";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
 import { requirePageInRange } from "@/features/catalog/server/list-page";
+import { SearchPhrases } from "@/components/seo/search-phrases";
+import { modelRussianPhrases } from "@/lib/seo/russian-search-phrases";
 
 const Products = dynamic(() => import("../../_components/products"), {
   ssr: true,
@@ -68,6 +70,9 @@ export const ModelListing = async ({ locale, modelName, page = 1 }: ModelListing
       )}
       {aboutText && <SeoText title={t("seo.aboutTitle", { subject: seo.h1 })} text={aboutText} />}
       {faq && <FaqSection title={t("seo.faqTitle")} items={faq} />}
+      {page === 1 && locale === "uk" && (
+        <SearchPhrases title={t("product.passport.searchedTitle")} phrases={modelRussianPhrases(seo.model)} />
+      )}
     </MainSection>
   );
 };

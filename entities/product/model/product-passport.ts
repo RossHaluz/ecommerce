@@ -1,4 +1,5 @@
 import { brandedModelName } from "@/lib/seo/model-brand";
+import { withoutYears } from "@/lib/seo/russian-search-phrases";
 import { productTitle } from "./product-heading";
 import { orderedCategories, type ProductBreadcrumbsSource } from "./product-breadcrumbs";
 import { isInStock } from "./is-in-stock";
@@ -35,9 +36,6 @@ const NO_OE = "none";
 
 const modelNames = (product: ProductPassportSource) =>
   (product.models ?? []).map((item) => item.model?.name).filter((name): name is string => Boolean(name));
-
-// Роки в дужках у пошуковій фразі не пишуть: «фара Audi Q8», а не «… Q8 (2018–2023)».
-const withoutYears = (name: string) => name.replace(/\s*\([^)]*\)$/, "");
 
 const stockState = (product: ProductPassportSource): StockState =>
   product.isArchived ? "sold" : isInStock(product.quantity) ? "inStock" : "onOrder";
