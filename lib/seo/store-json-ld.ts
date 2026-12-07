@@ -18,6 +18,7 @@ export const buildStoreJsonLd = (siteUrl: string) => ({
   "@id": `${siteUrl}/#store`,
   name: "Audiparts",
   url: `${siteUrl}/`,
+  foundingDate: "2021",
   telephone: MAIN_PHONE.tel,
   email: STORE_EMAIL,
   address: {

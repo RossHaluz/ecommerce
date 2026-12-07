@@ -325,6 +325,26 @@
     "success": "Każdą nową część ze zdjęciem i ceną publikujemy na kanale — łatwo śledzić części do Twojego Audi.",
     "subscribe": "Subskrybuj"
   },
+  "aboutPage": {
+    "metaTitle": "O nas — Audiparts, części wyłącznie do Audi od 2021 roku | Chmielnicki",
+    "metaDescription": "Audiparts — sklep z oryginalnymi używanymi i nowymi częściami Audi z Polski. Działamy od 2021 roku, sprawdzamy każdą część, wysyłamy bez przedpłaty.",
+    "pageTitle": "O nas",
+    "whoTitle": "Kim jesteśmy",
+    "whoText": "Audiparts to sklep z częściami wyłącznie do Audi w Chmielnickim (Ukraina). Działamy od 2021 roku i wysyłamy części po całej Ukrainie.",
+    "sourceTitle": "Skąd pochodzą części",
+    "sourceText": "Sprowadzamy oryginalne używane i nowe części Audi z Polski. Każdą część sprawdzamy, a w karcie produktu pokazujemy prawdziwe zdjęcia właśnie tej części i jej numer OE.",
+    "whyTitle": "Dlaczego kupują u nas",
+    "whyItems": [
+      "Tylko Audi: znamy modele i generacje i pomagamy dobrać pasującą część.",
+      "Sprawdzamy każdą część przed wysyłką.",
+      "Bez przedpłaty: płacisz w Nova Poshta po obejrzeniu części.",
+      "Bezpłatnie sprawdzamy dopasowanie po numerze VIN.",
+      "Indywidualne podejście: menedżer pomoże w doborze przez Viber, Telegram lub telefonicznie.",
+      "Wymiana lub zwrot w ciągu 14 dni."
+    ],
+    "warehouseTitle": "Magazyn i odbiór osobisty",
+    "warehouseText": "Magazyn — {address}. Zamówienie można odebrać osobiście: {schedule}."
+  },
   "deliveryPage": {
     "metaTitle": "Dostawa i płatność części Audi — Nova Poshta, płatność przy odbiorze | Audiparts",
     "metaDescription": "Dostawa części Audi przez Nova Poshta po Ukrainie w 2–3 dni, kurierem lub odbiór osobisty w Chmielnickim. Płatność przy odbiorze po obejrzeniu części lub na kartę.",
