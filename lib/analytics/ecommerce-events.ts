@@ -28,6 +28,8 @@ const toGaItem = (item: AnalyticsItem) => ({
   price: unitPrice(item),
   quantity: item.quantity ?? 1,
   ...gaCategories(item.categories),
+  // Google Ads matches item_id to the Merchant feed for dynamic remarketing only with this vertical.
+  google_business_vertical: "retail",
 });
 
 /** Параметри для view_item, add_to_cart і begin_checkout — стандартна форма GA4 e-commerce. */
