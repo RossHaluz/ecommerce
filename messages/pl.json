@@ -361,7 +361,12 @@
     "inspectBeforePay": "Płatność przy odbiorze — najpierw obejrzyj część w oddziale",
     "checkByVin": "Sprawdzimy dopasowanie po VIN przed wysyłką",
     "conditionUsed": "Stan: używana",
-    "conditionNew": "Stan: nowa"
+    "conditionNew": "Stan: nowa",
+    "short": {
+      "inspect": "Oględziny przed zapłatą",
+      "returns": "Zwrot w 14 dni",
+      "vin": "Sprawdzenie po VIN"
+    }
   },
   "orderOneClick": {
     "phoneRequired": "Numer telefonu jest wymagany",

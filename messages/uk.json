@@ -361,7 +361,12 @@
     "inspectBeforePay": "Оплата при отриманні — спершу огляньте деталь у відділенні",
     "checkByVin": "Перевіримо сумісність за VIN до відправки",
     "conditionUsed": "Стан: вживана",
-    "conditionNew": "Стан: нова"
+    "conditionNew": "Стан: нова",
+    "short": {
+      "inspect": "Огляд перед оплатою",
+      "returns": "Повернення 14 днів",
+      "vin": "Перевірка за VIN"
+    }
   },
   "orderOneClick": {
     "phoneRequired": "Номер телефону обов'язковий",

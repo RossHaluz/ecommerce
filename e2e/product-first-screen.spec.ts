@@ -24,3 +24,37 @@ test("телефон: назва деталі видна на першому е�
   ]);
   expect(headingBottom).toBeLessThanOrEqual(barTop);
 });
+
+// Clarity, 2026-12-07: половина не гортала до повного блоку довіри під «Купити» (~1000 px на iPhone).
+test("телефон: огляд, повернення й VIN видно на першому екрані, над панеллю «Купити»", async ({ page, request }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "перший екран телефона");
+  const data = await (await request.get(`${API}/api/product/${STORE_ID}?pageSize=50`)).json();
+  const product = data?.data?.products?.find((p: any) => p.product_name && Number(p.quantity) > 0);
+  test.skip(!product, "у вибірці немає товару в наявності");
+
+  await page.goto(`/product/${product.product_name}`);
+  const bar = page.getByTestId("sticky-buy-bar");
+  await expect(bar).toBeVisible();
+  const strip = page.getByText("Повернення 14 днів", { exact: true });
+  await expect(strip).toBeVisible();
+
+  const [stripBottom, barTop] = await Promise.all([
+    strip.evaluate((el) => el.getBoundingClientRect().bottom),
+    bar.evaluate((el) => innerHeight - (el as HTMLElement).offsetHeight),
+  ]);
+  expect(stripBottom).toBeLessThanOrEqual(barTop);
+});
+
+test.describe("комп'ютер", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("короткого рядка довіри немає — повний блок і так на першому екрані", async ({ page, request }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "лише комп'ютер");
+    const data = await (await request.get(`${API}/api/product/${STORE_ID}?pageSize=50`)).json();
+    const product = data?.data?.products?.find((p: any) => p.product_name && Number(p.quantity) > 0);
+    test.skip(!product, "у вибірці немає товару в наявності");
+
+    await page.goto(`/product/${product.product_name}`);
+    await expect(page.getByText("Повернення 14 днів", { exact: true })).toBeHidden();
+  });
+});

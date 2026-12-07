@@ -7,6 +7,7 @@ import { CompatibilityCard } from "./compatibility/compatibility-card";
 import { ProductSpecs } from "./specs/product-specs";
 import { StickyBuyBar } from "./buy-box/sticky-buy-bar";
 import { ProductHeadline } from "./buy-box/product-headline";
+import { TrustStrip } from "./buy-box/trust-strip";
 import { MorePhotosCard } from "@/features/ask-price";
 import type { Product } from "@/lib/types";
 import type { ProductPassport } from "@/entities/product/model/product-passport";
@@ -53,6 +54,7 @@ const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternati
       {!initialData.isArchived && (
         <div className="order-0 flex flex-col gap-2">
           <ProductHeadline product={initialData} heading={heading} />
+          <TrustStrip />
         </div>
       )}
       {/* A sold part leads with where to go next: on a phone «Продано» comes before the photos. */}
