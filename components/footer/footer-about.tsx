@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import Logo from "@/components/ui/logo";
-import { STORE_EMAIL } from "@/entities/store/model/contacts";
+import { STORE_EMAIL, TELEGRAM_CHANNEL_URL } from "@/entities/store/model/contacts";
 
 export const FooterAbout = () => {
   const t = useTranslations();
@@ -16,6 +16,9 @@ export const FooterAbout = () => {
       </address>
       <a href={`mailto:${STORE_EMAIL}`} className="text-[#E4E4E4] hover:text-white">
         {STORE_EMAIL}
+      </a>
+      <a href={TELEGRAM_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="text-[#E4E4E4] underline hover:text-white">
+        {t("footer.channel")}
       </a>
     </div>
   );
