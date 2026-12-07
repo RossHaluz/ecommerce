@@ -10,8 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from "@/component
 import { Button } from "@/components/ui/button";
 import CustomInputMask from "@/utils/phone-mask";
 import { createOrder } from "@/actions/get-data";
-import { trackEvent } from "@/lib/analytics/gtag";
-import { purchaseEvent } from "@/lib/analytics/ecommerce-events";
+import { trackPurchase } from "@/lib/analytics/track-purchase";
 import { cn } from "@/lib/utils";
 import { UA_PHONE_MASK, UA_PHONE_PATTERN } from "@/lib/format/ua-phone";
 import { placeOneClickOrder, type OneClickItem } from "./place-one-click-order";
@@ -40,7 +39,7 @@ export const OneClickForm = ({ items, variant, onPlaced }: OneClickFormProps) =>
   const onSubmit = async ({ phone }: z.infer<typeof schema>) => {
     try {
       const orderNumber = await placeOneClickOrder(phone, items, createOrder);
-      trackEvent("purchase", purchaseEvent(orderNumber, items, "one_click"));
+      trackPurchase(orderNumber, items, "one_click");
       form.reset();
       onPlaced(orderNumber, phone);
     } catch {

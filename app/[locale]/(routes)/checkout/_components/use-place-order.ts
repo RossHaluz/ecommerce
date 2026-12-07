@@ -6,8 +6,7 @@ import { toast } from "react-toastify";
 import { useRouter } from "@/i18n/routing";
 import { createOrder } from "@/actions/get-data";
 import { submitOrder } from "@/entities/order/model/submit-order";
-import { trackEvent } from "@/lib/analytics/gtag";
-import { purchaseEvent } from "@/lib/analytics/ecommerce-events";
+import { trackPurchase } from "@/lib/analytics/track-purchase";
 import { cleareOrderItems, setOrderDetails, type OrderItem } from "@/redux/order/slice";
 import { buildOrderPayload } from "../model/build-order-payload";
 import type { CheckoutValues } from "../model/checkout-schema";
@@ -21,7 +20,7 @@ export const usePlaceOrder = (items: OrderItem[]) => {
   return async (values: CheckoutValues) => {
     try {
       const order = await submitOrder(buildOrderPayload(values, items), createOrder);
-      trackEvent("purchase", purchaseEvent(order.orderNumber, items, "checkout"));
+      trackPurchase(order.orderNumber, items, "checkout");
       dispatch(setOrderDetails({ ...order, orderItems: items }));
       dispatch(cleareOrderItems());
       router.push("/success");
