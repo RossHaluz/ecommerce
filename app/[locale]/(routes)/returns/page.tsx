@@ -2,7 +2,7 @@ import Section from "@/components/section";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildAlternates } from "@/lib/seo/alternates";
-import { ReturnsSection, type ReturnsSectionContent } from "./_components/returns-section";
+import { InfoSection, type InfoSectionContent } from "@/components/info-page/info-section";
 
 interface ReturnsPageProps {
   params: { locale: string };
@@ -23,13 +23,13 @@ const ReturnsPage = async ({ params }: ReturnsPageProps) => {
   // Без цього переклади читають мову з headers() і сторінка стає динамічною.
   setRequestLocale(params.locale);
   const t = await getTranslations("returns");
-  const sections = Object.values(t.raw("sections") as Record<string, ReturnsSectionContent>);
+  const sections = Object.values(t.raw("sections") as Record<string, InfoSectionContent>);
 
   return (
     <Section title={t("pageTitle")} titleAs="h1">
       <div className="flex max-w-[760px] flex-col gap-6">
         {sections.map((section) => (
-          <ReturnsSection key={section.title} {...section} />
+          <InfoSection key={section.title} {...section} />
         ))}
       </div>
     </Section>
