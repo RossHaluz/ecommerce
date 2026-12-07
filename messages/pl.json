@@ -319,6 +319,12 @@
     "payment": "Płatność przy odbiorze lub kartą",
     "channel": "Kanał na Telegramie: nowe części codziennie"
   },
+  "channel": {
+    "title": "Kanał Audiparts na Telegramie.",
+    "sold": "Takie części pojawiają się ponownie: każdą nową część ze zdjęciem i ceną publikujemy na kanale.",
+    "success": "Każdą nową część ze zdjęciem i ceną publikujemy na kanale — łatwo śledzić części do Twojego Audi.",
+    "subscribe": "Subskrybuj"
+  },
   "contact": {
     "callMe": "Oddzwoń do mnie",
     "orderCall": "Zamów rozmowę",

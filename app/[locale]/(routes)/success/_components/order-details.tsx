@@ -14,6 +14,7 @@ import { NextSteps } from "./next-steps";
 import { OrderRecap } from "./order-recap";
 import { OrderQuestions } from "./order-questions";
 import { GoogleReviewsOptIn } from "./google-reviews-opt-in";
+import { ChannelInvite } from "@/components/telegram-channel/channel-invite";
 
 const OrderDetails = () => {
   const t = useTranslations("cart");
@@ -38,6 +39,7 @@ const OrderDetails = () => {
       <OrderRecap view={view} />
       <OrderQuestions />
       <GoogleReviewsOptIn order={orderDetails} />
+      <ChannelInvite placement="success" />
       <Link
         href="/"
         className="flex h-[52px] items-center justify-center rounded-lg border-2 border-[#C0092A] bg-white text-base font-extrabold text-[#C0092A]"

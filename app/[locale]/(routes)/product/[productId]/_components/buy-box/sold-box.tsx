@@ -5,6 +5,7 @@ import type { Product } from "@/lib/types";
 import { searchResultsHref } from "@/features/search/model/results-href";
 import { ProductHeadline } from "./product-headline";
 import { SoldAlternatives } from "./sold-alternatives";
+import { ChannelInvite } from "@/components/telegram-channel/channel-invite";
 
 /**
  * Проданий (архівний) товар: сторінка лишається для старих посилань і пошуковиків,
@@ -36,6 +37,7 @@ export const SoldBox = ({ product, heading, alternatives }: { product: Product; 
           {t("askManager")}
         </a>
       </div>
+      <ChannelInvite placement="sold" />
       <SoldAlternatives products={alternatives} />
     </section>
   );
