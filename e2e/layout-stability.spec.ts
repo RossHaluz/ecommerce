@@ -2,20 +2,22 @@ import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 
 /**
- * До фіксу слайдер схожих товарів до ініціалізації Swiper мав слайди на всю
- * ширину, а після — 2/3/5 в ряд: блок стискався, футер підстрибував (CLS 0,17
- * на проді). Сам CLS локально не відтворюється — Swiper встигає до першого
- * малювання, — тому перевіряємо причину: розкладка з SSR-HTML (без JS) має
- * збігатися з розкладкою після ініціалізації.
+ * Колись слайдер схожих на Swiper до ініціалізації мав слайди на всю ширину, і футер підстрибував (CLS 0,17).
+ * Тепер блок — CSS-стрічка без JS; тест стереже, щоб розкладка без JS і після гідратації лишалась тією самою.
  */
-const similarSlideWidth = (page: Page) =>
+const similarLayout = (page: Page) =>
   page.evaluate(() => {
-    const swipers = document.querySelectorAll(".swiper");
-    const slide = swipers[swipers.length - 1]?.querySelector(".swiper-slide");
-    return slide ? Math.round(slide.getBoundingClientRect().width) : null;
+    const blocks = document.querySelectorAll("section:has(> ul > li > article)");
+    const block = blocks[blocks.length - 1];
+    const card = block?.querySelector("li");
+    if (!block || !card) return null;
+    return {
+      cardWidth: Math.round(card.getBoundingClientRect().width),
+      blockHeight: Math.round(block.getBoundingClientRect().height),
+    };
   });
 
-test("слайдер схожих товарів не змінює розкладку після JS", async ({
+test("схожі товари не змінюють розкладку після JS", async ({
   browser,
   page,
   catalog,
@@ -27,15 +29,16 @@ test("слайдер схожих товарів не змінює розкла�
   const noJs = await browser.newContext({ javaScriptEnabled: false, viewport, baseURL });
   const ssrPage = await noJs.newPage();
   await ssrPage.goto(url);
-  const ssrWidth = await similarSlideWidth(ssrPage);
+  const ssr = await similarLayout(ssrPage);
   await noJs.close();
 
   await page.goto(url);
   await page.waitForLoadState("networkidle");
-  const hydratedWidth = await similarSlideWidth(page);
+  const hydrated = await similarLayout(page);
 
-  expect(ssrWidth).not.toBeNull();
-  expect(Math.abs(ssrWidth! - hydratedWidth!)).toBeLessThanOrEqual(2);
+  expect(ssr, "блок схожих має бути в SSR-HTML").not.toBeNull();
+  expect(Math.abs(ssr!.cardWidth - hydrated!.cardWidth)).toBeLessThanOrEqual(2);
+  expect(Math.abs(ssr!.blockHeight - hydrated!.blockHeight)).toBeLessThanOrEqual(2);
 });
 
 // Гривні під ціною: курс міг потрапити в кеш раніше, ніж гідратувався список, і картка розходилась із SSR.
