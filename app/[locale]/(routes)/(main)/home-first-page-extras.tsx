@@ -5,6 +5,9 @@ import { CatalogShortcuts } from "@/components/seo/catalog-shortcuts";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
 import { SearchPhrases } from "@/components/seo/search-phrases";
 import { CATALOG_RUSSIAN_PHRASES } from "@/lib/seo/russian-search-phrases";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildStoreJsonLd } from "@/lib/seo/store-json-ld";
+import { SITE_URL } from "@/lib/seo/site-url";
 import type { Category, Model } from "@/lib/types";
 
 interface HomeFirstPageExtrasProps {
@@ -22,6 +25,7 @@ export const HomeFirstPageExtras = async ({ locale, productCount, models, catego
 
   return (
     <>
+      <JsonLd data={buildStoreJsonLd(SITE_URL)} />
       <CatalogShortcuts
         models={models}
         categories={categories}

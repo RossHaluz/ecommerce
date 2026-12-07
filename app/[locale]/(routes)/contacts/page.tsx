@@ -4,6 +4,9 @@ import Map from "./_components/map";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildAlternates } from "@/lib/seo/alternates";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildStoreJsonLd } from "@/lib/seo/store-json-ld";
+import { SITE_URL } from "@/lib/seo/site-url";
 
 interface ContactsPageProps {
   params: { locale: string };
@@ -26,6 +29,7 @@ const ContactsPage = async ({ params }: ContactsPageProps) => {
 
   return (
     <Section title={t("pageTitle")} titleAs="h1">
+      <JsonLd data={buildStoreJsonLd(SITE_URL)} />
       <div className="flex flex-col gap-[30px] md:flex-row">
         <Contacts />
         <Map />

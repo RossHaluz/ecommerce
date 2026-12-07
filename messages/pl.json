@@ -348,7 +348,8 @@
     "email": "Email",
     "followUs": "Obserwuj nas",
     "instagram": "Audiparts na Instagramie",
-    "telegram": "Napisz na Telegramie"
+    "telegramChannel": "Kanał Audiparts na Telegramie",
+    "tiktok": "Audiparts na TikToku"
   },
   "notFound": {
     "code": "404",

@@ -5,10 +5,15 @@ import Message from "/public/images/message.svg";
 import Address from "/public/images/address.svg";
 import Instagram from "/public/images/instagram.svg";
 import Telegram from "/public/images/telegram.svg";
-import { PHONE_NUMBERS, STORE_EMAIL, TELEGRAM_URL } from "@/entities/store/model/contacts";
+import TikTok from "/public/images/tiktok.svg";
+import {
+  INSTAGRAM_URL,
+  PHONE_NUMBERS,
+  STORE_EMAIL,
+  TELEGRAM_CHANNEL_URL,
+  TIKTOK_URL,
+} from "@/entities/store/model/contacts";
 import { ContactBlock } from "./contact-block";
-
-const INSTAGRAM_URL = "https://www.instagram.com/audi_parts_khm/";
 
 const Contacts = () => {
   const t = useTranslations("contact");
@@ -47,8 +52,11 @@ const Contacts = () => {
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={t("instagram")}>
             <Instagram />
           </a>
-          <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={t("telegram")}>
+          <a href={TELEGRAM_CHANNEL_URL} target="_blank" rel="noopener noreferrer" aria-label={t("telegramChannel")}>
             <Telegram />
+          </a>
+          <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label={t("tiktok")}>
+            <TikTok />
           </a>
         </div>
       </ContactBlock>

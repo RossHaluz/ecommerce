@@ -14,6 +14,8 @@ export const TELEGRAM_URL = `https://t.me/+${MAIN_DIGITS}`;
 export const VIBER_URL = `https://invite.viber.com/?number=${MAIN_DIGITS}`;
 export const STORE_EMAIL = "audipartshm@gmail.com";
 export const TELEGRAM_CHANNEL_URL = "https://t.me/audiparts_ua";
+export const INSTAGRAM_URL = "https://www.instagram.com/audi_parts_khm/";
+export const TIKTOK_URL = "https://www.tiktok.com/@audiparts.khm";
 
 /** Чат із менеджером у застосунку Viber з уже набраним текстом; invite-посилання тексту не приймає. */
 export const viberDraftUrl = (text: string) => `viber://chat?number=%2B${MAIN_DIGITS}&draft=${encodeURIComponent(text)}`;
