@@ -5,7 +5,6 @@ import { BuyBox } from "./buy-box/buy-box";
 import { SoldBox } from "./buy-box/sold-box";
 import { CompatibilityCard } from "./compatibility/compatibility-card";
 import { ProductSpecs } from "./specs/product-specs";
-import { FitHelpCard } from "./help/fit-help-card";
 import { StickyBuyBar } from "./buy-box/sticky-buy-bar";
 import { MorePhotosCard } from "@/features/ask-price";
 import type { Product } from "@/lib/types";
@@ -27,7 +26,7 @@ const SLOT = "empty:hidden";
 
 /**
  * Комп'ютер: дві незалежні колонки — висота однієї більше не лишає дірку в іншій.
- * Телефон: одна колонка в порядку макета (фото → покупка → сумісність → характеристики → допомога);
+ * Телефон: одна колонка в порядку макета (фото → покупка → сумісність → характеристики → опис);
  * колонки там `contents`, а черговість задає `order`.
  */
 const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternatives, passport }) => (
@@ -45,10 +44,6 @@ const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternati
       </div>
       <div className={`order-5 ${SLOT}`}>
         <ProductDescription passport={passport} sellerNote={initialData.description} />
-      </div>
-      {/* Зліва, а не під «Купити»: права колонка прилипає, і ця картка визирала б над нею. На телефоні порядок — з order. */}
-      <div className="order-6">
-        <FitHelpCard />
       </div>
     </div>
     {/* На комп'ютері колонка тягнеться на всю висоту лівої — інакше блоку покупки нікуди «прилипати». */}
