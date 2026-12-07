@@ -3,7 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import type { ProductPassport } from "@/entities/product/model/product-passport";
 import { DescriptionFact } from "./description-fact";
 import { SellerNote } from "./seller-note";
-import { SearchPhrases } from "./search-phrases";
+import { SearchPhrases } from "@/components/seo/search-phrases";
 import { STOCK_FACT_STYLE } from "./stock-fact-style";
 
 interface ProductDescriptionProps {
