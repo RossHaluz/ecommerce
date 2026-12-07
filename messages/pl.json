@@ -149,8 +149,6 @@
       "sellerNote": "Od sprzedawcy",
       "searchedTitle": "Szukają też"
     },
-    "helpTitle": "Nie masz pewności, czy pasuje?",
-    "helpText": "Wyślij VIN lub zdjęcie swojej części — menedżer sprawdzi zgodność przed wysyłką.",
     "call": "Zadzwoń",
     "similarForModel": "Więcej do {model}"
   },
@@ -216,7 +214,7 @@
     "sentTitle": "Zapytanie wysłane",
     "sentText": "Menedżer skontaktuje się z Tobą pod numerem {phone} i poda cenę.",
     "orWrite": "Albo napisz od razu — wiadomość jest już gotowa:",
-    "morePhotos": "Na zdjęciach — dokładnie ta część. Chcesz lepiej obejrzeć stan? Wyślemy więcej zdjęć lub wideo:"
+    "morePhotos": "Na zdjęciach — dokładnie ta część. Wyślemy więcej zdjęć lub wideo, a po VIN sprawdzimy, czy pasuje do Twojego Audi:"
   },
   "search": {
     "placeholder": "Nazwa części, model lub numer OE",
