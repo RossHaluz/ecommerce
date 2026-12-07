@@ -6,6 +6,7 @@ import { SoldBox } from "./buy-box/sold-box";
 import { CompatibilityCard } from "./compatibility/compatibility-card";
 import { ProductSpecs } from "./specs/product-specs";
 import { StickyBuyBar } from "./buy-box/sticky-buy-bar";
+import { ProductHeadline } from "./buy-box/product-headline";
 import { MorePhotosCard } from "@/features/ask-price";
 import type { Product } from "@/lib/types";
 import type { ProductPassport } from "@/entities/product/model/product-passport";
@@ -26,7 +27,7 @@ const SLOT = "empty:hidden";
 
 /**
  * Комп'ютер: дві незалежні колонки — висота однієї більше не лишає дірку в іншій.
- * Телефон: одна колонка в порядку макета (фото → покупка → сумісність → характеристики → опис);
+ * Телефон: одна колонка в порядку макета (назва → фото → покупка → сумісність → характеристики → опис);
  * колонки там `contents`, а черговість задає `order`.
  */
 const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternatives, passport }) => (
@@ -48,13 +49,19 @@ const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternati
     </div>
     {/* На комп'ютері колонка тягнеться на всю висоту лівої — інакше блоку покупки нікуди «прилипати». */}
     <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6 lg:self-stretch">
+      {/* Clarity: under the photo the H1 fell below a phone's first screen, and 43% of ad visitors left without scrolling. */}
+      {!initialData.isArchived && (
+        <div className="order-0 flex flex-col gap-2">
+          <ProductHeadline product={initialData} heading={heading} />
+        </div>
+      )}
       {/* A sold part leads with where to go next: on a phone «Продано» comes before the photos. */}
       {/* «Купити» лишається на екрані, поки гортають фото й опис; у проданого блок зі схожими зависокий для цього. */}
       <div className={initialData.isArchived ? "order-first lg:order-none" : "order-2 lg:sticky lg:top-6"}>
         {initialData.isArchived ? (
           <SoldBox product={initialData} heading={heading} alternatives={soldAlternatives} />
         ) : (
-          <BuyBox product={initialData} heading={heading} />
+          <BuyBox product={initialData} />
         )}
       </div>
     </div>
