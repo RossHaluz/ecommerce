@@ -88,6 +88,15 @@ describe("buildProductMeta", () => {
     expect(buildProductMeta({ ...product, models }).title).toContain("Audi (Ауді) Q7 4M (2015–2019), TOUAREG (2018+) |");
   });
 
+  it("shows the UAH price next to the stock status, so the search snippet carries it", () => {
+    expect(buildProductMeta({ ...product, priceUah: 6356 }).description).toMatch(/В наявності, ціна 6\s356\s₴\. Оригінальна/);
+  });
+
+  it("shows no price for a sold part or when the bank rate is unavailable", () => {
+    expect(buildProductMeta({ ...product, isArchived: true, priceUah: 6356 }).description).not.toContain("ціна");
+    expect(buildProductMeta({ ...product, priceUah: null }).description).toContain("В наявності. Оригінальна");
+  });
+
   it("names the part, its OE number and the model in the description", () => {
     expect(buildProductMeta(product).description).toMatch(
       /^Купити бампер задній q7 4m s-line 4M0807511GRU для Audi \(Ауді\) Q7 4M \(2015–2019\)\./

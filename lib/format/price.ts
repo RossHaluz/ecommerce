@@ -5,7 +5,7 @@
 const USD_FORMATTER = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 // Не Intl «uk-UA»: Node на сервері пише «₴», Chrome — «грн», і ціна з SSR розходиться при гідратації (React #418).
-const formatUah = (wholeHryvnias: number) =>
+export const formatUah = (wholeHryvnias: number) =>
   `${String(wholeHryvnias).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₴`;
 
 export interface FormatPriceOptions {

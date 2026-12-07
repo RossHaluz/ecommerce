@@ -1,3 +1,4 @@
+import { formatUah } from "@/lib/format/price";
 import { formatModelName } from "@/lib/seo/format-model-name";
 import { isAudiModel } from "@/lib/seo/model-brand";
 import { isInStock } from "./is-in-stock";
@@ -9,6 +10,8 @@ export interface ProductMetaSource extends SoldPageSource {
   catalog_number?: string | null;
   quantity: number;
   models?: { model?: { name?: string } | null }[];
+  /** Shop-rate UAH price, the same figure the Offer JSON-LD carries; absent when the bank rate is down. */
+  priceUah?: number | null;
 }
 
 /** Більше двох моделей роздуває заголовок, а Google однаково його обріже. */
@@ -50,11 +53,13 @@ export function buildProductMeta(product: ProductMetaSource, now: Date = new Dat
   const titleModels = forModelsNotInTitle(name, models.slice(0, MAX_TITLE_MODELS));
   const descriptionModels = forModelsNotInTitle(name, models);
   const stock = product.isArchived ? "Продано" : isInStock(product.quantity) ? "В наявності" : "Під замовлення";
+  // Part-number searches land at positions 4–10 with ~2% CTR (GSC, 2026-12): rivals' snippets show a price, ours did not.
+  const price = !product.isArchived && product.priceUah ? `, ціна ${formatUah(product.priceUah)}` : "";
 
   return {
     // Продану сторінку 60 днів лишаємо в пошуку (позиції + схожі в наявності), далі — лише для старих посилань.
     ...(hideSoldPageFromGoogle(product, now) && { robots: { index: false, follow: true } }),
     title: tidy(`${oe ? `${oe} — ` : ""}${capitalize(name)} ${titleModels} | Audiparts`),
-    description: `Купити ${name}${oe ? ` ${oe}` : ""}${descriptionModels && ` для ${descriptionModels}`}. ${stock}. Оригінальна запчастина, доставка Новою поштою по всій Україні за 2–3 дні.`,
+    description: `Купити ${name}${oe ? ` ${oe}` : ""}${descriptionModels && ` для ${descriptionModels}`}. ${stock}${price}. Оригінальна запчастина, доставка Новою поштою по всій Україні за 2–3 дні.`,
   };
 }

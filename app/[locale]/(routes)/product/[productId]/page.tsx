@@ -2,6 +2,7 @@ import React from "react";
 import ProductInfo from "./_components/product-info";
 import { getSimilarProducts } from "@/actions/get-data";
 import { fetchShopRate } from "@/lib/api/exchange-rate";
+import { usdToUah } from "@/lib/format/price";
 import { loadProduct } from "./load-product";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -40,10 +41,11 @@ export const generateStaticParams = () => [];
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { productId } = params;
-  const { product } = await loadProduct(productId, params.locale);
+  const [{ product }, shopRate] = await Promise.all([loadProduct(productId, params.locale), fetchShopRate()]);
+  const priceUah = shopRate?.usdToUah && Number(product.price) > 0 ? usdToUah(product.price, shopRate.usdToUah) : null;
 
   return withSocialPreview(
-    { alternates: buildAlternates(`/product/${productId}`, params.locale), ...buildProductMeta(product) },
+    { alternates: buildAlternates(`/product/${productId}`, params.locale), ...buildProductMeta({ ...product, priceUah }) },
     params.locale,
     productPreviewImage(product),
   );
