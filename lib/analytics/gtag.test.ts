@@ -21,8 +21,8 @@ describe("gtag", () => {
     vi.unstubAllGlobals();
   });
 
-  it("loads the GA script once and configures the measurement id", async () => {
-    const { loadAnalytics, GA_MEASUREMENT_ID } = await import("./gtag");
+  it("loads the GA script once and configures GA and the Google Ads remarketing tag", async () => {
+    const { loadAnalytics, GA_MEASUREMENT_ID, GOOGLE_ADS_ID } = await import("./gtag");
 
     loadAnalytics();
     loadAnalytics();
@@ -33,11 +33,12 @@ describe("gtag", () => {
     expect(commands()).toEqual([
       ["js", expect.any(Date)],
       ["config", GA_MEASUREMENT_ID],
+      ["config", GOOGLE_ADS_ID],
     ]);
   });
 
   it("queues an event even before the first interaction — nothing is lost", async () => {
-    const { trackEvent, GA_MEASUREMENT_ID } = await import("./gtag");
+    const { trackEvent, GA_MEASUREMENT_ID, GOOGLE_ADS_ID } = await import("./gtag");
 
     trackEvent("add_to_cart", { item_id: "p1" });
 
@@ -45,6 +46,7 @@ describe("gtag", () => {
     expect(commands()).toEqual([
       ["js", expect.any(Date)],
       ["config", GA_MEASUREMENT_ID],
+      ["config", GOOGLE_ADS_ID],
       ["event", "add_to_cart", { item_id: "p1" }],
     ]);
   });
@@ -58,7 +60,7 @@ describe("gtag", () => {
     const { loadAnalytics } = await import("./gtag");
 
     loadAnalytics();
-    expect(commands()).toHaveLength(2);
+    expect(commands()).toHaveLength(3);
     expect(appended).toHaveLength(0);
 
     vi.runAllTimers();
@@ -67,7 +69,7 @@ describe("gtag", () => {
   });
 
   it("відкладена подія не тягне скрипт, а йде після config на першу дію", async () => {
-    const { trackDeferredEvent, loadAnalytics, GA_MEASUREMENT_ID } = await import("./gtag");
+    const { trackDeferredEvent, loadAnalytics, GA_MEASUREMENT_ID, GOOGLE_ADS_ID } = await import("./gtag");
 
     trackDeferredEvent("view_item", { value: 1 });
     expect(appended).toHaveLength(0);
@@ -77,6 +79,7 @@ describe("gtag", () => {
     expect(commands()).toEqual([
       ["js", expect.any(Date)],
       ["config", GA_MEASUREMENT_ID],
+      ["config", GOOGLE_ADS_ID],
       ["event", "view_item", { value: 1 }],
     ]);
   });

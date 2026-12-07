@@ -11,8 +11,8 @@ describe("ecommerce-events", () => {
       currency: "USD",
       value: 3560,
       items: [
-        { item_id: "8530", item_name: "Обвіс SQ8", price: 3500, quantity: 1 },
-        { item_id: "nakladka-dverky", item_name: "Накладка дверки", price: 30, quantity: 2 },
+        { item_id: "8530", item_name: "Обвіс SQ8", price: 3500, quantity: 1, google_business_vertical: "retail" },
+        { item_id: "nakladka-dverky", item_name: "Накладка дверки", price: 30, quantity: 2, google_business_vertical: "retail" },
       ],
     });
   });

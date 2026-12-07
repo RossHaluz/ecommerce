@@ -1,6 +1,8 @@
 import { isAutomatedBrowser } from "./is-automated-browser";
 
 export const GA_MEASUREMENT_ID = "G-5DKE9X66KP";
+// The same events feed Google Ads remarketing lists; without this config the lists stayed empty.
+export const GOOGLE_ADS_ID = "AW-18593273918";
 
 type GtagWindow = { dataLayer?: IArguments[] };
 
@@ -26,6 +28,7 @@ export function loadAnalytics() {
 
   gtag("js", new Date());
   gtag("config", GA_MEASUREMENT_ID);
+  gtag("config", GOOGLE_ADS_ID);
   deferred.splice(0).forEach(([name, params]) => gtag("event", name, params));
 
   // Черга вже є — події не губляться. Сам скрипт (~172 КБ) — трохи згодом, у простої:
