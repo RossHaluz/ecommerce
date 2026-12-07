@@ -9,6 +9,8 @@ import { notFoundOn404 } from "@/lib/api/not-found-on-404";
 import { RelatedCategoryLinks } from "@/components/seo/related-category-links";
 import { getModelSeo } from "./model-seo";
 import { FaqSection } from "@/components/seo/faq-section";
+import { SeoText } from "@/components/seo/seo-text";
+import { modelSeoText } from "@/lib/seo/model-texts/model-seo-text";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
 import { requirePageInRange } from "@/features/catalog/server/list-page";
 
@@ -39,6 +41,7 @@ export const ModelListing = async ({ locale, modelName, page = 1 }: ModelListing
   const seo = await getModelSeo({ locale, modelName: model.name, productCount });
   // FAQ — лише на першій сторінці: на тридцяти однакових Google бачить дублі.
   const faq = page === 1 && first.products.length ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
+  const aboutText = page === 1 ? modelSeoText(locale, modelName) : undefined;
 
   return (
     <MainSection title={seo.h1} page={page}>
@@ -63,6 +66,7 @@ export const ModelListing = async ({ locale, modelName, page = 1 }: ModelListing
           />
         </div>
       )}
+      {aboutText && <SeoText title={t("seo.aboutTitle", { subject: seo.h1 })} text={aboutText} />}
       {faq && <FaqSection title={t("seo.faqTitle")} items={faq} />}
     </MainSection>
   );
