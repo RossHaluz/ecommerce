@@ -28,6 +28,7 @@ import ContactsWidget from "@/components/contacts-widget";
 import { FavoritesSync } from "@/features/favorites/components/favorites-sync";
 import { NavigationProgress } from "@/components/navigation-progress";
 import { prefetchCatalog } from "@/features/catalog/prefetch-catalog";
+import { clientMessages } from "@/i18n/client-messages";
 import { fetchShopRate } from "@/lib/api/exchange-rate";
 import { ExchangeRateProvider } from "@/components/providers/exchange-rate-provider";
 import { SITE_URL } from "@/lib/seo/site-url";
@@ -96,7 +97,7 @@ const LocaleLayout = async ({
   return (
     <html lang={LOCALE_HTML_LANG[locale]}>
       <body className={mulish.className}>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages(messages)}>
           <ProviderWrapper>
             <ReactQueryProvider>
               <ExchangeRateProvider rate={shopRate}>
