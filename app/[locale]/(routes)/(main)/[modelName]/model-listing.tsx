@@ -14,6 +14,7 @@ import { modelSeoText } from "@/lib/seo/model-texts/model-seo-text";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
 import { requirePageInRange } from "@/features/catalog/server/list-page";
 import { SearchPhrases } from "@/components/seo/search-phrases";
+import { CatalogBreadcrumbJsonLd } from "@/components/seo/catalog-breadcrumb-json-ld";
 import { modelRussianPhrases } from "@/lib/seo/russian-search-phrases";
 
 const Products = dynamic(() => import("../../_components/products"), {
@@ -47,6 +48,7 @@ export const ModelListing = async ({ locale, modelName, page = 1 }: ModelListing
 
   return (
     <MainSection title={seo.h1} page={page}>
+      <CatalogBreadcrumbJsonLd locale={locale} model={{ label: seo.model, slug: modelName }} />
       {first.products.length ? (
         <Products
           products={first.products}

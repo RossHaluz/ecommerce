@@ -11,6 +11,7 @@ import { FaqSection } from "@/components/seo/faq-section";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
 import { requirePageInRange } from "@/features/catalog/server/list-page";
 import { getCategorySeo } from "./category-seo";
+import { CatalogBreadcrumbJsonLd } from "@/components/seo/catalog-breadcrumb-json-ld";
 
 const Products = dynamic(() => import("@/app/[locale]/(routes)/_components/products"), {
   ssr: true,
@@ -42,6 +43,7 @@ export const CategoryListing = async ({ locale, categoryId, page = 1 }: Category
 
   return (
     <MainSection title={seo.h1} page={page}>
+      <CatalogBreadcrumbJsonLd locale={locale} category={{ label: seo.category, slug: categoryId }} />
       {first.products.length ? (
         <Products
           key={categoryId}
