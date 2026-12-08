@@ -1,5 +1,5 @@
 "use client";
-import React, { FC, Suspense } from "react";
+import React, { FC, Suspense, useMemo } from "react";
 import { useParams, usePathname, useSearchParams } from "next/navigation";
 import { Home } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -14,18 +14,23 @@ import {
 import { cn } from "@/lib/utils";
 import { buildBreadcrumbTrail, type Crumb } from "@/lib/breadcrumbs/build-breadcrumb-trail";
 import { translatedCategoryName } from "@/entities/category/model/category-name-pl";
+import { useCategories } from "@/features/catalog";
+import { categoryNameBySlug } from "@/features/catalog/lib/category-name-by-slug";
 
 const BreadcrumbsView: FC<{ searchValue?: string | null }> = ({ searchValue }) => {
   const pathname = usePathname();
   const locale = useParams()?.locale as string | undefined;
   const t = useTranslations("nav");
+  const { data: categories } = useCategories();
+  const names = useMemo(() => categoryNameBySlug(categories ?? []), [categories]);
 
+  // The real name from the tree: transliterating the address read «Решітки в бампер» after the rename.
   const trail: Crumb[] = buildBreadcrumbTrail({
     path: pathname,
     locale,
     searchValue,
     pageLabel: (page) => t("page", { page }),
-    segmentLabel: (segment) => translatedCategoryName(segment, locale ?? ""),
+    segmentLabel: (segment) => names.get(segment) ?? translatedCategoryName(segment, locale ?? ""),
   });
 
   return (
