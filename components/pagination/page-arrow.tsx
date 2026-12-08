@@ -16,8 +16,9 @@ export const PageArrow = ({ href, label, direction, disabled }: PageArrowProps) 
   const icon = <Arrow size={24} className={cn(direction === "next" && "rotate-180")} />;
 
   if (disabled) {
+    // Нікуди не веде — ховаємо від читалок і ШІ-агентів; aria-label на span без ролі Lighthouse вважає помилкою.
     return (
-      <span aria-label={label} aria-disabled className={cn(BOX, "text-gray-500")}>
+      <span aria-hidden className={cn(BOX, "text-gray-500")}>
         {icon}
       </span>
     );

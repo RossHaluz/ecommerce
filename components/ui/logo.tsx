@@ -7,8 +7,9 @@ interface LogoProps {
 }
 
 // На темному #484848 фірмовий #C0092A майже не видно — світліший червоний.
+// #FF6B7D — 3,33:1 (норма для великого тексту 3:1); попередній #F2364D давав 2,36 і валив Lighthouse.
 const TONES = {
-  dark: { audi: "text-white", parts: "text-[#F2364D]" },
+  dark: { audi: "text-white", parts: "text-[#FF6B7D]" },
   light: { audi: "text-[#2E2E2E]", parts: "text-[#C0092A]" },
 } as const;
 

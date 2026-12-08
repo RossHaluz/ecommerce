@@ -20,7 +20,8 @@ export const FeatureChip = ({ label, count, selected, onToggle }: FeatureChipPro
     )}
   >
     {label}
-    {count !== undefined && <span className="font-semibold text-[#8A8A8A]">{count}</span>}
+    {/* #8A8A8A на білому — 3,45:1, Lighthouse вимагає 4,5:1 для дрібного тексту. */}
+    {count !== undefined && <span className={cn("font-semibold", selected ? "text-white/70" : "text-[#6B6B6B]")}>{count}</span>}
     {selected && <X size={14} strokeWidth={3} aria-hidden />}
   </button>
 );

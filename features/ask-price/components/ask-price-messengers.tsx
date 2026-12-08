@@ -3,8 +3,11 @@
 import type { MouseEvent } from "react";
 import { useTranslations } from "next-intl";
 import { MAIN_PHONE_HREF, TELEGRAM_URL, viberDraftUrl } from "@/entities/store/model/contacts";
+import { TELEGRAM_BG, VIBER_BG } from "@/entities/store/ui/messenger-colors";
 import { browserAdSource, withAdMark } from "@/lib/analytics/ad-visit";
 import { cn } from "@/lib/utils";
+
+const CHANNEL = "flex h-11 items-center justify-center rounded-lg font-extrabold text-white";
 
 interface AskPriceMessengersProps {
   text: string;
@@ -24,19 +27,14 @@ export const AskPriceMessengers = ({ text, label, withCall = false }: AskPriceMe
     <div className="flex flex-col gap-2">
       <span className="text-sm text-[#6B6B6B]">{label}</span>
       <div className={cn("grid gap-2", withCall ? "grid-cols-3" : "grid-cols-2")}>
-        <a href={viberDraftUrl(text)} onClick={markAdSource} className="flex h-11 items-center justify-center rounded-lg bg-[#7360F2] font-extrabold text-white">
+        <a href={viberDraftUrl(text)} onClick={markAdSource} className={cn(CHANNEL, VIBER_BG)}>
           Viber
         </a>
-        <a
-          href={TELEGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-11 items-center justify-center rounded-lg bg-[#229ED9] font-extrabold text-white"
-        >
+        <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className={cn(CHANNEL, TELEGRAM_BG)}>
           Telegram
         </a>
         {withCall && (
-          <a href={MAIN_PHONE_HREF} className="flex h-11 items-center justify-center rounded-lg bg-[#484848] font-extrabold text-white">
+          <a href={MAIN_PHONE_HREF} className={cn(CHANNEL, "bg-[#484848]")}>
             {t("call")}
           </a>
         )}
