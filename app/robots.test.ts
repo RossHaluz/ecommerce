@@ -22,6 +22,12 @@ describe("robots", () => {
   it("решта сайту відкрита для всіх, приватні сторінки закриті", () => {
     const common = rules().find((rule) => rule.userAgent === "*");
     expect(common?.allow).toBe("/");
-    expect(common?.disallow).toEqual(["/account", "/cart", "/checkout", "/search", "/success"]);
+    expect(common?.disallow).toEqual(expect.arrayContaining(["/account", "/cart", "/checkout", "/search", "/success"]));
+  });
+
+  it("закриває ті самі приватні сторінки й під префіксом мови, але не саму польську версію", () => {
+    const common = rules().find((rule) => rule.userAgent === "*");
+    expect(common?.disallow).toEqual(expect.arrayContaining(["/pl/search", "/pl/cart", "/pl/checkout", "/pl/account", "/pl/success"]));
+    expect(common?.disallow).not.toContain("/pl");
   });
 });
