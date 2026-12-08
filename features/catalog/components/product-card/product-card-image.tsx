@@ -12,10 +12,9 @@ import { TitleBadges } from "@/entities/product/ui/title-badges";
 import type { Product } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-// Перший ряд на телефоні. Більше — і фото ділять вузький канал з LCP-фото.
+// Перший ряд на телефоні. Решта — lazy: React сам додає preload кожному не-lazy фото, і в грудні 2026
+// «eager» для карток 3–6 тягнув 4 фото разом зі стилями — перший малюнок чекав їх до 2,5 с (A/B: LCP 3,2 → ~2,2 с).
 const ABOVE_THE_FOLD_ITEMS = 2;
-// Перший екран телефона: LCP часто не перше фото, а 3–4-те, і lazy відкладав його на ~1,3 с.
-const FIRST_SCREEN_ITEMS = 6;
 
 interface ProductCardImageProps {
   item: Product;
@@ -42,7 +41,6 @@ export const ProductCardImage = ({ item, href, index, prefetch, isList }: Produc
           sizes={isList ? "(max-width: 767px) 40vw, 30vw" : "(max-width: 1279px) 46vw, (max-width: 1599px) 26vw, 20vw"}
           className="object-contain"
           priority={index < ABOVE_THE_FOLD_ITEMS}
-          loading={index >= ABOVE_THE_FOLD_ITEMS && index < FIRST_SCREEN_ITEMS ? "eager" : undefined}
           onLoad={() => setLoading(false)}
         />
         <TitleBadges title={item.title} />
