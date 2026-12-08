@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createTranslator } from "next-intl";
 import uk from "@/messages/uk.json";
 import pl from "@/messages/pl.json";
+import { formatUah } from "@/lib/format/price";
 import { getCategoryModelSeo } from "./category-model-seo";
 
 const MESSAGES = { uk, pl } as const;
@@ -26,6 +27,13 @@ describe("getCategoryModelSeo", () => {
 
     expect(seo.description).toContain("б/у та нові: 18 деталей в каталозі");
     expect(seo.description).not.toMatch(/цін/);
+  });
+
+  it("каже «від … ₴», коли в наявності є деталь з ціною — ціна в сніпеті тягне клік, як на сторінці товару", async () => {
+    const seo = await getCategoryModelSeo({ locale: "uk", ...bumpersQ8, fromPriceUah: 8500 });
+
+    expect(seo.description).toContain(`б/у та нові — від ${formatUah(8500)}: 18 деталей в каталозі`);
+    expect(seo.title).toBe("Бампери Audi Q8 (2018–2023) — 18 шт., б/у та нові | Audiparts");
   });
 
   it("польська — ті самі факти, і назва категорії польською, а не кирилицею", async () => {
