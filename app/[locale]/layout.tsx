@@ -32,6 +32,7 @@ import { fetchShopRate } from "@/lib/api/exchange-rate";
 import { ExchangeRateProvider } from "@/components/providers/exchange-rate-provider";
 import { SITE_URL } from "@/lib/seo/site-url";
 import { withSocialPreview } from "@/lib/seo/social-preview";
+import { localeRobots } from "@/lib/seo/locale-robots";
 import {
   DEFAULT_LOCALE,
   LOCALES,
@@ -48,7 +49,7 @@ export function generateStaticParams() {
 }
 
 /**
- * hreflang будується з LOCALES, а не перелічується руками.
+ * hreflang будується з INDEXED_LOCALES, а не перелічується руками.
  *
  * `x-default` вказує на українську версію: вона на корені, тому саме її Google
  * має показувати відвідувачу, чия мова не збігається ні з якою нашою.
@@ -69,6 +70,7 @@ export async function generateMetadata({
       title: t("defaultTitle"),
       description: t("defaultDescription"),
       icons: { icon: "/favicon.ico" },
+      ...localeRobots(locale),
     },
     locale,
   );

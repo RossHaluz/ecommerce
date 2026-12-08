@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DEFAULT_LOCALE, LOCALES, LOCALE_HTML_LANG, isLocale, type Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, INDEXED_LOCALES, LOCALE_HTML_LANG, isLocale, type Locale } from "@/i18n/locales";
 
 /** Шлях сторінки в певній мові: українська на корені, решта з префіксом. */
 export const localizedPath = (path: string, locale: Locale) => {
@@ -20,7 +20,8 @@ export function buildAlternates(path: string, rawLocale: string): NonNullable<Me
   return {
     canonical: localizedPath(path, locale),
     languages: {
-      ...Object.fromEntries(LOCALES.map((l) => [LOCALE_HTML_LANG[l], localizedPath(path, l)])),
+      // hreflang to a noindex version contradicts it, so only indexed languages are listed.
+      ...Object.fromEntries(INDEXED_LOCALES.map((l) => [LOCALE_HTML_LANG[l], localizedPath(path, l)])),
       "x-default": localizedPath(path, DEFAULT_LOCALE),
     },
   };

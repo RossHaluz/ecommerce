@@ -21,3 +21,9 @@ export const LOCALE_HTML_LANG: Record<Locale, string> = {
 
 export const isLocale = (value: string): value is Locale =>
   (LOCALES as readonly string[]).includes(value);
+
+// The owner (08.12.2026): no sales to Poland, so /pl stays for visitors but out of Google — its 6k pages
+// were taking the crawl budget the Ukrainian ones need.
+export const INDEXED_LOCALES: readonly Locale[] = ["uk"];
+
+export const isIndexedLocale = (locale: Locale) => INDEXED_LOCALES.includes(locale);

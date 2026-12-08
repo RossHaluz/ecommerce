@@ -7,10 +7,9 @@ describe("buildAlternates", () => {
     expect(buildAlternates("/categories/bampera", "pl").canonical).toBe("/pl/categories/bampera");
   });
 
-  it("lists every language version of the same page", () => {
+  it("lists only the indexed language versions, never the noindex Polish one", () => {
     expect(buildAlternates("/product/fara-q7", "pl").languages).toEqual({
       "uk-UA": "/product/fara-q7",
-      "pl-PL": "/pl/product/fara-q7",
       "x-default": "/product/fara-q7",
     });
   });
