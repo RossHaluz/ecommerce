@@ -17,8 +17,8 @@ describe("buildProductJsonLd", () => {
 
     expect(jsonLd).toMatchObject({
       "@type": "Product",
-      name: "обвіс sq8",
-      description: "обвіс sq8",
+      name: "Обвіс SQ8",
+      description: "Обвіс SQ8",
       mpn: "4M8807065C GRU",
       sku: "3362",
       brand: { "@type": "Brand", name: "Audi" },

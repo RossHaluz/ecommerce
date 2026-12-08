@@ -3,6 +3,7 @@ import { isAudiPart } from "./is-audi-part";
 import { isInStock } from "./is-in-stock";
 import { productImageUrl } from "./product-image-url";
 import { MERCHANT_RETURN_POLICY } from "./merchant-return-policy";
+import { productTitle } from "./product-heading";
 
 /** Лише поля товару, які потрібні розмітці. */
 export interface ProductJsonLdSource {
@@ -49,8 +50,9 @@ export function buildProductJsonLd(product: ProductJsonLdSource, usdToUahRate: n
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.title,
-    description: product.description || product.title,
+    // Та сама назва, що в H1: Google звіряє розмітку з видимим текстом.
+    name: productTitle(product.title),
+    description: product.description || productTitle(product.title),
     ...(isAudiPart(product.models) && { brand: { "@type": "Brand", name: "Audi" } }),
     ...(product.catalog_number && { mpn: product.catalog_number }),
     ...(product.article && { sku: product.article }),

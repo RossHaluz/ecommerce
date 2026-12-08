@@ -3,6 +3,7 @@ import { formatModelName } from "@/lib/seo/format-model-name";
 import { isAudiModel } from "@/lib/seo/model-brand";
 import { isInStock } from "./is-in-stock";
 import { titleNamesModel } from "./title-names-model";
+import { productName, productTitle } from "./product-heading";
 import { hideSoldPageFromGoogle, type SoldPageSource } from "./sold-page-indexing";
 
 export interface ProductMetaSource extends SoldPageSource {
@@ -17,9 +18,7 @@ export interface ProductMetaSource extends SoldPageSource {
 /** Більше двох моделей роздуває заголовок, а Google однаково його обріже. */
 const MAX_TITLE_MODELS = 2;
 
-// Назви в базі вводяться вручну: подвійні пробіли, нижній регістр.
 const tidy = (text: string) => text.replace(/\s+/g, " ").trim();
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 // Audi першими: заголовок обрізаємо до двох моделей, і чужа марка не має витіснити Audi.
 const modelNames = (product: ProductMetaSource) => {
@@ -59,7 +58,7 @@ export function buildProductMeta(product: ProductMetaSource, now: Date = new Dat
   return {
     // Продану сторінку 60 днів лишаємо в пошуку (позиції + схожі в наявності), далі — лише для старих посилань.
     ...(hideSoldPageFromGoogle(product, now) && { robots: { index: false, follow: true } }),
-    title: tidy(`${oe ? `${oe} — ` : ""}${capitalize(name)} ${titleModels} | Audiparts`),
-    description: `Купити ${name}${oe ? ` ${oe}` : ""}${descriptionModels && ` для ${descriptionModels}`}. ${stock}${price}. Оригінальна запчастина, доставка Новою поштою по всій Україні за 2–3 дні.`,
+    title: tidy(`${oe ? `${oe} — ` : ""}${productTitle(name)} ${titleModels} | Audiparts`),
+    description: `Купити ${productName(name)}${oe ? ` ${oe}` : ""}${descriptionModels && ` для ${descriptionModels}`}. ${stock}${price}. Оригінальна запчастина, доставка Новою поштою по всій Україні за 2–3 дні.`,
   };
 }

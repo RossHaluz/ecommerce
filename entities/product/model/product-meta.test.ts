@@ -9,9 +9,9 @@ const product = {
 };
 
 describe("buildProductMeta", () => {
-  it("puts the OE number first and tidies the product name", () => {
+  it("puts the OE number first and writes the name as the H1 does", () => {
     expect(buildProductMeta(product).title).toBe(
-      "4M0807511GRU — Бампер задній q7 4m s-line Audi (Ауді) Q7 4M (2015–2019) | Audiparts"
+      "4M0807511GRU — Бампер задній Q7 4M s-line Audi (Ауді) Q7 4M (2015–2019) | Audiparts"
     );
   });
 
@@ -24,8 +24,8 @@ describe("buildProductMeta", () => {
     };
     const meta = buildProductMeta(jeep);
 
-    expect(meta.title).toBe("68191341 — Захист днища jeep grand cherokee wk2 (2010–2022) | Audiparts");
-    expect(meta.description).toMatch(/^Купити Захист днища jeep grand cherokee wk2 \(2010–2022\) 68191341\. В наявності\./);
+    expect(meta.title).toBe("68191341 — Захист днища jeep grand cherokee WK2 (2010–2022) | Audiparts");
+    expect(meta.description).toMatch(/^Купити Захист днища jeep grand cherokee WK2 \(2010–2022\) 68191341\. В наявності\./);
   });
 
   it("keeps the title short by naming at most two models", () => {
@@ -40,7 +40,7 @@ describe("buildProductMeta", () => {
 
   it("starts with the name when the product has no OE number", () => {
     expect(buildProductMeta({ ...product, catalog_number: "" }).title).toMatch(
-      /^Бампер задній q7 4m s-line Audi/
+      /^Бампер задній Q7 4M s-line Audi/
     );
   });
 
@@ -99,7 +99,7 @@ describe("buildProductMeta", () => {
 
   it("names the part, its OE number and the model in the description", () => {
     expect(buildProductMeta(product).description).toMatch(
-      /^Купити бампер задній q7 4m s-line 4M0807511GRU для Audi \(Ауді\) Q7 4M \(2015–2019\)\./
+      /^Купити бампер задній Q7 4M s-line 4M0807511GRU для Audi \(Ауді\) Q7 4M \(2015–2019\)\./
     );
   });
 });
