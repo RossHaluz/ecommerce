@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useCategories } from "../../hooks/use-categories";
 import { categoryHref } from "../../lib/category-href";
-import { activeCategory } from "../../lib/active-category";
+import { activeCategory, chipsBranch } from "../../lib/active-category";
 import { cn } from "@/lib/utils";
 
 const CHIP = "flex h-10 shrink-0 items-center rounded-full px-3.5 text-sm font-bold";
@@ -19,18 +19,17 @@ export const CategoryChips = () => {
   const t = useTranslations("nav");
   const { data: categories = [] } = useCategories();
   const params = useParams<{ categoryId?: string; modelName?: string }>();
-  const { root, child } = activeCategory(categories, params?.categoryId);
+  const { branch, current } = chipsBranch(activeCategory(categories, params?.categoryId));
   const hrefOf = (slug: string) => categoryHref(slug, params?.modelName);
-  const branch = root?.children?.length ? root : undefined;
 
   const first = branch
-    ? { href: hrefOf(branch.category_name), label: `${t("allIn")} ${branch.name.toLowerCase()}`, isActive: !child }
-    : { href: params?.modelName ? `/${params.modelName}` : "/", label: t("all"), isActive: !root };
+    ? { href: hrefOf(branch.category_name), label: `${t("allIn")} ${branch.name.toLowerCase()}`, isActive: !current }
+    : { href: params?.modelName ? `/${params.modelName}` : "/", label: t("all"), isActive: !current };
   const rest = (branch?.children ?? categories).map((item) => ({
     id: item.id,
     href: hrefOf(item.category_name),
     label: item.name,
-    isActive: item.id === (branch ? child?.id : root?.id),
+    isActive: item.id === current?.id,
   }));
 
   return (

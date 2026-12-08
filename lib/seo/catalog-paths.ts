@@ -4,11 +4,15 @@ export interface CatalogPlacement {
   models: { model?: { modelName?: string } | null }[];
 }
 
-interface CategoryNode {
+export interface CategoryNode {
   id: string;
   category_name: string;
   children?: CategoryNode[];
 }
+
+/** Кожна категорія дерева на будь-якій глибині, батько перед дітьми. */
+export const flattenCategories = <T extends CategoryNode>(categories: readonly T[]): T[] =>
+  categories.flatMap((category) => [category, ...flattenCategories((category.children ?? []) as T[])]);
 
 const modelSlugs = (product: CatalogPlacement) =>
   product.models
@@ -16,11 +20,7 @@ const modelSlugs = (product: CatalogPlacement) =>
     .filter((slug): slug is string => Boolean(slug));
 
 const categorySlugById = (categories: CategoryNode[]) =>
-  new Map(
-    categories
-      .flatMap((category) => [category, ...(category.children ?? [])])
-      .map((category) => [category.id, category.category_name])
-  );
+  new Map(flattenCategories(categories).map((category) => [category.id, category.category_name]));
 
 /**
  * Пари «категорія + модель», де є хоча б один товар. Як і бекенд, рахуємо

@@ -6,7 +6,10 @@ vi.mock("@/entities/product/model/product-image-url", () => ({
 }));
 
 const catalog = {
-  categories: [{ id: "c1", category_name: "optyka", children: [{ id: "c2", category_name: "fary" }] }],
+  categories: [
+    { id: "c1", category_name: "optyka", children: [{ id: "c2", category_name: "fary" }] },
+    { id: "c3", category_name: "kuzov", children: [{ id: "c4", category_name: "bamper-komplekt", children: [{ id: "c5", category_name: "reshitky-radiatora" }] }] },
+  ],
   products: [
     {
       product_name: "fara-q7",
@@ -22,7 +25,7 @@ const catalog = {
 const paths = (entries: { path: string }[]) => entries.map(({ path }) => path);
 
 describe("SITEMAP_SECTIONS", () => {
-  it("pages: home, info pages, every category and subcategory, models that have products", () => {
+  it("pages: home, info pages, every category at every level, models that have products", () => {
     expect(paths(SITEMAP_SECTIONS.pages(catalog))).toEqual([
       "/",
       "/about",
@@ -31,8 +34,16 @@ describe("SITEMAP_SECTIONS", () => {
       "/contacts",
       "/categories/optyka",
       "/categories/fary",
+      "/categories/kuzov",
+      "/categories/bamper-komplekt",
+      "/categories/reshitky-radiatora",
       "/q7-4m",
     ]);
+  });
+
+  it("category-models: a third-level category gets its model pages too", () => {
+    const grille = { product_name: "reshitka-a6", categories: [{ categoryId: "c5" }], models: [{ model: { modelName: "a6-c7" } }] };
+    expect(paths(SITEMAP_SECTIONS["category-models"]({ ...catalog, products: [grille] }))).toEqual(["/categories/reshitky-radiatora/a6-c7"]);
   });
 
   it("category-models: only pairs with a product", () => {

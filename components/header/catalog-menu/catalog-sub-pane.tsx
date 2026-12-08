@@ -28,6 +28,16 @@ export const CatalogSubPane = ({ category, hrefOf, onNavigate }: CatalogSubPaneP
               >
                 {child.name}
               </Link>
+              {child.children?.map((leaf) => (
+                <Link
+                  key={leaf.id}
+                  href={hrefOf(leaf)}
+                  onClick={onNavigate}
+                  className="flex min-h-[34px] items-center py-1 pl-4 text-sm text-[#6B6B6B] hover:text-[#C0092A]"
+                >
+                  {leaf.name}
+                </Link>
+              ))}
             </li>
           ))}
         </ul>

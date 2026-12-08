@@ -30,6 +30,15 @@ const Categories: FC<CategoriesProps> = ({ categories }) => {
                           <Link href={`/categories/${item?.category_name}`}>
                             {item?.name}
                           </Link>
+                          {item?.children && item.children.length > 0 && (
+                            <ul className="pl-4">
+                              {item.children.map((leaf) => (
+                                <li key={leaf.id}>
+                                  <Link href={`/categories/${leaf.category_name}`}>{leaf.name}</Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </li>
                       ))}
                     </ul>

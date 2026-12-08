@@ -12,7 +12,7 @@ export const CategorySidebar = () => {
   const t = useTranslations("nav");
   const { data: categories = [], isPending } = useCategories();
   const params = useParams<{ categoryId?: string; modelName?: string }>();
-  const { root, child } = activeCategory(categories, params?.categoryId);
+  const { root, child, grandchild } = activeCategory(categories, params?.categoryId);
   const hrefOf = (slug: string) => categoryHref(slug, params?.modelName);
 
   // isPending, не isLoading: у TanStack v5 isLoading на сервері false, а на клієнті true — ламало гідратацію.
@@ -32,9 +32,24 @@ export const CategorySidebar = () => {
               hasChildren={!isOpen && Boolean(category.children?.length)}
             />
             {isOpen &&
-              category.children?.map((sub) => (
-                <CategorySidebarLink key={sub.id} href={hrefOf(sub.category_name)} label={sub.name} isActive={sub.id === child?.id} isChild />
-              ))}
+              category.children?.map((sub) => {
+                const isSubOpen = sub.id === child?.id;
+                return (
+                  <div key={sub.id} className="flex flex-col gap-0.5">
+                    <CategorySidebarLink
+                      href={hrefOf(sub.category_name)}
+                      label={sub.name}
+                      isActive={isSubOpen && !grandchild}
+                      hasChildren={!isSubOpen && Boolean(sub.children?.length)}
+                      level={1}
+                    />
+                    {isSubOpen &&
+                      sub.children?.map((leaf) => (
+                        <CategorySidebarLink key={leaf.id} href={hrefOf(leaf.category_name)} label={leaf.name} isActive={leaf.id === grandchild?.id} level={2} />
+                      ))}
+                  </div>
+                );
+              })}
           </div>
         );
       })}
