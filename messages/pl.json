@@ -150,7 +150,11 @@
       "searchedTitle": "Szukają też"
     },
     "call": "Zadzwoń",
-    "similarForModel": "Więcej do {model}"
+    "similarForModel": "Więcej do {model}",
+    "twins": {
+      "title": "{count, plural, one {Jeszcze # taka sama w magazynie} few {Jeszcze # takie same w magazynie} many {Jeszcze # takich samych w magazynie} other {Jeszcze # takiej samej w magazynie}}",
+      "hint": "Ta sama część o tym samym numerze — wybierz po cenie lub stanie na zdjęciach."
+    }
   },
   "cart": {
     "added": "Dodano do koszyka",

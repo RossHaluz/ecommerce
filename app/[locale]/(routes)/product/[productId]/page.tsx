@@ -11,6 +11,9 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-json-ld";
 import { SITE_URL } from "@/lib/seo/site-url";
 import { brandedModelName } from "@/lib/seo/model-brand";
 import SimilarProducts from "./_components/similar-products/similar-products";
+import { ProductTwins } from "./_components/twins/product-twins";
+import { getProductTwins } from "@/lib/api";
+import { twinCanonicalSlug, withoutTwins } from "@/entities/product/model/product-twins";
 import { TrailBreadcrumbs } from "@/components/seo/trail-breadcrumbs";
 import { Separator } from "@/components/ui/separator";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -41,11 +44,16 @@ export const generateStaticParams = () => [];
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { productId } = params;
-  const [{ product }, shopRate] = await Promise.all([loadProduct(productId, params.locale), fetchShopRate()]);
+  const [{ product }, shopRate, twins] = await Promise.all([
+    loadProduct(productId, params.locale),
+    fetchShopRate(),
+    getProductTwins(productId),
+  ]);
   const priceUah = shopRate?.usdToUah && Number(product.price) > 0 ? usdToUah(product.price, shopRate.usdToUah) : null;
+  const canonicalSlug = twinCanonicalSlug(product, twins?.lead);
 
   return withSocialPreview(
-    { alternates: buildAlternates(`/product/${productId}`, params.locale), ...buildProductMeta({ ...product, priceUah }) },
+    { alternates: buildAlternates(`/product/${canonicalSlug}`, params.locale), ...buildProductMeta({ ...product, priceUah }) },
     params.locale,
     productPreviewImage(product),
   );
@@ -55,17 +63,22 @@ const ProductPage = async ({ params }: ProductPageProps) => {
   const { productId, locale } = params;
   // Без цього getTranslations у дочірніх компонентах читає мову з headers() — сторінка стає динамічною.
   setRequestLocale(locale);
-  const [{ product }, similarProducts, t, passportT, shopRate] = await Promise.all([
+  const [{ product }, similarProducts, twinGroup, t, passportT, shopRate] = await Promise.all([
     // Вигаданий товар — справжня 404; стара адреса перейменованого — постійна переадресація.
     loadProduct(productId, locale),
     getSimilarProducts(productId),
+    getProductTwins(productId),
     getTranslations("nav"),
     getTranslations({ locale, namespace: "product.passport" }),
     fetchShopRate(),
   ]);
 
   const heading = buildProductHeading(product);
-  const similar = splitSimilar<Product>((similarProducts ?? []).map(toProductCard), Boolean(product.isArchived));
+  const twins = (twinGroup?.twins ?? []).map(toProductCard);
+  const similar = splitSimilar<Product>(
+    withoutTwins((similarProducts ?? []).map(toProductCard), twins),
+    Boolean(product.isArchived),
+  );
   const onlyModel = product.models?.length === 1 ? product.models[0].model : undefined;
   const similarModel = onlyModel && allFitModel(similar.below, onlyModel.id) ? brandedModelName(onlyModel.name) : undefined;
   const trail = buildProductBreadcrumbs({ ...product, title: heading }, locale);
@@ -100,6 +113,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
       <Separator />
       <ProductInfo initialData={product} heading={heading} soldAlternatives={similar.inSoldBox} passport={passport} />
       <Separator />
+      <ProductTwins twins={twins} />
       <SimilarProducts similarProducts={similar.below} model={similarModel} />
     </div>
   );

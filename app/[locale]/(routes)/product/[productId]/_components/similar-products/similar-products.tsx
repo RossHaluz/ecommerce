@@ -1,7 +1,7 @@
 import { FC } from "react";
 import { getTranslations } from "next-intl/server";
 import type { Product } from "@/lib/types";
-import { SimilarCard } from "./similar-card";
+import { ProductStrip } from "./product-strip";
 
 interface SimilarProductsProps {
   similarProducts: Product[];
@@ -9,7 +9,6 @@ interface SimilarProductsProps {
   model?: string;
 }
 
-/** Комп'ютер: сітка 4 в ряд (перші 8). Телефон: стрічка карток 160px, гортається пальцем. Без Swiper — лише CSS. */
 const SimilarProducts: FC<SimilarProductsProps> = async ({ similarProducts, model }) => {
   if (!similarProducts?.length) return null;
   const t = await getTranslations("product");
@@ -19,13 +18,7 @@ const SimilarProducts: FC<SimilarProductsProps> = async ({ similarProducts, mode
       <h2 className="m-0 px-4 text-lg font-extrabold text-[#2E2E2E] lg:px-0 lg:text-[22px]">
         {model ? t("similarForModel", { model }) : t("similar")}
       </h2>
-      <ul className="m-0 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0 lg:[&>li:nth-child(n+9)]:hidden">
-        {similarProducts.map((product) => (
-          <li key={product.id} className="w-[160px] shrink-0 snap-start lg:w-auto">
-            <SimilarCard product={product} />
-          </li>
-        ))}
-      </ul>
+      <ProductStrip products={similarProducts} />
     </section>
   );
 };

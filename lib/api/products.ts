@@ -77,6 +77,22 @@ export async function findProductSlugByArticle(article: string): Promise<string 
   return found?.product_name ?? null;
 }
 
+export interface ProductTwins {
+  /** Сторінка, що представляє всю групу однакових деталей; null — жодної в наявності. */
+  lead: string | null;
+  twins: Product[];
+}
+
+/** Допоміжний блок: без відповіді сторінка просто лишається без нього. */
+export const getProductTwins = (productSlug: string) =>
+  orNull(
+    "productTwins",
+    request<ProductTwins>(ENDPOINTS.productTwins(STORE_ID, productSlug), {
+      revalidate: CATALOG_TTL,
+      tags: [CACHE_TAGS.product(productSlug)],
+    })
+  );
+
 /** Допоміжний блок: порожній список кращий за зламану сторінку товару. */
 export const getSimilarProducts = (productSlug: string) =>
   orNull(
