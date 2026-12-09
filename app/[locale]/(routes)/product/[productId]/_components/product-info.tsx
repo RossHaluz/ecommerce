@@ -9,6 +9,7 @@ import { StickyBuyBar } from "./buy-box/sticky-buy-bar";
 import { ProductHeadline } from "./buy-box/product-headline";
 import { TrustStrip } from "./buy-box/trust-strip";
 import { MorePhotosCard } from "@/features/ask-price";
+import { ChannelInvite } from "@/components/telegram-channel/channel-invite";
 import type { Product } from "@/lib/types";
 import type { ProductPassport } from "@/entities/product/model/product-passport";
 import { productImageAlt } from "@/entities/product/model/product-image-alt";
@@ -47,6 +48,12 @@ const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternati
       <div className={`order-5 ${SLOT}`}>
         <ProductDescription passport={passport} sellerNote={initialData.description} />
       </div>
+      {/* Not under the buy box: the sticky box would slide over it. A sold part already invites inside SoldBox. */}
+      {!initialData.isArchived && (
+        <div className="order-6">
+          <ChannelInvite placement="product" />
+        </div>
+      )}
     </div>
     {/* На комп'ютері колонка тягнеться на всю висоту лівої — інакше блоку покупки нікуди «прилипати». */}
     <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6 lg:self-stretch">
