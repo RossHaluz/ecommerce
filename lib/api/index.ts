@@ -16,6 +16,8 @@ export {
   fetchProductDetails,
   findProductSlugByArticle,
   getSimilarProducts,
+  getProductTwins,
+  type ProductTwins,
   type ProductsResponse,
   type ProductListParams,
 } from "./products";
