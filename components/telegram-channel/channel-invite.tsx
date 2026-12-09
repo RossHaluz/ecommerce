@@ -5,7 +5,7 @@ import { Send } from "lucide-react";
 import { TELEGRAM_CHANNEL_URL } from "@/entities/store/model/contacts";
 import { trackEvent } from "@/lib/analytics/gtag";
 
-type Placement = "sold" | "success";
+type Placement = "sold" | "success" | "product";
 
 /** Запрошення в канал, куди публікуються нові запчастини; `placement` обирає привід і позначає клік в аналітиці. */
 export const ChannelInvite = ({ placement }: { placement: Placement }) => {
