@@ -25,6 +25,7 @@ import ScrollToTop from "@/components/scroll-to-top";
 import ScrollUp from "@/components/scroll-up";
 import { HideBarsOnScroll } from "@/features/scroll-bars";
 import ContactsWidget from "@/components/contacts-widget";
+import { ChannelPrompt } from "@/features/channel-prompt";
 import { FavoritesSync } from "@/features/favorites/components/favorites-sync";
 import { NavigationProgress } from "@/components/navigation-progress";
 import { prefetchCatalog } from "@/features/catalog/prefetch-catalog";
@@ -107,6 +108,7 @@ const LocaleLayout = async ({
                 <ScrollUp />
                 <HideBarsOnScroll />
                 <ContactsWidget />
+                <ChannelPrompt />
                 <FavoritesSync />
 
                 <Header />
