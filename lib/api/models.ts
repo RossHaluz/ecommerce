@@ -21,6 +21,9 @@ export function fetchModelFamilies() {
   });
 }
 
+// Для перелінковки: без рядів сторінка лише втрачає кілька посилань, тож помилка — не привід її ламати.
+export const getModelFamilies = async () => (await orNull("modelFamilies", fetchModelFamilies())) ?? [];
+
 export function fetchModelDetails(modelSlug: string) {
   return request<Model>(ENDPOINTS.modelDetails(STORE_ID, modelSlug), {
     revalidate: MODELS_TTL,

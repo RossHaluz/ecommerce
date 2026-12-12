@@ -1,5 +1,7 @@
 import NotFoundItems from "@/components/not-found-items";
 import { getCategoryByModel, getModelDetails } from "@/actions/get-data";
+import { getModelFamilies } from "@/lib/api";
+import { withModelLinesFirst } from "@/lib/seo/covering-model-lines";
 import MainSection from "@/components/main-section";
 import { toProductPage } from "@/features/catalog/fetch-product-page";
 import dynamic from "next/dynamic";
@@ -27,10 +29,11 @@ interface CategoryModelListingProps {
 export const CategoryModelListing = async ({ locale, categoryId, modelName, page = 1 }: CategoryModelListingProps) => {
   // Без цього getTranslations читає мову з headers() і сторінка стає динамічною.
   setRequestLocale(locale);
-  const [category, model, t] = await Promise.all([
+  const [category, model, t, modelLines] = await Promise.all([
     getCategoryByModel({ categoryId, modelName, page: String(page) }),
     getModelDetails(modelName),
     getTranslations(),
+    getModelFamilies(),
   ]);
 
   const first = toProductPage(category, page);
@@ -73,7 +76,7 @@ export const CategoryModelListing = async ({ locale, categoryId, modelName, page
       )}
       {seo && category?.related && (
         <RelatedLinks
-          related={category.related}
+          related={{ ...category.related, models: withModelLinesFirst(category.related.models, modelLines) }}
           categorySlug={categoryId}
           modelSlug={modelName}
           categoriesTitle={t("seo.relatedCategoriesTitle", { model: seo.model })}

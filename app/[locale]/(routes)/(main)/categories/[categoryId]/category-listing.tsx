@@ -3,7 +3,8 @@ import MainSection from "@/components/main-section";
 import { toProductPage } from "@/features/catalog/fetch-product-page";
 import dynamic from "next/dynamic";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { fetchCategoryProducts } from "@/lib/api";
+import { fetchCategoryProducts, getModelFamilies } from "@/lib/api";
+import { withModelLinesFirst } from "@/lib/seo/covering-model-lines";
 import { notFoundOn404 } from "@/lib/api/not-found-on-404";
 import { RelatedModelLinks } from "@/components/seo/related-model-links";
 import { SeoText } from "@/components/seo/seo-text";
@@ -28,9 +29,10 @@ interface CategoryListingProps {
 export const CategoryListing = async ({ locale, categoryId, page = 1 }: CategoryListingProps) => {
   // Без цього getTranslations читає мову з headers() і сторінка стає динамічною.
   setRequestLocale(locale);
-  const [category, t] = await Promise.all([
+  const [category, t, modelLines] = await Promise.all([
     fetchCategoryProducts({ categorySlug: categoryId, pageSize: "50", page }).catch(notFoundOn404),
     getTranslations(),
+    getModelFamilies(),
   ]);
 
   const first = toProductPage(category, page);
@@ -61,7 +63,7 @@ export const CategoryListing = async ({ locale, categoryId, page = 1 }: Category
         <div className="mt-6">
           <RelatedModelLinks
             title={t("seo.categoryModelsTitle", { category: seo.category })}
-            models={category.related.models}
+            models={withModelLinesFirst(category.related.models, modelLines)}
             categorySlug={categoryId}
           />
         </div>
