@@ -7,6 +7,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { fetchModelDetails } from "@/lib/api";
 import { notFoundOn404 } from "@/lib/api/not-found-on-404";
 import { RelatedCategoryLinks } from "@/components/seo/related-category-links";
+import { ModelLineSection } from "@/components/seo/model-line-section";
+import { brandedModelName } from "@/lib/seo/model-brand";
 import { getModelSeo } from "./model-seo";
 import { FaqSection } from "@/components/seo/faq-section";
 import { SeoText } from "@/components/seo/seo-text";
@@ -48,7 +50,11 @@ export const ModelListing = async ({ locale, modelName, page = 1 }: ModelListing
 
   return (
     <MainSection title={seo.h1} page={page}>
-      <CatalogBreadcrumbJsonLd locale={locale} model={{ label: seo.model, slug: modelName }} />
+      <CatalogBreadcrumbJsonLd
+        locale={locale}
+        model={{ label: seo.model, slug: modelName }}
+        family={model.family && { label: brandedModelName(model.family.name), slug: model.family.modelName }}
+      />
       {first.products.length ? (
         <Products
           products={first.products}
@@ -61,6 +67,7 @@ export const ModelListing = async ({ locale, modelName, page = 1 }: ModelListing
       ) : (
         <NotFoundItems text={t("filters.notFoundInCategory")} />
       )}
+      <ModelLineSection locale={locale} model={model} />
       {products?.related && (
         <div className="mt-6">
           <RelatedCategoryLinks

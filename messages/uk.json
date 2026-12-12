@@ -465,6 +465,8 @@
     "modelH1": "Запчастини {model}",
     "modelDescription": "Запчастини для {model}, б/у та нові: {count, plural, one {# товар} few {# товари} many {# товарів} other {# товару}} в каталозі. Оригінальні деталі з OE-номерами, ціни й наявність, доставка Новою поштою по Україні за 2–3 дні.",
     "modelCategoriesTitle": "Запчастини {model} за категоріями",
+    "modelGenerationsTitle": "Покоління {model}",
+    "modelFamilyLink": "Усі запчастини {model}",
     "categoryTitle": "{category} Audi — купити, ціна | Audiparts",
     "categoryH1": "{category} Audi",
     "categoryDescription": "{category} для Audi: {count, plural, one {# товар} few {# товари} many {# товарів} other {# товару}} в каталозі. Оригінальні деталі з OE-номерами, ціни й наявність, доставка Новою поштою по Україні за 2–3 дні.",
