@@ -7,11 +7,14 @@ import type { CheckoutValues } from "../../model/checkout-schema";
 import { SectionCard } from "../section-card";
 import { OptionCard } from "../option-card";
 import { DeliveryFields } from "./delivery-fields";
+import { useCityPrefill } from "./use-city-prefill";
 
 export const DeliverySection = ({ step }: { step: number }) => {
   const t = useTranslations("checkout");
   const { control, clearErrors } = useFormContext<CheckoutValues>();
   const { field } = useController({ control, name: "deliveryMethod" });
+  // Тут, а не в полі міста: effect батька йде після дітей, тож поле відділення вже стежить за ref_city.
+  useCityPrefill();
 
   const select = (method: string) => {
     field.onChange(method as CheckoutDeliveryMethod);

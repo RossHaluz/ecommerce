@@ -6,6 +6,19 @@
     "join": "Dołącz do kanału",
     "close": "Zamknij"
   },
+  "city": {
+    "choose": "Wybierz miasto",
+    "chooseForDelivery": "Wybierz miasto dostawy",
+    "deliveryTo": "Dostawa do miasta <b>{city}</b>",
+    "deliveryLine": "Nową Pocztą do miasta {city}",
+    "change": "Zmień miasto",
+    "specify": "Wskaż miasto",
+    "title": "Twoje miasto",
+    "lead": "Pokażemy dostawę właśnie do Twojego miasta i wpiszemy je w formularzu zamówienia.",
+    "label": "Miasto",
+    "popular": "Popularne miasta",
+    "close": "Zamknij"
+  },
   "returns": {
     "metaTitle": "Zwroty i wymiana części Audi — 14 dni | Audiparts",
     "metaDescription": "Zwrot lub wymiana części samochodowych Audi w ciągu 14 dni. Oględziny części w oddziale Nowej Poczty przed zapłatą, zwrot pieniędzy na kartę w ciągu 7 dni.",

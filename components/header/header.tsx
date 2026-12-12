@@ -7,6 +7,7 @@ import { usePathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { listBasePath } from "@/features/catalog/lib/list-page-path";
 import { SearchBox } from "@/features/search";
+import { CityMobileBar } from "@/features/city";
 import { HIDE_UP_ON_SCROLL } from "@/features/scroll-bars";
 import SearchByVinCode from "@/components/search-by-vin-code/search-by-vin-code";
 import HeaderLogoLink from "./header-logo-link";
@@ -75,6 +76,7 @@ const Header = () => {
           </div>
         </div>
       </header>
+      <CityMobileBar />
 
       {isShowCatalog && (
         <div aria-hidden onClick={() => setIsShowCatalog(false)} className="fixed inset-0 z-20 bg-[rgba(20,20,20,0.45)]" />
