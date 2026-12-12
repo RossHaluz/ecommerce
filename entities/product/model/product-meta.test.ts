@@ -61,7 +61,7 @@ describe("buildProductMeta", () => {
   it("keeps a part sold long ago (or undated) out of the index and says it is sold", () => {
     const meta = buildProductMeta({ ...product, isArchived: true });
     expect(meta.robots).toEqual({ index: false, follow: true });
-    expect(meta.description).toContain("Продано");
+    expect(meta.description).toContain("продано");
     expect(buildProductMeta(product)).not.toHaveProperty("robots");
   });
 
@@ -71,7 +71,14 @@ describe("buildProductMeta", () => {
       new Date("2026-11-30T10:00:00Z"),
     );
     expect(meta).not.toHaveProperty("robots");
-    expect(meta.description).toContain("Продано");
+    expect(meta.description).toContain("продано");
+  });
+
+  it("does not invite to buy a sold part — it offers matching by OE number or VIN instead", () => {
+    const description = buildProductMeta({ ...product, isArchived: true }).description;
+
+    expect(description).toMatch(/^Бампер задній Q7 4M s-line 4M0807511GRU для Audi \(Ауді\) Q7 4M \(2015–2019\) — продано\. Підберемо таку саму або сумісну деталь за OE-номером чи VIN/);
+    expect(description).not.toContain("Купити");
   });
 
   it("does not call another brand Audi", () => {

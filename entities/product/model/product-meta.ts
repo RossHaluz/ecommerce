@@ -51,14 +51,25 @@ export function buildProductMeta(product: ProductMetaSource, now: Date = new Dat
   const models = modelNames(product);
   const titleModels = forModelsNotInTitle(name, models.slice(0, MAX_TITLE_MODELS));
   const descriptionModels = forModelsNotInTitle(name, models);
-  const stock = product.isArchived ? "Продано" : isInStock(product.quantity) ? "В наявності" : "Під замовлення";
-  // Part-number searches land at positions 4–10 with ~2% CTR (GSC, 2026-12): rivals' snippets show a price, ours did not.
-  const price = !product.isArchived && product.priceUah ? `, ціна ${formatUah(product.priceUah)}` : "";
+  const details = `${oe ? ` ${oe}` : ""}${descriptionModels && ` для ${descriptionModels}`}`;
 
   return {
     // Продану сторінку 60 днів лишаємо в пошуку (позиції + схожі в наявності), далі — лише для старих посилань.
     ...(hideSoldPageFromGoogle(product, now) && { robots: { index: false, follow: true } }),
     title: tidy(`${oe ? `${oe} — ` : ""}${productTitle(name)} ${titleModels} | Audiparts`),
-    description: `Купити ${productName(name)}${oe ? ` ${oe}` : ""}${descriptionModels && ` для ${descriptionModels}`}. ${stock}${price}. Оригінальна запчастина, доставка Новою поштою по всій Україні за 2–3 дні.`,
+    description: product.isArchived
+      ? soldDescription(`${productTitle(name)}${details}`)
+      : availableDescription(`${productName(name)}${details}`, product),
   };
 }
+
+const availableDescription = (part: string, product: ProductMetaSource) => {
+  const stock = isInStock(product.quantity) ? "В наявності" : "Під замовлення";
+  // Part-number searches land at positions 4–10 with ~2% CTR (GSC, 2026-12): rivals' snippets show a price, ours did not.
+  const price = product.priceUah ? `, ціна ${formatUah(product.priceUah)}` : "";
+  return `Купити ${part}. ${stock}${price}. Оригінальна запчастина, доставка Новою поштою по всій Україні за 2–3 дні.`;
+};
+
+// «Купити … Продано.» сам собі суперечив, і пошук за OE-номером (поз. 4–5) не давав кліків; підбір за VIN є завжди.
+const soldDescription = (part: string) =>
+  `${part} — продано. Підберемо таку саму або сумісну деталь за OE-номером чи VIN безкоштовно, доставка Новою поштою по всій Україні за 2–3 дні.`;
