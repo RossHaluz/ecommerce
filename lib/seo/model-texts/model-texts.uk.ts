@@ -1,6 +1,6 @@
+import { SERVICE_PROMISE_UK as SERVICE } from "./service-promise.uk";
+
 // Keys are the model page slugs. OE prefixes come from the live catalogue (2026-12-07), not from memory.
-const SERVICE =
-  "Перед відправкою перевіримо сумісність за VIN-кодом — надішліть його в Viber, Telegram або в коментарі до замовлення. Доставка Новою поштою по всій Україні, оплата при отриманні: спершу огляньте деталь у відділенні. Обмін або повернення — протягом 14 днів.";
 
 export const MODEL_TEXTS_UK: Record<string, string> = {
   "q7-4m-2015-2019": `Audi Q7 4M — друге покоління Q7 на платформі MLB Evo. У цьому розділі — оригінальні деталі для дорестайлінгових автомобілів 2015–2019 років, зокрема й SQ7: кузовні панелі, бампери та їхні решітки, фари й ліхтарі, двері, ходова, електронні блоки, салон.
