@@ -2,6 +2,8 @@ import NotFoundItems from "@/components/not-found-items";
 import { getCategoryByModel, getModelDetails } from "@/actions/get-data";
 import { getModelFamilies } from "@/lib/api";
 import { withModelLinesFirst } from "@/lib/seo/covering-model-lines";
+import { SeoText } from "@/components/seo/seo-text";
+import { categoryModelSeoText } from "@/lib/seo/model-texts/category-model-seo-text";
 import MainSection from "@/components/main-section";
 import { toProductPage } from "@/features/catalog/fetch-product-page";
 import dynamic from "next/dynamic";
@@ -51,6 +53,7 @@ export const CategoryModelListing = async ({ locale, categoryId, modelName, page
       : null;
   // Порожня пара не індексується — FAQ там нікому не потрібен; на сторінках 2+ він був би дублем.
   const faq = page === 1 && seo && first.products.length ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
+  const aboutText = page === 1 && seo ? categoryModelSeoText(locale, categoryId, modelName) : undefined;
 
   return (
     <MainSection title={seo?.h1 ?? t("common.allPartsTitle")} page={page}>
@@ -83,6 +86,7 @@ export const CategoryModelListing = async ({ locale, categoryId, modelName, page
           modelsTitle={t("seo.relatedModelsTitle", { category: seo.category })}
         />
       )}
+      {seo && aboutText && <SeoText title={t("seo.aboutTitle", { subject: seo.h1 })} text={aboutText} />}
       {faq && <FaqSection title={t("seo.faqTitle")} items={faq} />}
     </MainSection>
   );
