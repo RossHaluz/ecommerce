@@ -20,12 +20,13 @@ const catalog = {
     },
     { product_name: "bez-modeli", categories: [{ categoryId: "c2" }], models: [], updatedAt: "not a date" },
   ],
+  modelLines: [{ modelName: "q7", generations: [{ modelName: "q7-4m" }, { modelName: "q7-4l" }] }],
 };
 
 const paths = (entries: { path: string }[]) => entries.map(({ path }) => path);
 
 describe("SITEMAP_SECTIONS", () => {
-  it("pages: home, info pages, every category at every level, models that have products", () => {
+  it("pages: home, info pages, every category at every level, models and model lines that have products", () => {
     expect(paths(SITEMAP_SECTIONS.pages(catalog))).toEqual([
       "/",
       "/about",
@@ -38,6 +39,7 @@ describe("SITEMAP_SECTIONS", () => {
       "/categories/bamper-komplekt",
       "/categories/reshitky-radiatora",
       "/q7-4m",
+      "/q7",
     ]);
   });
 
@@ -47,7 +49,7 @@ describe("SITEMAP_SECTIONS", () => {
   });
 
   it("category-models: only pairs with a product", () => {
-    expect(paths(SITEMAP_SECTIONS["category-models"](catalog))).toEqual(["/categories/fary/q7-4m"]);
+    expect(paths(SITEMAP_SECTIONS["category-models"](catalog))).toEqual(["/categories/fary/q7-4m", "/categories/fary/q7"]);
   });
 
   it("products: every product, with the day it changed and its photos for Google Images", () => {

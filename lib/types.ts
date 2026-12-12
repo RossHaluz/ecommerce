@@ -37,6 +37,14 @@ export interface Model {
   modelName: string;
   /** Товари в продажу; є лише у списку моделей. */
   _count?: { products: number };
+  /** Є лише в деталях моделі: у ряду (/q7) — його покоління, у покоління — ряд, до якого воно належить. */
+  generations?: ModelLink[] | null;
+  family?: ModelLink | null;
+}
+
+export interface ModelLink {
+  name: string;
+  modelName: string;
 }
 
 export interface Meta {

@@ -1,6 +1,7 @@
 import { productImageUrl } from "@/entities/product/model/product-image-url";
 import { INFO_LINKS } from "@/lib/navigation/info-links";
 import { categoryModelPaths, flattenCategories, modelPaths, type CatalogPlacement } from "../catalog-paths";
+import { placeInModelLines, type ModelLine } from "../place-in-model-lines";
 
 export interface SitemapCategory {
   id: string;
@@ -11,6 +12,7 @@ export interface SitemapCategory {
 export interface SitemapCatalog {
   categories: SitemapCategory[];
   products: (CatalogPlacement & { product_name: string; updatedAt?: string; images?: { url: string }[] })[];
+  modelLines: ModelLine[];
 }
 
 /** Одна сторінка в sitemap: шлях і, для товару, дата зміни й фото — так Google знаходить їх для Картинок. */
@@ -31,14 +33,15 @@ const pathsOnly = (paths: string[]): SitemapEntry[] => paths.map((path) => ({ pa
  */
 export const SITEMAP_SECTIONS = {
   // Лише моделі з товарами: порожні Google вважає низькоякісними дублями.
-  pages: ({ categories, products }: SitemapCatalog) =>
+  pages: ({ categories, products, modelLines }: SitemapCatalog) =>
     pathsOnly([
       "/",
       ...INFO_LINKS.map(({ href }) => href),
       ...flattenCategories(categories).map((category) => `/categories/${category.category_name}`),
-      ...modelPaths(products),
+      ...modelPaths(placeInModelLines(products, modelLines)),
     ]),
-  "category-models": ({ categories, products }: SitemapCatalog) => pathsOnly(categoryModelPaths(products, categories)),
+  "category-models": ({ categories, products, modelLines }: SitemapCatalog) =>
+    pathsOnly(categoryModelPaths(placeInModelLines(products, modelLines), categories)),
   products: ({ products }: SitemapCatalog) =>
     products.map(({ product_name, updatedAt, images }) => ({
       path: `/product/${product_name}`,

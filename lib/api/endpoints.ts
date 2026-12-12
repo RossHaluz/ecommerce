@@ -18,6 +18,7 @@ export const ENDPOINTS = {
     `/product/${storeId}/model/${modelSlug}`,
 
   models: (storeId: string) => `/model/${storeId}`,
+  modelFamilies: (storeId: string) => `/model/${storeId}/families`,
   modelDetails: (storeId: string, modelSlug: string) =>
     `/model/${storeId}/${modelSlug}`,
 

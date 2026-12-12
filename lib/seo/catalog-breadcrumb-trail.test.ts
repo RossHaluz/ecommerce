@@ -28,4 +28,16 @@ describe("catalogBreadcrumbTrail", () => {
       currentPath: "/q8-2018--2023",
     });
   });
+
+  it("покоління моделі веде через свій ряд", () => {
+    const generation = { label: "Audi Q7 4M (2015–2019)", slug: "q7-4m-2015-2019" };
+
+    expect(catalogBreadcrumbTrail({ model: generation, family: { label: "Audi Q7", slug: "q7" } })).toEqual({
+      trail: [
+        { label: "Audi Q7", href: "/q7" },
+        { label: "Audi Q7 4M (2015–2019)", href: null },
+      ],
+      currentPath: "/q7-4m-2015-2019",
+    });
+  });
 });
