@@ -3,10 +3,10 @@
 import { useTranslations } from "next-intl";
 import { useFormContext, useWatch } from "react-hook-form";
 import { CityField } from "@/features/nova-poshta/ui/city-field";
+import { chooseCity } from "@/features/city";
 import type { CheckoutValues } from "../../model/checkout-schema";
 import { FieldShell } from "../fields/field-shell";
 import { inputClass } from "../fields/input-class";
-
 const ID = "checkout-city";
 const opts = { shouldDirty: true };
 
@@ -37,6 +37,7 @@ export const NpCityInput = () => {
           setValue("ref_city", option.ref, opts);
           resetWarehouse();
           clearErrors("city");
+          chooseCity(option);
         }}
         invalid={Boolean(error)}
         describedBy={error ? `${ID}-error` : undefined}

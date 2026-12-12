@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { BadgeCheck, PackageSearch, RefreshCw, ScanSearch, Truck } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import SearchByVinCode from "@/components/search-by-vin-code/search-by-vin-code";
+import { CityDeliveryLine } from "@/features/city";
 import { conditionKey } from "@/entities/product/model/condition-key";
 import type { Product } from "@/lib/types";
 import { TrustItem } from "./trust-item";
@@ -29,7 +30,9 @@ export const TrustList = ({ condition }: { condition: Product["condition"] }) =>
           {t("exchangeGuarantee")}
         </Link>
       </TrustItem>
-      <TrustItem Icon={Truck}>{t("deliveryUkraine")}</TrustItem>
+      <TrustItem Icon={Truck}>
+        <CityDeliveryLine />
+      </TrustItem>
     </ul>
   );
 };
