@@ -39,8 +39,17 @@ describe("getCategoryModelSeo", () => {
   it("польська — ті самі факти, і назва категорії польською, а не кирилицею", async () => {
     const seo = await getCategoryModelSeo({ locale: "pl", ...bumpersQ8, productCount: 1 });
 
-    expect(seo.title).toBe("Zderzaki Audi Q8 (2018–2023) — 1 szt., używane i nowe | Audiparts");
+    expect(seo.title).toBe("Zderzaki Audi Q8 (2018–2023) — używane i nowe, dobór po VIN | Audiparts");
     expect(seo.h1).toBe("Zderzaki Audi Q8 (2018–2023)");
     expect(seo.description).toContain("1 część w katalogu");
+  });
+
+  it("не пише в заголовку «2 шт.» — мала кількість у сніпеті відлякує клік; опис кількість зберігає", async () => {
+    const few = await getCategoryModelSeo({ locale: "uk", ...bumpersQ8, productCount: 4 });
+    const enough = await getCategoryModelSeo({ locale: "uk", ...bumpersQ8, productCount: 5 });
+
+    expect(few.title).toBe("Бампери Audi Q8 (2018–2023) — б/у та нові, підбір за VIN | Audiparts");
+    expect(few.description).toContain("4 деталі в каталозі");
+    expect(enough.title).toBe("Бампери Audi Q8 (2018–2023) — 5 шт., б/у та нові | Audiparts");
   });
 });

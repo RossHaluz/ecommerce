@@ -456,6 +456,7 @@
   },
   "seo": {
     "categoryModelTitle": "{category} {model} — {count} szt., używane i nowe | Audiparts",
+    "categoryModelTitleFew": "{category} {model} — używane i nowe, dobór po VIN | Audiparts",
     "categoryModelH1": "{category} {model}",
     "categoryModelDescription": "{category} do {model}, używane i nowe: {count, plural, one {# część} few {# części} many {# części} other {# części}} w katalogu. Oryginalne części z numerami OE, zdjęciami i dostępnością, bezpłatny dobór po VIN.",
     "categoryModelDescriptionFrom": "{category} do {model}, używane i nowe — od {price}: {count, plural, one {# część} few {# części} many {# części} other {# części}} w katalogu. Oryginalne części z numerami OE, zdjęciami i dostępnością, bezpłatny dobór po VIN.",

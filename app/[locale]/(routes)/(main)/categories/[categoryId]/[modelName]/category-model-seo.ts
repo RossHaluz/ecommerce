@@ -13,6 +13,9 @@ interface CategoryModelSeoInput {
   fromPriceUah?: number | null;
 }
 
+// «2 шт.» у сніпеті читається як «майже нічого немає» — такі сторінки в GSC мали 0 кліків на поз. 6–8.
+const MIN_COUNT_IN_TITLE = 5;
+
 /** Заголовок, H1 і опис під запит «деталь + модель» — одні й ті самі для метаданих і сторінки. */
 export async function getCategoryModelSeo({ locale, categorySlug, categoryName, modelName, productCount, fromPriceUah }: CategoryModelSeoInput) {
   const t = await getTranslations({ locale, namespace: "seo" });
@@ -22,7 +25,7 @@ export async function getCategoryModelSeo({ locale, categorySlug, categoryName, 
 
   return {
     ...values,
-    title: t("categoryModelTitle", counted),
+    title: productCount >= MIN_COUNT_IN_TITLE ? t("categoryModelTitle", counted) : t("categoryModelTitleFew", values),
     h1: t("categoryModelH1", values),
     description: fromPriceUah
       ? t("categoryModelDescriptionFrom", { ...counted, price: formatUah(fromPriceUah) })
