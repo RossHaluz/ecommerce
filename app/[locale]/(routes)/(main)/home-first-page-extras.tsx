@@ -3,6 +3,7 @@ import { FaqSection } from "@/components/seo/faq-section";
 import { SeoText } from "@/components/seo/seo-text";
 import { CatalogShortcuts } from "@/components/seo/catalog-shortcuts";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
+import { getModelFamilies } from "@/lib/api";
 import { SearchPhrases } from "@/components/seo/search-phrases";
 import { CATALOG_RUSSIAN_PHRASES } from "@/lib/seo/russian-search-phrases";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -21,13 +22,17 @@ interface HomeFirstPageExtrasProps {
 export const HomeFirstPageExtras = async ({ locale, productCount, models, categories }: HomeFirstPageExtrasProps) => {
   const t = await getTranslations({ locale });
   // Довгий H1 у питанні FAQ звучить незграбно — там коротка назва розділу.
-  const faq = await getCatalogFaq({ locale, subject: t("common.allPartsTitle"), count: productCount });
+  const [faq, modelLines] = await Promise.all([
+    getCatalogFaq({ locale, subject: t("common.allPartsTitle"), count: productCount }),
+    getModelFamilies(),
+  ]);
 
   return (
     <>
       <JsonLd data={buildStoreJsonLd(SITE_URL)} />
       <CatalogShortcuts
         models={models}
+        modelLines={modelLines}
         categories={categories}
         modelsTitle={t("seo.home.modelsTitle")}
         sectionsTitle={t("seo.home.sectionsTitle")}

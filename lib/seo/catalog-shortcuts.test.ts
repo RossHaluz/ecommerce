@@ -24,6 +24,19 @@ describe("modelShortcuts", () => {
     ]);
   });
 
+  it("links the lines of models on sale first, and not the line of an empty one", () => {
+    const lines = [
+      { name: "Q7", modelName: "q7", generations: [{ modelName: "q7-4m-2015-2019" }] },
+      { name: "A1", modelName: "a1", generations: [{ modelName: "a1-s1" }] },
+    ];
+    const links = modelShortcuts([model("Q7 4M 2015-2019", "q7-4m-2015-2019", 3), model("A1 S1", "a1-s1", 0)], lines);
+
+    expect(links).toEqual([
+      { href: "/q7", label: "Audi Q7" },
+      { href: "/q7-4m-2015-2019", label: "Audi Q7 4M (2015–2019)" },
+    ]);
+  });
+
   it("skips a model with no address and keeps models when the count is unknown", () => {
     expect(modelShortcuts([model("", "", 5), model("A4", "a4")])).toEqual([{ href: "/a4", label: "Audi A4" }]);
   });
