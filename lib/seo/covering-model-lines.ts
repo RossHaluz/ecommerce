@@ -1,8 +1,6 @@
-import type { ModelLink } from "@/lib/types";
+import type { ModelLink, ModelLineSlugs } from "@/lib/types";
 
-interface LineWithGenerations extends ModelLink {
-  generations: { modelName: string }[];
-}
+type LineWithGenerations = ModelLineSlugs & Pick<ModelLink, "name">;
 
 /** Ряди, в яких є хоч одне з цих поколінь: де показані покоління Q7 — там є що показати й на /q7. */
 export function coveringModelLines(models: readonly { modelName: string }[], lines: readonly LineWithGenerations[]): ModelLink[] {

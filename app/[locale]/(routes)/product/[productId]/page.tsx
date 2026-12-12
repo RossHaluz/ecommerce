@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/seo/site-url";
 import { brandedModelName } from "@/lib/seo/model-brand";
 import SimilarProducts from "./_components/similar-products/similar-products";
 import { ProductTwins } from "./_components/twins/product-twins";
-import { getProductTwins } from "@/lib/api";
+import { getModelFamilies, getProductTwins } from "@/lib/api";
 import { twinCanonicalSlug, withoutTwins } from "@/entities/product/model/product-twins";
 import { TrailBreadcrumbs } from "@/components/seo/trail-breadcrumbs";
 import { Separator } from "@/components/ui/separator";
@@ -63,7 +63,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
   const { productId, locale } = params;
   // Без цього getTranslations у дочірніх компонентах читає мову з headers() — сторінка стає динамічною.
   setRequestLocale(locale);
-  const [{ product }, similarProducts, twinGroup, t, passportT, shopRate] = await Promise.all([
+  const [{ product }, similarProducts, twinGroup, t, passportT, shopRate, modelLines] = await Promise.all([
     // Вигаданий товар — справжня 404; стара адреса перейменованого — постійна переадресація.
     loadProduct(productId, locale),
     getSimilarProducts(productId),
@@ -71,6 +71,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
     getTranslations("nav"),
     getTranslations({ locale, namespace: "product.passport" }),
     fetchShopRate(),
+    getModelFamilies(),
   ]);
 
   const heading = buildProductHeading(product);
@@ -81,7 +82,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
   );
   const onlyModel = product.models?.length === 1 ? product.models[0].model : undefined;
   const similarModel = onlyModel && allFitModel(similar.below, onlyModel.id) ? brandedModelName(onlyModel.name) : undefined;
-  const trail = buildProductBreadcrumbs({ ...product, title: heading }, locale);
+  const trail = buildProductBreadcrumbs({ ...product, title: heading }, locale, modelLines);
   // Російські фрази — лише на українській сторінці: на польській вони були б третьою мовою.
   const passport = buildProductPassport(product, passportT as unknown as PassportTranslate, { withRussianPhrases: locale === "uk" });
   const productJsonLd = buildProductJsonLd(

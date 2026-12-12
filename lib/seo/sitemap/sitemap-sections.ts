@@ -1,7 +1,8 @@
 import { productImageUrl } from "@/entities/product/model/product-image-url";
 import { INFO_LINKS } from "@/lib/navigation/info-links";
 import { categoryModelPaths, flattenCategories, modelPaths, type CatalogPlacement } from "../catalog-paths";
-import { placeInModelLines, type ModelLine } from "../place-in-model-lines";
+import type { ModelLineSlugs } from "@/lib/types";
+import { placeInModelLines } from "../place-in-model-lines";
 
 export interface SitemapCategory {
   id: string;
@@ -12,7 +13,7 @@ export interface SitemapCategory {
 export interface SitemapCatalog {
   categories: SitemapCategory[];
   products: (CatalogPlacement & { product_name: string; updatedAt?: string; images?: { url: string }[] })[];
-  modelLines: ModelLine[];
+  modelLines: ModelLineSlugs[];
 }
 
 /** Одна сторінка в sitemap: шлях і, для товару, дата зміни й фото — так Google знаходить їх для Картинок. */

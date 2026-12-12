@@ -1,15 +1,11 @@
+import type { ModelLineSlugs } from "@/lib/types";
 import type { CatalogPlacement } from "./catalog-paths";
-
-export interface ModelLine {
-  modelName: string;
-  generations: { modelName: string }[];
-}
 
 /**
  * Товар покоління показується й на сторінці його ряду (/q7, /categories/bampera/q7) —
  * тож для sitemap дописуємо ряд до його моделей, і шляхи рядів беруться з тих самих товарів.
  */
-export function placeInModelLines<T extends CatalogPlacement>(products: T[], lines: ModelLine[]): T[] {
+export function placeInModelLines<T extends CatalogPlacement>(products: T[], lines: ModelLineSlugs[]): T[] {
   const lineOf = new Map(lines.flatMap((line) => line.generations.map((generation) => [generation.modelName, line.modelName] as const)));
 
   return products.map((product) => {
