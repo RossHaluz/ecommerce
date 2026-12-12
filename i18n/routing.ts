@@ -10,6 +10,9 @@ export const routing = defineRouting({
   // цього next-intl сам вгадує локаль із Accept-Language браузера й ставить
   // NEXT_LOCALE=pl, після чого навіть ручний перехід на "/" повертає на "/pl".
   localeDetection: false,
+  // Заголовок Link від next-intl писав hreflang з http:// (за nginx) і з /pl, хоча /pl — noindex;
+  // правильні hreflang уже є в <head> (buildAlternates), тож заголовок лише суперечив їм.
+  alternateLinks: false,
 });
 
 /**
