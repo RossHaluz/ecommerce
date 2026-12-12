@@ -31,6 +31,28 @@ describe("buildProductBreadcrumbs", () => {
     });
   });
 
+  it("товар для кількох поколінь одного ряду веде на «підкатегорія × ряд»", () => {
+    const lines = [{ name: "Q7", modelName: "q7", generations: [{ modelName: "q7-4m-2015-2019" }, { modelName: "q7-4m-2020-2024" }] }];
+    const models = [
+      { model: { name: "Q7 4M 2015-2019", modelName: "q7-4m-2015-2019" } },
+      { model: { name: "Q7 4M 2020-2024", modelName: "q7-4m-2020-2024" } },
+    ];
+
+    expect(buildProductBreadcrumbs({ title: "Бампер", categories: [bumpers], models }, "uk", lines)[1]).toEqual({
+      label: "Audi Q7",
+      href: "/categories/bampera/q7",
+    });
+  });
+
+  it("товар для одного покоління ряду теж веде на ряд — за нього змагаємося в пошуку", () => {
+    const lines = [{ name: "Q8", modelName: "q8", generations: [{ modelName: "q8-2018--2023" }, { modelName: "q8-2024-" }] }];
+
+    expect(buildProductBreadcrumbs({ title: "Обвіс", categories: [bumpers], models: [q8] }, "uk", lines)[1]).toEqual({
+      label: "Audi Q8",
+      href: "/categories/bampera/q8",
+    });
+  });
+
   it("без категорій і з кількома моделями лишається лише сам товар", () => {
     const q7 = { model: { name: "Q7 4M 2015-2019", modelName: "q7-4m-2015-2019" } };
     expect(buildProductBreadcrumbs({ title: "Салон", categories: [], models: [q8, q7] }, "uk")).toEqual([

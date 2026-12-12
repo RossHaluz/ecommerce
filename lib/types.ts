@@ -47,6 +47,14 @@ export interface ModelLink {
   modelName: string;
 }
 
+/** Ряд (/q7) і його покоління — відповідь /model/:storeId/families. */
+export interface ModelLine extends ModelLink {
+  generations: ModelLink[];
+}
+
+/** Те, що з ряду треба, щоб зіставити його з моделями товару чи сторінки. */
+export type ModelLineSlugs = Pick<ModelLine, "modelName"> & { generations: Pick<ModelLink, "modelName">[] };
+
 export interface Meta {
   page: number;
   totalPages: number;

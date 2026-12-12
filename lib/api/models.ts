@@ -1,6 +1,6 @@
 import { CACHE_TAGS, ENDPOINTS } from "./endpoints";
 import { request, orNull, STORE_ID } from "./http";
-import type { Model, ModelLink } from "@/lib/types";
+import type { Model, ModelLine } from "@/lib/types";
 
 const MODELS_TTL = 3600;
 
@@ -15,7 +15,7 @@ export const getModels = () => orNull("models", fetchModels());
 
 /** Ряди з кількома поколіннями (/q7 над q7-4l… і q7-4m…). */
 export function fetchModelFamilies() {
-  return request<(ModelLink & { generations: ModelLink[] })[]>(ENDPOINTS.modelFamilies(STORE_ID), {
+  return request<ModelLine[]>(ENDPOINTS.modelFamilies(STORE_ID), {
     revalidate: MODELS_TTL,
     tags: [CACHE_TAGS.models],
   });
