@@ -19,9 +19,10 @@ describe("categoryModelSeoText", () => {
   it("every text names its line, splits into paragraphs and ends with the shop's real promises", () => {
     for (const [key, text] of Object.entries(CATEGORY_MODEL_TEXTS_UK)) {
       const [category, model] = key.split("/");
-      const line = model.split("-")[0];
+      // "e-tron" is the one line whose name itself contains a hyphen.
+      const line = model.match(/^(e-tron|[a-z0-9]+)/)![1];
       expect(category).toMatch(/^[a-z0-9-]+$/);
-      expect(text, key).toContain(`Audi ${line.toUpperCase()}`);
+      expect(text.toLowerCase(), key).toContain(`audi ${line}`);
       expect(text.split(/\n{2,}/).length).toBeGreaterThanOrEqual(3);
       expect(text).toContain("14 днів");
     }
