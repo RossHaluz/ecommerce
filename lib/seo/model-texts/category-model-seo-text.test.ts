@@ -7,6 +7,10 @@ describe("categoryModelSeoText", () => {
     expect(categoryModelSeoText("uk", "bampera", "q7")).toContain("Бампери Audi Q7");
   });
 
+  it("returns the text of a generation page that has its own one", () => {
+    expect(categoryModelSeoText("uk", "fary-peredni", "q7-4m-2020-2024")).toContain("Audi Q7 4M після рестайлінгу");
+  });
+
   it("returns nothing for Polish pages and for pairs without a text", () => {
     expect(categoryModelSeoText("pl", "bampera", "q7")).toBeUndefined();
     expect(categoryModelSeoText("uk", "bampera", "q7-4m-2015-2019")).toBeUndefined();
@@ -14,7 +18,8 @@ describe("categoryModelSeoText", () => {
 
   it("every text names its line, splits into paragraphs and ends with the shop's real promises", () => {
     for (const [key, text] of Object.entries(CATEGORY_MODEL_TEXTS_UK)) {
-      const [category, line] = key.split("/");
+      const [category, model] = key.split("/");
+      const line = model.split("-")[0];
       expect(category).toMatch(/^[a-z0-9-]+$/);
       expect(text, key).toContain(`Audi ${line.toUpperCase()}`);
       expect(text.split(/\n{2,}/).length).toBeGreaterThanOrEqual(3);
