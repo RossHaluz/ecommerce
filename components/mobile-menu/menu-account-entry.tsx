@@ -29,7 +29,8 @@ export const MenuAccountEntry = ({ onSignIn, onNavigate }: { onSignIn: () => voi
     </>
   );
 
-  if (user?.role === "user") {
+  // Any signed-in role: admins sign in through Google too, and a role check showed them «Увійти».
+  if (user) {
     return (
       <Link href="/account" prefetch={false} onClick={onNavigate} className={CARD}>
         {body(user.firstName || t("account"), t("goToAccount"))}
