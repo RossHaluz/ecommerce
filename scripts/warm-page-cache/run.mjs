@@ -14,6 +14,8 @@ async function main() {
     for (const path of productPagePaths(products)) {
       const state = await warm(`${SITE}${path}`);
       tally[state] = (tally[state] ?? 0) + 1;
+      // Without the address a «500: 4» in the tally could not be traced to a page.
+      if (/^\d+$/.test(state) && state !== "200") console.log(`${state} ${path}`);
       if (state !== "HIT") await sleep(PAUSE_MS);
     }
     console.log(`сторінка ${page}/${totalPages}`, tally);
