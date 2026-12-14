@@ -19,7 +19,11 @@ export const HeaderTopBar = () => {
           <ul className="m-0 flex list-none gap-5 p-0">
             <li>{t("advantages.deliveryUkraine")}</li>
             <li>{t("advantages.exchangeGuarantee")}</li>
-            <li>{t("nav.vinCheck")}</li>
+            <li>
+              <Link href="/vin" prefetch={false} className="text-[#E4E4E4] hover:text-white">
+                {t("nav.vinCheck")}
+              </Link>
+            </li>
           </ul>
         </div>
         <div className="flex items-center gap-4">

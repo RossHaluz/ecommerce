@@ -29,6 +29,7 @@ describe("SITEMAP_SECTIONS", () => {
   it("pages: home, info pages, every category at every level, models and model lines that have products", () => {
     expect(paths(SITEMAP_SECTIONS.pages(catalog))).toEqual([
       "/",
+      "/vin",
       "/about",
       "/delivery",
       "/returns",
