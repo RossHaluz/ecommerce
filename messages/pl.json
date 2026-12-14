@@ -6,6 +6,15 @@
     "join": "Dołącz do kanału",
     "close": "Zamknij"
   },
+  "modelRating": {
+    "label": "Ocena wyboru modelu",
+    "title": "Pokazujemy części do {model}",
+    "question": "Oceń, jak łatwo było znaleźć swój model",
+    "star": "{count} z 5",
+    "send": "Oceń",
+    "thanks": "Dziękujemy! Dzięki temu strona będzie wygodniejsza.",
+    "close": "Zamknij"
+  },
   "city": {
     "choose": "Wybierz miasto",
     "chooseForDelivery": "Wybierz miasto dostawy",

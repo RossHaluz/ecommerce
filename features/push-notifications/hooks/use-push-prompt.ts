@@ -4,26 +4,11 @@ import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/routing";
 import { trackEvent } from "@/lib/analytics/gtag";
+import { isAskDue, readAskedAt, rememberAskedAt } from "@/lib/prompts/asked-at";
 import { ensurePushSubscription, isPushSupported } from "../lib/browser-push";
-import { isAskDue, isPushPlace, parseAskedAt } from "../model/push-prompt";
+import { ASK_AGAIN_DAYS, isPushPlace } from "../model/push-prompt";
 
 const STORAGE_KEY = "pushPromptAskedAt";
-
-const readAskedAt = () => {
-  try {
-    return parseAskedAt(window.localStorage.getItem(STORAGE_KEY));
-  } catch {
-    return null;
-  }
-};
-
-const rememberAsked = () => {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, String(Date.now()));
-  } catch {
-    // Private mode: the browser itself still remembers a «Block».
-  }
-};
 
 /**
  * The browser's own «Show notifications» window, as on allo.ua — but on the second page of a visit, not at once:
@@ -41,8 +26,8 @@ export function usePushPrompt() {
 
   useEffect(() => {
     if (pathname === firstPath || !isPushPlace(pathname) || !isPushSupported()) return;
-    if (Notification.permission !== "default" || !isAskDue(readAskedAt(), Date.now())) return;
-    rememberAsked();
+    if (Notification.permission !== "default" || !isAskDue(readAskedAt(STORAGE_KEY), Date.now(), ASK_AGAIN_DAYS)) return;
+    rememberAskedAt(STORAGE_KEY);
     Notification.requestPermission()
       .then((permission) => {
         trackEvent("push_permission", { result: permission });
