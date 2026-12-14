@@ -19,7 +19,7 @@ describe("categoryModelSeoText", () => {
   it("returns nothing for Polish pages and for pairs without a text", () => {
     expect(categoryModelSeoText("pl", "bampera", "q7")).toBeUndefined();
     expect(categoryModelSeoText("uk", "bampera", "q7-4m-2015-2019")).toBeUndefined();
-    expect(categoryModelSeoText("ru", "dvygun--akpp", "q7")).toBeUndefined();
+    expect(categoryModelSeoText("ru", "bampera", "q7-4m-2015-2019")).toBeUndefined();
   });
 
   it("gives the Russian series pages their own text", () => {
@@ -29,6 +29,10 @@ describe("categoryModelSeoText", () => {
 
   it("every Russian text translates an existing Ukrainian one", () => {
     expect(Object.keys(CATEGORY_MODEL_TEXTS_RU).filter((key) => !(key in CATEGORY_MODEL_TEXTS_UK))).toEqual([]);
+  });
+
+  it("every Ukrainian page has its Russian text, so /ru never loses the section a /uk page has", () => {
+    expect(Object.keys(CATEGORY_MODEL_TEXTS_UK).filter((key) => !(key in CATEGORY_MODEL_TEXTS_RU))).toEqual([]);
   });
 
   it.each([
