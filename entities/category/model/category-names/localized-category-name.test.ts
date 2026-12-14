@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { localizeCategoryTree, localizedCategoryName } from "./category-name-pl";
+import { localizeCategoryTree, localizedCategoryName } from "./localized-category-name";
 
 describe("localizedCategoryName", () => {
   it("на польській сторінці дає польську назву, а не кирилицю з бази", () => {
     expect(localizedCategoryName({ slug: "fary-peredni", name: "Фари передні", locale: "pl" })).toBe("Reflektory przednie");
+  });
+
+  it("на російській сторінці дає російську назву — під запити «фары ауди»", () => {
+    expect(localizedCategoryName({ slug: "fary-peredni", name: "Фари передні", locale: "ru" })).toBe("Фары передние");
   });
 
   it("українська сторінка лишає назву з бази, прибравши зайві пробіли", () => {

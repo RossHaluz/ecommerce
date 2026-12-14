@@ -15,13 +15,17 @@ export const localizedPath = (path: string, locale: Locale) => {
  *
  * `path` — без мовного префікса і без query (?from=, ?page=…).
  */
-export function buildAlternates(path: string, rawLocale: string): NonNullable<Metadata["alternates"]> {
+export function buildAlternates(
+  path: string,
+  rawLocale: string,
+  indexed: readonly Locale[] = INDEXED_LOCALES,
+): NonNullable<Metadata["alternates"]> {
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   return {
     canonical: localizedPath(path, locale),
     languages: {
       // hreflang to a noindex version contradicts it, so only indexed languages are listed.
-      ...Object.fromEntries(INDEXED_LOCALES.map((l) => [LOCALE_HTML_LANG[l], localizedPath(path, l)])),
+      ...Object.fromEntries(indexed.map((l) => [LOCALE_HTML_LANG[l], localizedPath(path, l)])),
       "x-default": localizedPath(path, DEFAULT_LOCALE),
     },
   };

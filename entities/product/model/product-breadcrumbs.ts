@@ -1,5 +1,5 @@
 import type { Crumb } from "@/lib/breadcrumbs/build-breadcrumb-trail";
-import { categoryLabel } from "@/entities/category/model/category-name-pl";
+import { categoryLabel } from "@/entities/category/model/category-names/localized-category-name";
 import { brandedModelName } from "@/lib/seo/model-brand";
 import type { ModelLineSlugs } from "@/lib/types";
 

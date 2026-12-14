@@ -44,6 +44,11 @@ describe("SITEMAP_SECTIONS", () => {
     ]);
   });
 
+  it("ru-pages / ru-category-models: the same pages under /ru, and the home page as /ru", () => {
+    expect(paths(SITEMAP_SECTIONS["ru-pages"](catalog)).slice(0, 3)).toEqual(["/ru", "/ru/vin", "/ru/about"]);
+    expect(paths(SITEMAP_SECTIONS["ru-category-models"](catalog))).toEqual(["/ru/categories/fary/q7-4m", "/ru/categories/fary/q7"]);
+  });
+
   it("category-models: a third-level category gets its model pages too", () => {
     const grille = { product_name: "reshitka-a6", categories: [{ categoryId: "c5" }], models: [{ model: { modelName: "a6-c7" } }] };
     expect(paths(SITEMAP_SECTIONS["category-models"]({ ...catalog, products: [grille] }))).toEqual(["/categories/reshitky-radiatora/a6-c7"]);

@@ -2,7 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { localizedCategoryName } from "@/entities/category/model/category-name-pl";
+import { DEFAULT_LOCALE } from "@/i18n/locales";
+import { localizedCategoryName } from "@/entities/category/model/category-names/localized-category-name";
 import type { SuggestCategory } from "../model/types";
 import { categoryHref } from "../model/results-href";
 
@@ -15,8 +16,8 @@ interface SuggestCategoriesProps {
 export const SuggestCategories = ({ categories, modelSlug, onPick }: SuggestCategoriesProps) => {
   const t = useTranslations("search");
   const locale = useLocale();
-  // Розділ приходить з API лише назвою, без slug, тож перекласти його нема чим — польською показуємо тільки підкатегорію.
-  const showParent = locale !== "pl";
+  // Розділ приходить з API лише назвою, без slug, тож перекласти його нема чим — іншими мовами показуємо тільки підкатегорію.
+  const showParent = locale === DEFAULT_LOCALE;
   if (!categories.length) return null;
 
   return (

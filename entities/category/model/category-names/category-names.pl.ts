@@ -1,7 +1,4 @@
-import { formatCategoryName } from "@/lib/seo/format-category-name";
-
-// У базі назви категорій лише українською; без перекладу польська видача показувала кирилицю в title.
-const CATEGORY_NAMES_PL: Record<string, string> = {
+export const CATEGORY_NAMES_PL: Record<string, string> = {
   aksesuary: "Akcesoria",
   akustyka: "Nagłośnienie",
   bagazhnyk: "Bagażnik",
@@ -51,35 +48,3 @@ const CATEGORY_NAMES_PL: Record<string, string> = {
   "vykhlopna-systema": "Układ wydechowy",
   zakhysty: "Osłony",
 };
-
-interface CategoryNameInput {
-  slug: string;
-  name: string;
-  locale: string;
-}
-
-/** Назва категорії мовою сторінки; нова категорія без перекладу лишається з назвою з бази. */
-export const localizedCategoryName = ({ slug, name, locale }: CategoryNameInput) =>
-  translatedCategoryName(slug, locale) || formatCategoryName(name);
-
-/** Лише переклад, без запасної назви з бази: там, де відомий тільки slug з адреси. */
-export const translatedCategoryName = (slug: string, locale: string): string | undefined =>
-  locale === "pl" ? CATEGORY_NAMES_PL[slug] : undefined;
-
-interface NamedCategory {
-  name: string;
-  category_name: string;
-}
-
-export const categoryLabel = (category: NamedCategory, locale: string) =>
-  localizedCategoryName({ slug: category.category_name, name: category.name, locale });
-
-type CategoryNode = NamedCategory & { children?: CategoryNode[] };
-
-/** Дерево з API мовою сторінки: меню, футер і сайдбар беруть назви звідси, а не кожен окремо. */
-export const localizeCategoryTree = <T extends CategoryNode>(categories: T[], locale: string): T[] =>
-  categories.map((category) => ({
-    ...category,
-    name: categoryLabel(category, locale),
-    ...(category.children && { children: localizeCategoryTree(category.children, locale) }),
-  }));

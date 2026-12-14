@@ -7,6 +7,8 @@ import { loadProduct } from "./load-product";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildAlternates } from "@/lib/seo/alternates";
+import { localeRobots } from "@/lib/seo/locale-robots";
+import { PRODUCT_INDEXED_LOCALES, isLocale } from "@/i18n/locales";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-json-ld";
 import { SITE_URL } from "@/lib/seo/site-url";
 import { brandedModelName } from "@/lib/seo/model-brand";
@@ -53,7 +55,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const canonicalSlug = twinCanonicalSlug(product, twins?.lead);
 
   return withSocialPreview(
-    { alternates: buildAlternates(`/product/${canonicalSlug}`, params.locale), ...buildProductMeta({ ...product, priceUah }) },
+    {
+      alternates: buildAlternates(`/product/${canonicalSlug}`, params.locale, PRODUCT_INDEXED_LOCALES),
+      ...(isLocale(params.locale) && localeRobots(params.locale, PRODUCT_INDEXED_LOCALES)),
+      ...buildProductMeta({ ...product, priceUah }),
+    },
     params.locale,
     productPreviewImage(product),
   );

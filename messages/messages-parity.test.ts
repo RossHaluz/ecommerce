@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import uk from "./uk.json";
+import ru from "./ru.json";
 import pl from "./pl.json";
 
 // Ключ, якого немає в одній мові, next-intl показує як сирий «returns.sections…» — це видно лише на проді.
@@ -12,7 +13,10 @@ const shape = (value: unknown): unknown => {
 };
 
 describe("messages", () => {
-  it("українська й польська мають однакові ключі та однакову кількість пунктів у списках", () => {
-    expect(shape(pl)).toEqual(shape(uk));
+  it.each([
+    ["ru", ru],
+    ["pl", pl],
+  ])("%s має ті самі ключі й ту саму кількість пунктів у списках, що й українська", (_locale, messages) => {
+    expect(shape(messages)).toEqual(shape(uk));
   });
 });

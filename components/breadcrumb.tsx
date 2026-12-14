@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { cn } from "@/lib/utils";
 import { buildBreadcrumbTrail, type Crumb } from "@/lib/breadcrumbs/build-breadcrumb-trail";
-import { translatedCategoryName } from "@/entities/category/model/category-name-pl";
+import { translatedCategoryName } from "@/entities/category/model/category-names/localized-category-name";
 import { useCategories } from "@/features/catalog";
 import { categoryNameBySlug } from "@/features/catalog/lib/category-name-by-slug";
 

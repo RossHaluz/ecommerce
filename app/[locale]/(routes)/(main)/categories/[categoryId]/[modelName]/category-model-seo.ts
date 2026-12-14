@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { localizedCategoryName } from "@/entities/category/model/category-name-pl";
+import { localizedCategoryName } from "@/entities/category/model/category-names/localized-category-name";
 import { brandedModelName } from "@/lib/seo/model-brand";
 import { formatUah } from "@/lib/format/price";
 

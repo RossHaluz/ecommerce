@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { orderedCategories } from "@/entities/product/model/product-breadcrumbs";
-import { categoryLabel } from "@/entities/category/model/category-name-pl";
+import { categoryLabel } from "@/entities/category/model/category-names/localized-category-name";
 import { brandedModelName } from "@/lib/seo/model-brand";
 import type { Product } from "@/lib/types";
 

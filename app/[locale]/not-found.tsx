@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
 import { getCategories } from "@/lib/api";
-import { localizeCategoryTree } from "@/entities/category/model/category-name-pl";
+import { localizeCategoryTree } from "@/entities/category/model/category-names/localized-category-name";
 import { DEFAULT_LOCALE } from "@/i18n/locales";
 
 // not-found не отримує params, а метадані рендеряться поза layout із setRequestLocale:

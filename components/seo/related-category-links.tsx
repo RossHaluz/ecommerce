@@ -1,5 +1,5 @@
 import { useLocale } from "next-intl";
-import { categoryLabel } from "@/entities/category/model/category-name-pl";
+import { categoryLabel } from "@/entities/category/model/category-names/localized-category-name";
 import { LinkChips } from "./link-chips";
 
 export interface RelatedCategory {
