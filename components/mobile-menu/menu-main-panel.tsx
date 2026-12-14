@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import SearchByVinCode from "@/components/search-by-vin-code/search-by-vin-code";
 import { selectOrderItems } from "@/redux/order/selector";
 import { selectFavorites } from "@/redux/favorites/selectors";
 import { useHydratedSelector } from "@/hooks/use-hydrated-selector";
@@ -25,13 +24,6 @@ export const MenuMainPanel = ({ onOpenPanel, onNavigate }: MenuMainPanelProps) =
   return (
     <>
       <MenuAccountEntry onSignIn={() => onOpenPanel("account")} onNavigate={onNavigate} />
-      <SearchByVinCode
-        trigger={
-          <button type="button" className="h-12 w-full rounded-lg bg-[#2E2E2E] text-[15px] font-extrabold text-white">
-            {t("vinPick")}
-          </button>
-        }
-      />
       <nav aria-label={t("menu")} className="flex flex-col">
         <MenuRow label={t("catalogProducts")} onClick={() => onOpenPanel("catalog")} />
         <MenuRow label={t("favorites")} href="/favorites" onClick={onNavigate} extra={favoritesCount || undefined} />

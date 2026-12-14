@@ -370,6 +370,47 @@
     "warehouseTitle": "Magazyn i odbiór osobisty",
     "warehouseText": "Magazyn — {address}. Zamówienie można odebrać osobiście: {schedule}."
   },
+  "vinPage": {
+    "metaTitle": "Dobór części Audi po numerze VIN — bezpłatnie | Audiparts",
+    "metaDescription": "Wyślij numer VIN — menedżer bezpłatnie dobierze części Audi po numerze OE, sprawdzi zgodność i zadzwoni z ceną. Części używane i nowe, dostawa po Ukrainie.",
+    "pageTitle": "Dobór części Audi po numerze VIN",
+    "intro": "Ten sam model Audi z tego samego roku występuje w różnych wersjach wyposażenia, a części między nimi często nie pasują. Numer VIN dokładnie pokazuje, jak zbudowany jest właśnie Twój samochód. Wyślij go — menedżer bezpłatnie ustali potrzebną część, sprawdzi zgodność i zadzwoni z ceną.",
+    "sections": {
+      "how": {
+        "title": "Jak przebiega dobór",
+        "items": [
+          "Wysyłasz numer VIN i piszesz, jakiej części szukasz: przez formularz powyżej, w Viber lub Telegram albo telefonicznie.",
+          "Menedżer po numerze VIN ustala numer OE części dla Twojej wersji wyposażenia.",
+          "Sprawdzamy dostępność wśród części używanych i nowych i dzwonimy z ceną oraz zdjęciami.",
+          "Wysyłamy przez Nova Poshta: płatność przy odbiorze po obejrzeniu lub na kartę."
+        ]
+      },
+      "where": {
+        "title": "Gdzie znaleźć numer VIN Audi",
+        "items": [
+          "Dowód rejestracyjny — pole «E».",
+          "Pod przednią szybą po lewej stronie, od strony kierowcy — widoczny z zewnątrz.",
+          "Naklejka z danymi pojazdu w bagażniku, we wnęce koła zapasowego, a także w książce serwisowej.",
+          "Tabliczka na środkowym słupku lub na ramie drzwi kierowcy."
+        ],
+        "text": "Numer VIN Audi ma 17 znaków i zwykle zaczyna się od WAU (osobowe) lub WA1 (modele Q). Nie ma w nim liter O, I i Q — zamiast nich są cyfry 0 i 1."
+      },
+      "why": {
+        "title": "Dlaczego bez VIN łatwo o pomyłkę",
+        "items": [
+          "Reflektory: halogenowe, ksenonowe, LED i Matrix LED mają różne obudowy i złącza.",
+          "Zderzaki: S-line i wersja zwykła, z czujnikami parkowania lub bez, z radarem tempomatu adaptacyjnego lub bez.",
+          "Lifting w trakcie generacji zmienia grille, lampy i zderzaki.",
+          "Moduły elektroniczne są przypisane do auta i wymagają kodowania — ważna jest nawet ostatnia litera numeru OE.",
+          "Części nadwozia dobiera się też po kodzie lakieru, który jest na naklejce z danymi pojazdu."
+        ]
+      },
+      "noVin": {
+        "title": "Jeśli nie masz numeru VIN pod ręką",
+        "text": "Napisz model, rok i nazwę części albo wyślij zdjęcie starej części z numerem — numer jest zwykle wybity lub naklejony na obudowie. Często to wystarczy, by znaleźć taką samą. Zwrot lub wymiana części możliwe w ciągu 14 dni."
+      }
+    }
+  },
   "deliveryPage": {
     "metaTitle": "Dostawa i płatność części Audi — Nova Poshta, płatność przy odbiorze | Audiparts",
     "metaDescription": "Dostawa części Audi przez Nova Poshta po Ukrainie w 2–3 dni, kurierem lub odbiór osobisty w Chmielnickim. Płatność przy odbiorze po obejrzeniu części lub na kartę.",
