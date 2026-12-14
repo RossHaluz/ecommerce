@@ -5,6 +5,7 @@ import { Sheet, SheetContent, SheetHeader } from "@/components/ui/sheet";
 import { useIsSmallScreen } from "@/hooks/useIsSmallScreen";
 import type { Model } from "@/lib/types";
 import { groupModels } from "../lib/model-series";
+import { announceModelPicked } from "../lib/model-picked-signal";
 import { useMyModel } from "../hooks/use-my-model";
 import { ModelPickerHeader } from "./model-picker-header";
 import { ModelSeriesGrid } from "./model-series-grid";
@@ -31,6 +32,7 @@ export const ModelPickerSheet = ({ open, onOpenChange }: ModelPickerSheetProps) 
   const pick = (model: Model) => {
     choose(model);
     close();
+    announceModelPicked(model.name);
   };
 
   return (
