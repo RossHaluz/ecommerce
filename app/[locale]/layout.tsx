@@ -26,6 +26,7 @@ import ScrollUp from "@/components/scroll-up";
 import { HideBarsOnScroll } from "@/features/scroll-bars";
 import ContactsWidget from "@/components/contacts-widget";
 import { ChannelPrompt } from "@/features/channel-prompt";
+import { GoogleOneTap } from "@/features/auth";
 import { CityPicker } from "@/features/city";
 import { FavoritesSync } from "@/features/favorites/components/favorites-sync";
 import { NavigationProgress } from "@/components/navigation-progress";
@@ -110,6 +111,7 @@ const LocaleLayout = async ({
                 <HideBarsOnScroll />
                 <ContactsWidget />
                 <ChannelPrompt />
+                <GoogleOneTap />
                 <CityPicker />
                 <FavoritesSync />
 

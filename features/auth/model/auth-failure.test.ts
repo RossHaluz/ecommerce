@@ -22,6 +22,10 @@ describe("toAuthFailure", () => {
     expect(failureMessage({ reason: "phone_taken" })).toEqual({ key: "phoneTaken" });
   });
 
+  it("recognises a Google e-mail that belongs to another account", () => {
+    expect(toAuthFailure(409, { reason: "email_taken" })).toEqual({ reason: "email_taken" });
+  });
+
   it("does not invent a reason it does not know", () => {
     expect(toAuthFailure(500, { reason: "boom" })).toEqual({ reason: "unknown" });
   });
