@@ -54,6 +54,8 @@ const nextConfig = {
     BACKEND_URL: process.env.BACKEND_URL,
     STORE_ID: process.env.STORE_ID,
     GOOGLE_MAPS_API_KEY: process.env.GOOGLE_MAPS_API_KEY,
+    // Public by design: Google shows it in every «Продовжити як …» window. The client secret stays on the API.
+    GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
     NEXT_PUBLIC_PUBLIC_KEY: process.env.NEXT_PUBLIC_PUBLIC_KEY,
     NEXT_PUBLIC_URL_ENDPOINT: process.env.NEXT_PUBLIC_URL_ENDPOINT,

@@ -48,6 +48,9 @@ export const verifyOtp = (phoneNumber: string, code: string) => post<OtpVerified
 
 export const exchangeGoogleHandoff = (handoff: string) => post<GoogleSignedIn>("google/exchange", { handoff });
 
+/** «Продовжити як …»: Google's signed credential for this site, traded for a session without leaving the page. */
+export const signInWithGoogleCredential = (credential: string) => post<GoogleSignedIn>("google/one-tap", { credential });
+
 /** Confirms a phone for the signed-in account; the token may belong to another account after a merge. */
 export const attachPhone = (phoneNumber: string, code: string) =>
   post<OtpVerified>("phone/attach", { phoneNumber, code }, { signedIn: true });

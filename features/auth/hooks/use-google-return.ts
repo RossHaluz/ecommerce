@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSession } from "@/features/account";
 import { AuthRequestError, exchangeGoogleHandoff } from "../api/auth-api";
 import { parseGoogleReturn, type GoogleReturnError } from "../model/google-return";
-
-const SESSION_DAYS = 30;
+import { SESSION_DAYS } from "../model/session-days";
 
 export type GoogleReturnState =
   | { kind: "working" }
