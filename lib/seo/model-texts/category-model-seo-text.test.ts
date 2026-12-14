@@ -19,7 +19,12 @@ describe("categoryModelSeoText", () => {
   it("returns nothing for Polish pages and for pairs without a text", () => {
     expect(categoryModelSeoText("pl", "bampera", "q7")).toBeUndefined();
     expect(categoryModelSeoText("uk", "bampera", "q7-4m-2015-2019")).toBeUndefined();
-    expect(categoryModelSeoText("ru", "salon", "q7")).toBeUndefined();
+    expect(categoryModelSeoText("ru", "dvygun--akpp", "q7")).toBeUndefined();
+  });
+
+  it("gives the Russian series pages their own text", () => {
+    expect(categoryModelSeoText("ru", "kapoty", "q7")).toContain("Капоты Audi Q7");
+    expect(categoryModelSeoText("ru", "dzerkala", "q5")).toContain("Зеркала Audi Q5");
   });
 
   it("every Russian text translates an existing Ukrainian one", () => {
