@@ -4,7 +4,7 @@ import { getCategories } from "@/actions/get-data";
 import Section from "@/components/section";
 import { buildPageMetadata, getPageSeo } from "@/lib/seo/page-seo";
 import { withSocialPreview } from "@/lib/seo/social-preview";
-import { localizeCategoryTree } from "@/entities/category/model/category-name-pl";
+import { localizeCategoryTree } from "@/entities/category/model/category-names/localized-category-name";
 
 export const revalidate = 60;
 

@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { localizedCategoryName } from "@/entities/category/model/category-name-pl";
+import { localizedCategoryName } from "@/entities/category/model/category-names/localized-category-name";
 import type { SuggestCategory } from "../model/types";
 import { categoryHref } from "../model/results-href";
 

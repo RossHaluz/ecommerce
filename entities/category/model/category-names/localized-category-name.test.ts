@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { localizeCategoryTree, localizedCategoryName } from "./category-name-pl";
+import { localizeCategoryTree, localizedCategoryName } from "./localized-category-name";
 
 describe("localizedCategoryName", () => {
   it("на польській сторінці дає польську назву, а не кирилицю з бази", () => {
