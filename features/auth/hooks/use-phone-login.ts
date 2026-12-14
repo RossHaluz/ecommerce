@@ -6,11 +6,10 @@ import { updateUser } from "@/actions/get-data";
 import { useSession } from "@/features/account";
 import { AuthRequestError, sendOtp, verifyOtp, type OtpVerified } from "../api/auth-api";
 import type { AuthFailure } from "../model/auth-failure";
+import { SESSION_DAYS } from "../model/session-days";
 import { useCountdown } from "./use-countdown";
 
 export type LoginStep = "phone" | "code" | "name";
-
-const SESSION_DAYS = 30;
 
 const asFailure = (error: unknown): AuthFailure =>
   error instanceof AuthRequestError ? error.failure : { reason: "unknown" };
