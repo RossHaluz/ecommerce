@@ -1,9 +1,11 @@
 import { formatCategoryName } from "@/lib/seo/format-category-name";
 import { CATEGORY_NAMES_PL } from "./category-names.pl";
+import { CATEGORY_NAMES_RU } from "./category-names.ru";
 
-// У базі назви категорій лише українською; без перекладу інша мова показувала б кирилицю з бази в title.
+// У базі назви категорій лише українською; без перекладу інша мова показувала б назву з бази в title.
 const CATEGORY_NAMES: Record<string, Record<string, string>> = {
   pl: CATEGORY_NAMES_PL,
+  ru: CATEGORY_NAMES_RU,
 };
 
 interface CategoryNameInput {

@@ -1,5 +1,7 @@
 import { productImageUrl } from "@/entities/product/model/product-image-url";
 import { INFO_LINKS } from "@/lib/navigation/info-links";
+import type { Locale } from "@/i18n/locales";
+import { localizedPath } from "../alternates";
 import { categoryModelPaths, flattenCategories, modelPaths, type CatalogPlacement } from "../catalog-paths";
 import type { ModelLineSlugs } from "@/lib/types";
 import { placeInModelLines } from "../place-in-model-lines";
@@ -28,21 +30,30 @@ const lastmodOf = (updatedAt?: string) => (updatedAt && /^\d{4}-\d{2}-\d{2}/.tes
 
 const pathsOnly = (paths: string[]): SitemapEntry[] => paths.map((path) => ({ path }));
 
+const inLocale = (entries: SitemapEntry[], locale: Locale) => entries.map((entry) => ({ ...entry, path: localizedPath(entry.path, locale) }));
+
+// Лише моделі з товарами: порожні Google вважає низькоякісними дублями.
+const pages = ({ categories, products, modelLines }: SitemapCatalog) =>
+  pathsOnly([
+    "/",
+    ...INFO_LINKS.map(({ href }) => href),
+    ...flattenCategories(categories).map((category) => `/categories/${category.category_name}`),
+    ...modelPaths(placeInModelLines(products, modelLines)),
+  ]);
+
+const categoryModels = ({ categories, products, modelLines }: SitemapCatalog) =>
+  pathsOnly(categoryModelPaths(placeInModelLines(products, modelLines), categories));
+
 /**
  * Окремий sitemap на кожен тип сторінок — Search Console показує індексацію по кожному файлу, тож видно,
  * чи потрапляють в індекс товари, а чи лише категорії. Новий тип — новий рядок тут.
+ * Товарів у /ru немає: вони noindex (PRODUCT_INDEXED_LOCALES).
  */
 export const SITEMAP_SECTIONS = {
-  // Лише моделі з товарами: порожні Google вважає низькоякісними дублями.
-  pages: ({ categories, products, modelLines }: SitemapCatalog) =>
-    pathsOnly([
-      "/",
-      ...INFO_LINKS.map(({ href }) => href),
-      ...flattenCategories(categories).map((category) => `/categories/${category.category_name}`),
-      ...modelPaths(placeInModelLines(products, modelLines)),
-    ]),
-  "category-models": ({ categories, products, modelLines }: SitemapCatalog) =>
-    pathsOnly(categoryModelPaths(placeInModelLines(products, modelLines), categories)),
+  pages,
+  "category-models": categoryModels,
+  "ru-pages": (catalog: SitemapCatalog) => inLocale(pages(catalog), "ru"),
+  "ru-category-models": (catalog: SitemapCatalog) => inLocale(categoryModels(catalog), "ru"),
   products: ({ products }: SitemapCatalog) =>
     products.map(({ product_name, updatedAt, images }) => ({
       path: `/product/${product_name}`,

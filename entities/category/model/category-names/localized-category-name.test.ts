@@ -6,6 +6,10 @@ describe("localizedCategoryName", () => {
     expect(localizedCategoryName({ slug: "fary-peredni", name: "Фари передні", locale: "pl" })).toBe("Reflektory przednie");
   });
 
+  it("на російській сторінці дає російську назву — під запити «фары ауди»", () => {
+    expect(localizedCategoryName({ slug: "fary-peredni", name: "Фари передні", locale: "ru" })).toBe("Фары передние");
+  });
+
   it("українська сторінка лишає назву з бази, прибравши зайві пробіли", () => {
     expect(localizedCategoryName({ slug: "fary-peredni", name: "Фари  передні\n", locale: "uk" })).toBe("Фари передні");
   });
