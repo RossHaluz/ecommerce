@@ -6,6 +6,7 @@ import { OeMatchCard } from "./oe-match/oe-match-card";
 import { SearchEmptyState } from "./empty/search-empty-state";
 import { NotExactCard } from "./empty/not-exact-card";
 import { RefineChips } from "./refine/refine-chips";
+import { TrackSearch } from "./track-search";
 
 interface SearchResultsBodyProps {
   query: string;
@@ -23,14 +24,22 @@ interface SearchResultsBodyProps {
  * список, а внизу — заявка для тих, хто не знайшов свого. Порожньо — одразу заявка.
  */
 export const SearchResultsBody = ({ query, products, total, facets, list, modelSlug }: SearchResultsBodyProps) => {
-  if (!products.length) return <SearchEmptyState query={query} withinModel={Boolean(modelSlug)} />;
+  const withinModel = Boolean(modelSlug);
+  const found = products.length > 0;
 
   return (
     <>
-      <RefineChips query={query} total={total} facets={facets} modelSlug={modelSlug ?? null} />
-      <OeMatchCard matches={exactOeMatches(products, query)} />
-      {list}
-      <NotExactCard query={query} />
+      <TrackSearch query={query} results={found ? total : 0} withinModel={withinModel} />
+      {found ? (
+        <>
+          <RefineChips query={query} total={total} facets={facets} modelSlug={modelSlug ?? null} />
+          <OeMatchCard matches={exactOeMatches(products, query)} />
+          {list}
+          <NotExactCard query={query} />
+        </>
+      ) : (
+        <SearchEmptyState query={query} withinModel={withinModel} />
+      )}
     </>
   );
 };
