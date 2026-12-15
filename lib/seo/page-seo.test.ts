@@ -18,8 +18,15 @@ describe("getPageSeo", () => {
   it("головна: головний запит і «б/у» в заголовку, H1 і описі", async () => {
     const seo = await getPageSeo("uk", "home");
 
-    expect(seo.title.startsWith("Запчастини до Ауді")).toBe(true);
     for (const text of [seo.title, seo.h1, seo.description]) expect(text).toContain("б/у");
+  });
+
+  // «Ауді (Audi)» першим (26.11) скинув головну за «audi parts» з 4,2 на 21,8 і за «запчастини до ауді» з 5,3 на 7,4.
+  it("головна: латинське «Audi» перше в заголовку й H1", async () => {
+    const seo = await getPageSeo("uk", "home");
+
+    expect(seo.title.startsWith("Запчастини до Audi (Ауді)")).toBe(true);
+    expect(seo.h1.startsWith("Запчастини до Audi (Ауді)")).toBe(true);
   });
 
   it("каталог має свою тему й не повторює заголовок головної", async () => {
