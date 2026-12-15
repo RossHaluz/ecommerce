@@ -13,9 +13,26 @@ describe("modelSeoText", () => {
   });
 
   it("has a text for the lines that gather all generations", () => {
-    for (const line of ["q7", "q5", "q8", "a6", "a7", "a8"]) {
+    for (const line of ["q7", "q5", "q8", "a4", "a6", "a7", "a8"]) {
       expect(modelSeoText("uk", line), line).toContain(`Audi ${line.toUpperCase()}`);
     }
+  });
+
+  it.each([
+    ["a4-b9-2016-2022", "8W0"],
+    ["a4-b8-2012-2016", "8K0"],
+    ["a4-b8-2008-2012", "8K0"],
+    ["q3-2018-", "83A"],
+    ["q7-4l-2010-2015", "4L0"],
+    ["q7-4l-2005-2010", "4L0"],
+    ["a8-d4-2015-2018", "4H0"],
+  ])("names the catalogue's OE prefix on %s in both languages", (slug, prefix) => {
+    expect(modelSeoText("uk", slug)).toContain(prefix);
+    expect(modelSeoText("ru", slug)).toContain(prefix);
+  });
+
+  it("every Ukrainian text has a Russian version, because /ru model pages are indexed too", () => {
+    expect(Object.keys(MODEL_TEXTS_UK).filter((slug) => !(slug in MODEL_TEXTS_RU))).toEqual([]);
   });
 
   it("returns nothing for Polish pages and for models without a text", () => {
