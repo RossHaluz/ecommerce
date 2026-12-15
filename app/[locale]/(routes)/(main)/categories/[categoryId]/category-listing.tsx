@@ -10,6 +10,7 @@ import { RelatedModelLinks } from "@/components/seo/related-model-links";
 import { SeoText } from "@/components/seo/seo-text";
 import { FaqSection } from "@/components/seo/faq-section";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
+import { categoryIntroText } from "@/lib/seo/category-texts/category-intro-text";
 import { requirePageInRange } from "@/features/catalog/server/list-page";
 import { getCategorySeo } from "./category-seo";
 import { CatalogBreadcrumbJsonLd } from "@/components/seo/catalog-breadcrumb-json-ld";
@@ -42,6 +43,7 @@ export const CategoryListing = async ({ locale, categoryId, page = 1 }: Category
   // Текст і FAQ — лише на першій сторінці: на тридцяти однакових Google бачить дублі.
   const isFirstPage = page === 1;
   const faq = isFirstPage ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
+  const introText = categoryIntroText(locale, categoryId, category.category.desctiption);
 
   return (
     <MainSection title={seo.h1} page={page}>
@@ -68,10 +70,8 @@ export const CategoryListing = async ({ locale, categoryId, page = 1 }: Category
           />
         </div>
       )}
-      {/* Текст у базі лише українською — на /pl він був би чужою мовою на сторінці. Поле з опечаткою — так у схемі. */}
-      {isFirstPage && locale === "uk" && (
-        <SeoText title={t("seo.aboutTitle", { subject: seo.h1 })} text={category.category.desctiption ?? ""} />
-      )}
+      {/* Поле з опечаткою — так у схемі. */}
+      {isFirstPage && introText && <SeoText title={t("seo.aboutTitle", { subject: seo.h1 })} text={introText} />}
       {faq && <FaqSection title={t("seo.faqTitle")} items={faq} />}
     </MainSection>
   );
