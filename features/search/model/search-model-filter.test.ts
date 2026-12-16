@@ -13,6 +13,11 @@ describe("searchModelFilter", () => {
     expect(searchModelFilter("4M8 941 035", true, Q7)).toBeNull();
   });
 
+  it("never narrows an article or a piece of an OE number either", () => {
+    expect(searchModelFilter("8530", true, Q7)).toBeNull();
+    expect(searchModelFilter("821 106", true, Q7)).toBeNull();
+  });
+
   it("does not narrow when switched off or no Audi is chosen", () => {
     expect(searchModelFilter("фара", false, Q7)).toBeNull();
     expect(searchModelFilter("фара", true, null)).toBeNull();

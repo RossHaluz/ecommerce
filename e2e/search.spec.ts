@@ -97,6 +97,23 @@ test.describe("пошук", () => {
     await expect(page.getByRole("heading", { name: "Точний збіг за OE-номером" })).toBeVisible();
   });
 
+  test("артикул шукає по всьому каталогу, навіть коли в «Моя Audi» обрана інша модель", async ({ page, request }) => {
+    const { part, other } = await partAndOtherModel(request, (p) => /^\d{3,4}$/.test(p?.article ?? ""));
+    test.skip(!part || !other, "немає товару з артикулом і моделлю, якій він не підходить");
+    await rememberMyAudi(page, other);
+
+    await page.goto("/");
+    const input = searchInput(page);
+    await input.click();
+    await input.fill(part.article);
+
+    await expect(page.getByRole("option").first()).toBeVisible();
+    await expect(page.getByText(/^Лише для /)).toHaveCount(0);
+    await input.press("Enter");
+    await expect(page).toHaveURL(new RegExp(`/search\\?searchValue=${part.article}$`));
+    await expect(page.locator(`a[href$="/product/${part.product_name}"]`).first()).toBeVisible();
+  });
+
   test("нічого не знайшли — показує заявку «Знайти для мене» із запитом у полі", async ({ page }) => {
     const query = "zzqx немає такої деталі";
     await page.goto(`/search?searchValue=${encodeURIComponent(query)}`);

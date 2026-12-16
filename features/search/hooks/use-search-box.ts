@@ -6,7 +6,7 @@ import { recordSearch } from "@/actions/search";
 import { useMyModel } from "@/features/car-model/hooks/use-my-model";
 import { searchQueryOf } from "../model/search-query";
 import { searchModelFilter } from "../model/search-model-filter";
-import { looksLikeOe } from "../model/exact-oe";
+import { looksLikePartNumber } from "../model/part-number";
 import { searchResultsHref } from "../model/results-href";
 import { productHref } from "@/entities/product/model/product-href";
 import { useSearchSuggest } from "./use-search-suggest";
@@ -87,8 +87,8 @@ export const useSearchBox = () => {
     isLoading: suggest.isFetching,
     hasQuery: Boolean(searchQueryOf(value)),
     myModel,
-    /** Для OE-номера перемикач моделі нічого не змінює, тож його не показуємо. */
-    canNarrowByModel: Boolean(myModel) && !looksLikeOe(value),
+    /** Для номера деталі перемикач моделі нічого не змінює, тож його не показуємо. */
+    canNarrowByModel: Boolean(myModel) && !looksLikePartNumber(value),
     onlyMyModel,
     setOnlyMyModel,
     modelSlug,
