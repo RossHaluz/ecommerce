@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight, ScanSearch } from "lucide-react";
+import { ScanSearch } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import SearchByVinCode from "@/components/search-by-vin-code/search-by-vin-code";
 import { categoryLabel } from "@/entities/category/model/category-names/localized-category-name";
@@ -35,12 +35,12 @@ export const FitNo = ({ car, categories, onChange }: FitNoProps) => {
             </button>
           }
         />
-        {/* Стрілка в рядку тексту, а не окремим flex-елементом: інакше на телефоні вона відривається до правого краю. */}
         <Link href={href} prefetch={false} className="py-2.5 text-sm font-bold text-[#C0092A]">
           {category
             ? t("fit.partsInCategory", { category: categoryLabel(category, locale), car: carName })
             : t("fit.allParts", { car: carName })}
-          <ArrowRight size={16} className="ml-1 inline-block align-[-3px]" aria-hidden />
+          {/* Символ через нерозривний пробіл: іконку Chrome переносить на новий рядок саму, без останнього слова. */}
+          <span aria-hidden>{" →"}</span>
         </Link>
       </div>
     </FitPlate>
