@@ -1,7 +1,25 @@
+import type { APIRequestContext, Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 
-const searchInput = (page: import("@playwright/test").Page) =>
-  page.locator("input[placeholder]").first();
+const searchInput = (page: Page) => page.locator("input[placeholder]").first();
+
+/** Товар, що підходить якимось моделям, і модель, якій він не підходить: фільтр моделі не має його ховати. */
+const partAndOtherModel = async (request: APIRequestContext, isPart: (product: any) => boolean) => {
+  const api = process.env.E2E_API_URL ?? "http://localhost:3005";
+  const storeId = process.env.STORE_ID ?? "25a4ead9-5f7d-4d12-9a93-15ff69478aaa";
+  const products = await (await request.get(`${api}/api/product/${storeId}?pageSize=200`)).json();
+  const part = products?.data?.products?.find((p: any) => isPart(p) && p.models?.length);
+  const models = await (await request.get(`${api}/api/model/${storeId}`)).json();
+  const fitting = new Set(part?.models?.map((m: any) => m.model?.modelName));
+  const other = (models?.data ?? models)?.find((m: any) => !fitting.has(m.modelName));
+  return { part, other };
+};
+
+// Саме так redux-persist зберігає «Моя Audi».
+const rememberMyAudi = (page: Page, model: { modelName: string; name: string }) =>
+  page.addInitScript((car) => {
+    window.localStorage.setItem("persist:myCar", JSON.stringify({ car: JSON.stringify(car), _persist: JSON.stringify({ version: -1, rehydrated: true }) }));
+  }, { modelName: model.modelName, name: model.name });
 
 test.describe("пошук", () => {
   test("сторінка пошуку віддає результати за назвою", async ({
@@ -64,19 +82,9 @@ test.describe("пошук", () => {
   });
 
   test("OE-номер знаходиться, навіть коли в «Моя Audi» обрана інша модель", async ({ page, request }) => {
-    const api = process.env.E2E_API_URL ?? "http://localhost:3005";
-    const storeId = process.env.STORE_ID ?? "25a4ead9-5f7d-4d12-9a93-15ff69478aaa";
-    const products = await (await request.get(`${api}/api/product/${storeId}?pageSize=200`)).json();
-    const part = products?.data?.products?.find((p: any) => /^[A-Z0-9]{9,}$/i.test(p?.catalog_number?.trim() ?? "") && p.models?.length);
-    const models = await (await request.get(`${api}/api/model/${storeId}`)).json();
-    const fitting = new Set(part?.models?.map((m: any) => m.model?.modelName));
-    const other = (models?.data ?? models)?.find((m: any) => !fitting.has(m.modelName));
+    const { part, other } = await partAndOtherModel(request, (p) => /^[A-Z0-9]{9,}$/i.test(p?.catalog_number?.trim() ?? ""));
     test.skip(!part || !other, "немає товару з OE і моделлю, якій він не підходить");
-
-    // Саме так redux-persist зберігає «Моя Audi»: до цього фіксу фільтр моделі ховав деталь, що їй не підходить.
-    await page.addInitScript((car) => {
-      window.localStorage.setItem("persist:myCar", JSON.stringify({ car: JSON.stringify(car), _persist: JSON.stringify({ version: -1, rehydrated: true }) }));
-    }, { modelName: other.modelName, name: other.name });
+    await rememberMyAudi(page, other);
 
     await page.goto("/");
     const input = searchInput(page);
@@ -87,6 +95,23 @@ test.describe("пошук", () => {
     await input.press("Enter");
     await expect(page).toHaveURL(/\/search\?searchValue=/);
     await expect(page.getByRole("heading", { name: "Точний збіг за OE-номером" })).toBeVisible();
+  });
+
+  test("артикул шукає по всьому каталогу, навіть коли в «Моя Audi» обрана інша модель", async ({ page, request }) => {
+    const { part, other } = await partAndOtherModel(request, (p) => /^\d{3,4}$/.test(p?.article ?? ""));
+    test.skip(!part || !other, "немає товару з артикулом і моделлю, якій він не підходить");
+    await rememberMyAudi(page, other);
+
+    await page.goto("/");
+    const input = searchInput(page);
+    await input.click();
+    await input.fill(part.article);
+
+    await expect(page.getByRole("option").first()).toBeVisible();
+    await expect(page.getByText(/^Лише для /)).toHaveCount(0);
+    await input.press("Enter");
+    await expect(page).toHaveURL(new RegExp(`/search\\?searchValue=${part.article}$`));
+    await expect(page.locator(`a[href$="/product/${part.product_name}"]`).first()).toBeVisible();
   });
 
   test("нічого не знайшли — показує заявку «Знайти для мене» із запитом у полі", async ({ page }) => {
