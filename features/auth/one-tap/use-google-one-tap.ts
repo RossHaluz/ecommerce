@@ -7,10 +7,10 @@ import { toast } from "react-toastify";
 import { usePathname, useRouter } from "@/i18n/routing";
 import { useSession } from "@/features/account";
 import { trackEvent } from "@/lib/analytics/gtag";
+import { mayInterrupt } from "@/lib/prompts/may-interrupt";
 import { signInWithGoogleCredential } from "../api/auth-api";
 import { SESSION_DAYS } from "../model/session-days";
 import { loadGoogleIdentity } from "./gsi-client";
-import { isOneTapPlace } from "./one-tap-place";
 import { oneTapErrorKey } from "./one-tap-error";
 
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
@@ -47,14 +47,18 @@ export function useGoogleOneTap() {
   const credentialHandler = useRef(onCredential);
   credentialHandler.current = onCredential;
 
+  // Google's script arrives later; by then the visitor may already be on a product page.
+  const currentPath = useRef(pathname);
+  currentPath.current = pathname;
+  const cancelPrompt = useRef(() => {});
+
   useEffect(() => {
-    if (!CLIENT_ID || Cookies.get("token") || !isOneTapPlace(firstPath)) return;
+    if (!CLIENT_ID || Cookies.get("token") || !mayInterrupt(firstPath)) return;
     let cancelled = false;
-    let cancelPrompt = () => {};
 
     loadGoogleIdentity()
       .then((identity) => {
-        if (cancelled) return;
+        if (cancelled || !mayInterrupt(currentPath.current)) return;
         identity.initialize({
           client_id: CLIENT_ID,
           callback: ({ credential }) => credentialHandler.current(credential),
@@ -65,16 +69,21 @@ export function useGoogleOneTap() {
           use_fedcm_for_prompt: true,
         });
         identity.prompt();
-        cancelPrompt = identity.cancel;
+        cancelPrompt.current = identity.cancel;
       })
       // Blocked by an extension or offline: the shop works the same without it.
       .catch(() => {});
 
     return () => {
       cancelled = true;
-      cancelPrompt();
+      cancelPrompt.current();
     };
   }, [firstPath]);
+
+  // A prompt opened on a listing must not follow the buyer onto the product or checkout page.
+  useEffect(() => {
+    if (!mayInterrupt(pathname)) cancelPrompt.current();
+  }, [pathname]);
 
   const finishPhone = () => {
     setPhoneFor(null);

@@ -5,8 +5,9 @@ import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/routing";
 import { trackEvent } from "@/lib/analytics/gtag";
 import { isAskDue, readAskedAt, rememberAskedAt } from "@/lib/prompts/asked-at";
+import { mayInterrupt } from "@/lib/prompts/may-interrupt";
 import { ensurePushSubscription, isPushSupported } from "../lib/browser-push";
-import { ASK_AGAIN_DAYS, isPushPlace } from "../model/push-prompt";
+import { ASK_AGAIN_DAYS } from "../model/push-prompt";
 
 const STORAGE_KEY = "pushPromptAskedAt";
 
@@ -25,7 +26,7 @@ export function usePushPrompt() {
   }, [locale]);
 
   useEffect(() => {
-    if (pathname === firstPath || !isPushPlace(pathname) || !isPushSupported()) return;
+    if (pathname === firstPath || !mayInterrupt(pathname) || !isPushSupported()) return;
     if (Notification.permission !== "default" || !isAskDue(readAskedAt(STORAGE_KEY), Date.now(), ASK_AGAIN_DAYS)) return;
     rememberAskedAt(STORAGE_KEY);
     Notification.requestPermission()
