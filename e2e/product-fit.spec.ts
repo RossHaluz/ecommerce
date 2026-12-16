@@ -69,5 +69,7 @@ test.describe("товар: чи підійде до моєї Audi", () => {
     await expect(fit.getByText(/^Може не підійти до вашої /)).toBeVisible();
     await expect(fit.getByRole("button", { name: "Перевірити за VIN-кодом" })).toBeVisible();
     await expect(fit.getByRole("link")).toHaveAttribute("href", new RegExp(`/${other!.modelName}$`));
+    // Стрілка приклеєна до тексту: іконкою вона на телефоні переносилась окремим рядком.
+    await expect(fit.getByRole("link")).toHaveText(/ →$/);
   });
 });
