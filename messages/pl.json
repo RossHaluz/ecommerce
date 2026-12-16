@@ -165,6 +165,15 @@
     "fitsTitle": "Pasuje do",
     "fitsHint": "Porównaj numer katalogowy <b>{oe}</b> ze swoją częścią lub sprawdź po VIN — to najpewniejsze.",
     "checkByVin": "Sprawdź po numerze VIN",
+    "fit": {
+      "question": "Czy pasuje do Twojego Audi?",
+      "questionHint": "wybierz model — powiemy od razu",
+      "yes": "Pasuje do Twojego {car}",
+      "no": "Może nie pasować do Twojego {car}",
+      "change": "Zmień",
+      "partsInCategory": "{category} do {car}",
+      "allParts": "Wszystkie części do {car}"
+    },
     "specsTitle": "Dane techniczne",
     "category": "Kategoria",
     "model": "Model",

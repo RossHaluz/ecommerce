@@ -2,11 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { Sheet, SheetContent, SheetHeader } from "@/components/ui/sheet";
+import { useModels } from "@/features/catalog";
 import { useIsSmallScreen } from "@/hooks/useIsSmallScreen";
 import type { Model } from "@/lib/types";
 import { groupModels } from "../lib/model-series";
 import { announceModelPicked } from "../lib/model-picked-signal";
-import { useMyModel } from "../hooks/use-my-model";
 import { ModelPickerHeader } from "./model-picker-header";
 import { ModelSeriesGrid } from "./model-series-grid";
 import { ModelGenerationList } from "./model-generation-list";
@@ -16,21 +16,27 @@ import { ModelPickerFooter } from "./model-picker-footer";
 interface ModelPickerSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  selectedModelName?: string;
+  /** Список веде на сторінку моделі, а товар лише запам'ятовує машину — тому дію після вибору задає той, хто відкрив. */
+  onChoose: (model: Model) => void;
+  /** «Для всіх моделей»; без нього кнопки немає. */
+  onClear?: () => void;
 }
 
-export const ModelPickerSheet = ({ open, onOpenChange }: ModelPickerSheetProps) => {
-  const { models, current, choose, clear } = useMyModel();
+export const ModelPickerSheet = ({ open, onOpenChange, selectedModelName, onChoose, onClear }: ModelPickerSheetProps) => {
+  const { data: models = [] } = useModels();
   const isPhone = useIsSmallScreen(1023);
   const grouped = useMemo(() => groupModels(models), [models]);
   const [seriesKey, setSeriesKey] = useState<string>();
   const series = grouped.audi.find((item) => item.key === seriesKey);
+  const selected = models.find((model) => model.modelName === selectedModelName);
 
   const close = () => {
     onOpenChange(false);
     setSeriesKey(undefined);
   };
   const pick = (model: Model) => {
-    choose(model);
+    onChoose(model);
     close();
     announceModelPicked(model.name);
   };
@@ -46,12 +52,12 @@ export const ModelPickerSheet = ({ open, onOpenChange }: ModelPickerSheetProps) 
         </SheetHeader>
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 pb-4 pt-2">
           {series ? (
-            <ModelGenerationList models={series.models} currentModelName={current?.modelName} onChoose={pick} />
+            <ModelGenerationList models={series.models} currentModelName={selectedModelName} onChoose={pick} />
           ) : (
             <>
               <ModelSeriesGrid
                 series={grouped.audi}
-                activeSeries={current && grouped.audi.find((item) => item.models.includes(current))?.key}
+                activeSeries={selected && grouped.audi.find((item) => item.models.includes(selected))?.key}
                 // Одне покоління — питати нічого: одразу показуємо деталі.
                 onPick={(item) => (item.models.length === 1 ? pick(item.models[0]) : setSeriesKey(item.key))}
               />
@@ -61,12 +67,11 @@ export const ModelPickerSheet = ({ open, onOpenChange }: ModelPickerSheetProps) 
         </div>
         <ModelPickerFooter
           onClear={
-            current
-              ? () => {
-                  clear();
-                  close();
-                }
-              : undefined
+            onClear &&
+            (() => {
+              onClear();
+              close();
+            })
           }
         />
       </SheetContent>

@@ -7,13 +7,15 @@ import { PriceBlock } from "./price-block";
 import { StockLine } from "@/entities/product/ui/stock-line";
 import { TrustList } from "./trust-list";
 import { MAIN_BUY_CTA_ID } from "./main-buy-cta";
+import { MyCarFit } from "../my-car-fit/my-car-fit";
 
-/** Рішення про покупку: чи є, скільки коштує, кнопка й чому не страшно. Назва — окремо, над фото на телефоні. */
+/** Рішення про покупку: чи підійде, чи є, скільки коштує, кнопка й чому не страшно. Назва — окремо, над фото на телефоні. */
 export const BuyBox = ({ product }: { product: Product }) => {
   const negotiable = !Number(product.price);
 
   return (
     <section className="flex flex-col gap-4 rounded-xl bg-[#FFFDFD] p-4 lg:p-6">
+      <MyCarFit models={product.models ?? []} categories={product.categories} />
       <StockLine quantity={product.quantity} />
       <PriceBlock price={Number(product.price)} />
       <div id={MAIN_BUY_CTA_ID} className="flex items-stretch gap-2">

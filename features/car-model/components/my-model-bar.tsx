@@ -22,7 +22,13 @@ export const MyModelBar = () => {
       ) : (
         <ChooseModelPill onChoose={openPicker} />
       )}
-      <ModelPickerSheet open={open} onOpenChange={setOpen} />
+      <ModelPickerSheet
+        open={open}
+        onOpenChange={setOpen}
+        selectedModelName={current?.modelName}
+        onChoose={choose}
+        onClear={current ? clear : undefined}
+      />
     </div>
   );
 };
