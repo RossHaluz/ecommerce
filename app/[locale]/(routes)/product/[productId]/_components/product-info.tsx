@@ -6,6 +6,7 @@ import { SoldBox } from "./buy-box/sold-box";
 import { CompatibilityCard } from "./compatibility/compatibility-card";
 import { ProductSpecs } from "./specs/product-specs";
 import { StickyBuyBar } from "./buy-box/sticky-buy-bar";
+import { CompactBuyRow } from "./buy-box/compact-buy-row";
 import { ProductHeadline } from "./buy-box/product-headline";
 import { TrustStrip } from "./buy-box/trust-strip";
 import { MorePhotosCard } from "@/features/ask-price";
@@ -36,7 +37,11 @@ const ProductInfo: FC<ProductInfoProps> = ({ initialData, heading, soldAlternati
   <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-6">
     <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
       <div className={`order-1 flex flex-col gap-4 lg:gap-6 ${SLOT}`}>
-        <ProductGallery images={initialData.images} alt={productImageAlt(initialData)} />
+        <ProductGallery
+          images={initialData.images}
+          alt={productImageAlt(initialData)}
+          viewerFooter={initialData.isArchived ? undefined : <CompactBuyRow product={initialData} />}
+        />
         {!initialData.isArchived && <MorePhotosCard product={initialData} />}
       </div>
       <div className={`order-3 ${SLOT}`}>
