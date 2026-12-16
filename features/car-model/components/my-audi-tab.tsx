@@ -10,7 +10,7 @@ import { ModelPickerSheet } from "./model-picker-sheet";
 /** Запам'ятована машина — один тап до її деталей; ще не обрана — одразу вибір. */
 export const MyAudiTab = ({ className }: { className?: string }) => {
   const t = useTranslations("myAudi");
-  const { current, remembered, choose } = useMyModel();
+  const { current, remembered, choose, clear } = useMyModel();
   const [open, setOpen] = useState(false);
   const isActive = Boolean(current);
 
@@ -22,7 +22,13 @@ export const MyAudiTab = ({ className }: { className?: string }) => {
         <CarFront size={22} strokeWidth={1.6} aria-hidden />
         {t("tab")}
       </button>
-      <ModelPickerSheet open={open} onOpenChange={setOpen} />
+      <ModelPickerSheet
+        open={open}
+        onOpenChange={setOpen}
+        selectedModelName={current?.modelName}
+        onChoose={choose}
+        onClear={current ? clear : undefined}
+      />
     </>
   );
 };
