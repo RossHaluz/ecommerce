@@ -167,7 +167,7 @@
     "checkByVin": "Sprawdź po numerze VIN",
     "fit": {
       "question": "Czy pasuje do Twojego Audi?",
-      "questionHint": "wybierz model — powiemy od razu",
+      "questionHint": "wybierz model",
       "yes": "Pasuje do Twojego {car}",
       "no": "Może nie pasować do Twojego {car}",
       "change": "Zmień",

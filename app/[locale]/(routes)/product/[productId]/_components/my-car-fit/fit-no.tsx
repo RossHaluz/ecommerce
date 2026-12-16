@@ -35,11 +35,12 @@ export const FitNo = ({ car, categories, onChange }: FitNoProps) => {
             </button>
           }
         />
-        <Link href={href} prefetch={false} className="inline-flex min-h-[40px] items-center gap-1 text-sm font-bold text-[#C0092A]">
+        {/* Стрілка в рядку тексту, а не окремим flex-елементом: інакше на телефоні вона відривається до правого краю. */}
+        <Link href={href} prefetch={false} className="py-2.5 text-sm font-bold text-[#C0092A]">
           {category
             ? t("fit.partsInCategory", { category: categoryLabel(category, locale), car: carName })
             : t("fit.allParts", { car: carName })}
-          <ArrowRight size={16} className="shrink-0" aria-hidden />
+          <ArrowRight size={16} className="ml-1 inline-block align-[-3px]" aria-hidden />
         </Link>
       </div>
     </FitPlate>
