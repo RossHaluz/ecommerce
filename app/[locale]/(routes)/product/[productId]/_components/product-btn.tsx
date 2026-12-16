@@ -19,7 +19,7 @@ interface ProductBtnProps {
   className?: string;
 }
 
-/** «Купити» з кількістю в межах залишку; коли весь залишок у кошику — «У кошику · перейти». */
+/** «Купити» з кількістю в межах залишку; коли весь залишок у кошику — посилання в кошик. */
 const ProductBtn = ({ item, compact = false, className }: ProductBtnProps) => {
   const t = useTranslations("product");
   const { format } = usePriceFormatter();

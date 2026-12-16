@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 interface InCartLinkProps {
   inCart: number;
-  /** Липка панель: без пояснення під кнопкою. */
+  /** Компактний рядок (липка панель, перегляд фото): коротка назва й без пояснення під кнопкою. */
   compact?: boolean;
   className?: string;
 }
@@ -23,8 +23,9 @@ export const InCartLink = ({ inCart, compact, className }: InCartLinkProps) => {
           className
         )}
       >
-        <Check size={20} strokeWidth={2.5} aria-hidden />
-        {t("inCartGo")}
+        {/* In a compact row the link is ~108px wide on a 320px phone: the label fits there only without the tick. */}
+        <Check size={20} strokeWidth={2.5} aria-hidden className={cn(compact && "hidden min-[360px]:block")} />
+        {compact ? t("inCartShort") : t("inCartGo")}
       </Link>
       {!compact && (
         <p role="status" className="m-0 rounded-lg bg-[#F2F2F2] px-2.5 py-2 text-[13px] text-[#484848]">

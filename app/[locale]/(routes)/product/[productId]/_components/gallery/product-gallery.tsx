@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ZoomIn } from "lucide-react";
-import FullscreenGallery from "./fullscreen-gallery";
+import { PhotoViewer } from "./viewer/photo-viewer";
 import ImageNotFound from "/public/images/image-not-found.jpg";
 import { GallerySlides } from "./gallery-slides";
 import { GalleryThumbs } from "./gallery-thumbs";
@@ -14,10 +14,12 @@ interface ProductGalleryProps {
   images: { id: string; url: string }[];
   /** Опис деталі для фото (productImageAlt); кожен слайд додає свій номер. */
   alt?: string;
+  /** Рядок під фото в повноекранному перегляді (ціна й «Купити»). */
+  viewerFooter?: ReactNode;
 }
 
 /** Фото 4:3 на всю ширину картки, лічильник, мініатюри; тап — повноекранний перегляд. */
-export const ProductGallery = ({ images, alt: partAlt }: ProductGalleryProps) => {
+export const ProductGallery = ({ images, alt: partAlt, viewerFooter }: ProductGalleryProps) => {
   const t = useTranslations("product");
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -62,11 +64,12 @@ export const ProductGallery = ({ images, alt: partAlt }: ProductGalleryProps) =>
       )}
 
       {fullscreenFrom !== null && (
-        <FullscreenGallery
+        <PhotoViewer
+          images={images}
           alt={alt}
           initialIndex={fullscreenFrom}
           onClose={() => setFullscreenFrom(null)}
-          images={images.map((image) => image.url)}
+          footer={viewerFooter}
         />
       )}
     </section>
