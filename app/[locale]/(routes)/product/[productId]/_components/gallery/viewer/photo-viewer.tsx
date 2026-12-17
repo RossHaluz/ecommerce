@@ -8,6 +8,7 @@ import { usePhotoStepper } from "./use-photo-stepper";
 import { ViewerStage } from "./viewer-stage";
 import { ViewerThumbs } from "./viewer-thumbs";
 import { ViewerTopBar } from "./viewer-top-bar";
+import { VIEWER_SURFACE } from "./viewer-surface";
 
 interface PhotoViewerProps {
   images: { id: string; url: string }[];
@@ -43,7 +44,7 @@ export const PhotoViewer = ({ images, alt, initialIndex, onClose, footer }: Phot
         <DialogPrimitive.Content
           aria-describedby={undefined}
           onKeyDown={flipByKey}
-          className="fixed inset-0 z-50 flex flex-col bg-[#111214] outline-none"
+          className={`${VIEWER_SURFACE} flex flex-col outline-none`}
         >
           <DialogPrimitive.Title className="sr-only">{alt}</DialogPrimitive.Title>
           <ViewerTopBar position={index + 1} total={images.length} onClose={onClose} />

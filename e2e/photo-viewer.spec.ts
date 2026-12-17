@@ -40,6 +40,10 @@ test.describe("товар: перегляд фото", () => {
 
     await viewer.getByRole("button", { name: "Закрити" }).click();
     await expect(viewer).toBeHidden();
+
+    // Дотик спершу затемнює екран, а діалог монтується слідом: після закриття над фото не має лишитись нічого.
+    await page.getByRole("button", { name: "Збільшити фото" }).first().click();
+    await expect(viewer.getByText(`1 / ${total}`, { exact: true })).toBeVisible();
   });
 
   test("комп'ютер: стрілки клавіатури гортають по колу, Esc закриває", async ({ page, request, isMobile }) => {

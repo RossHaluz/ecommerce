@@ -4,7 +4,9 @@ import { useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ZoomIn } from "lucide-react";
+import { afterNextPaint } from "@/lib/after-next-paint";
 import { PhotoViewer } from "./viewer/photo-viewer";
+import { VIEWER_SURFACE } from "./viewer/viewer-surface";
 import ImageNotFound from "/public/images/image-not-found.jpg";
 import { GallerySlides } from "./gallery-slides";
 import { GalleryThumbs } from "./gallery-thumbs";
@@ -24,6 +26,7 @@ export const ProductGallery = ({ images, alt: partAlt, viewerFooter }: ProductGa
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [fullscreenFrom, setFullscreenFrom] = useState<number | null>(null);
+  const [opening, setOpening] = useState(false);
   const alt = partAlt || t("imageAlt");
 
   if (!images?.length) {
@@ -44,10 +47,20 @@ export const ProductGallery = ({ images, alt: partAlt, viewerFooter }: ProductGa
     el?.scrollTo({ left: index * el.clientWidth, behavior: "smooth" });
   };
 
+  // Mounting the dialog inside the tap cost ~200 ms of INP on a phone, so the tap only darkens the screen. Not a transition:
+  // Radix finishes its mount in one task anyway, and the transition showed the viewer later.
+  const openViewer = (index: number) => {
+    setOpening(true);
+    afterNextPaint(() => {
+      setOpening(false);
+      setFullscreenFrom(index);
+    });
+  };
+
   return (
     <section className="-mx-4 flex flex-col gap-2.5 bg-[#FFFDFD] pb-3.5 lg:mx-0 lg:flex-row lg:gap-3 lg:rounded-xl lg:p-4">
       <div className="relative min-w-0 lg:order-2 lg:flex-1">
-        <GallerySlides images={images} alt={alt} scrollerRef={scrollerRef} onScroll={syncActive} onOpen={setFullscreenFrom} />
+        <GallerySlides images={images} alt={alt} scrollerRef={scrollerRef} onScroll={syncActive} onOpen={openViewer} />
         {images.length > 1 && (
           <span className="pointer-events-none absolute bottom-3 right-3 z-10 flex items-center gap-1.5 rounded-full bg-[rgba(30,30,30,0.72)] px-3 py-1 text-[13px] font-bold text-white">
             <ZoomIn size={14} className="hidden lg:block" aria-hidden />
@@ -63,6 +76,7 @@ export const ProductGallery = ({ images, alt: partAlt, viewerFooter }: ProductGa
         </div>
       )}
 
+      {opening && <div aria-hidden className={VIEWER_SURFACE} />}
       {fullscreenFrom !== null && (
         <PhotoViewer
           images={images}
