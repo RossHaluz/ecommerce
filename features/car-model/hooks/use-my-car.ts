@@ -2,7 +2,7 @@
 
 import { useDispatch } from "react-redux";
 import { useHydratedSelector } from "@/hooks/use-hydrated-selector";
-import { selectMyCar } from "@/redux/my-car/selectors";
+import { selectMyCar, selectMyCarRehydrated } from "@/redux/my-car/selectors";
 import { rememberCar } from "@/redux/my-car/slice";
 import type { Model } from "@/lib/types";
 
@@ -12,6 +12,8 @@ export const useMyCar = () => {
 
   return {
     car: useHydratedSelector(selectMyCar),
+    // Той самий шлюз монтування, що й у car: інакше «відновлено» настає раніше, ніж car перестає бути початковим null.
+    restored: useHydratedSelector(selectMyCarRehydrated),
     remember: (model: Pick<Model, "modelName" | "name">) => {
       dispatch(rememberCar({ modelName: model.modelName, name: model.name }));
     },
