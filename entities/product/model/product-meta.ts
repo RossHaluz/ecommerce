@@ -55,7 +55,8 @@ export function buildProductMeta(product: ProductMetaSource, now: Date = new Dat
 
   return {
     // Продану сторінку 60 днів лишаємо в пошуку (позиції + схожі в наявності), далі — лише для старих посилань.
-    ...(hideSoldPageFromGoogle(product, now) && { robots: { index: false, follow: true } }),
+    // Завжди явно: інакше /pl-товар успадкує noindex з layout, а його canonical веде на українську сторінку.
+    robots: { index: !hideSoldPageFromGoogle(product, now), follow: true },
     title: tidy(`${oe ? `${oe} — ` : ""}${productTitle(name)} ${titleModels} | Audiparts`),
     description: product.isArchived
       ? soldDescription(`${productTitle(name)}${details}`)

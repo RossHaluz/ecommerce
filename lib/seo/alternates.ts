@@ -30,3 +30,10 @@ export function buildAlternates(
     },
   };
 }
+
+/**
+ * Для сторінки, чий текст є лише українською (товар: назва й опис з БД), /ru і /pl — її копії, тож canonical у
+ * кожній мові веде на українську. Google радить для копій canonical, а не noindex: canonical передає українській
+ * сторінці місце копії у видачі, noindex його просто викидає (у 12.2026 /pl-товари давали ~40% показів товарів).
+ */
+export const ukrainianOriginalAlternates = (path: string) => buildAlternates(path, DEFAULT_LOCALE, [DEFAULT_LOCALE]);

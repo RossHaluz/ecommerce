@@ -6,9 +6,7 @@ import { usdToUah } from "@/lib/format/price";
 import { loadProduct } from "./load-product";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { buildAlternates } from "@/lib/seo/alternates";
-import { localeRobots } from "@/lib/seo/locale-robots";
-import { PRODUCT_INDEXED_LOCALES, isLocale } from "@/i18n/locales";
+import { ukrainianOriginalAlternates } from "@/lib/seo/alternates";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-json-ld";
 import { SITE_URL } from "@/lib/seo/site-url";
 import { brandedModelName } from "@/lib/seo/model-brand";
@@ -56,8 +54,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   return withSocialPreview(
     {
-      alternates: buildAlternates(`/product/${canonicalSlug}`, params.locale, PRODUCT_INDEXED_LOCALES),
-      ...(isLocale(params.locale) && localeRobots(params.locale, PRODUCT_INDEXED_LOCALES)),
+      alternates: ukrainianOriginalAlternates(`/product/${canonicalSlug}`),
       ...buildProductMeta({ ...product, priceUah }),
     },
     params.locale,

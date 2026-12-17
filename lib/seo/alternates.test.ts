@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PRODUCT_INDEXED_LOCALES } from "@/i18n/locales";
-import { buildAlternates } from "./alternates";
+import { buildAlternates, ukrainianOriginalAlternates } from "./alternates";
 
 describe("buildAlternates", () => {
   it("points canonical at the page itself, not the home page", () => {
@@ -17,16 +16,18 @@ describe("buildAlternates", () => {
     });
   });
 
-  it("product pages list only the Ukrainian version, because the Russian one is noindex", () => {
-    expect(buildAlternates("/product/fara-q7", "ru", PRODUCT_INDEXED_LOCALES).languages).toEqual({
-      "uk-UA": "/product/fara-q7",
-      "x-default": "/product/fara-q7",
-    });
-  });
-
   it("handles the home page", () => {
     expect(buildAlternates("/", "uk").canonical).toBe("/");
     expect(buildAlternates("/", "ru").canonical).toBe("/ru");
     expect(buildAlternates("/", "pl").canonical).toBe("/pl");
+  });
+});
+
+describe("ukrainianOriginalAlternates", () => {
+  it("sends Google from a copy in any language to the Ukrainian page, and lists only that page", () => {
+    expect(ukrainianOriginalAlternates("/product/fara-q7")).toEqual({
+      canonical: "/product/fara-q7",
+      languages: { "uk-UA": "/product/fara-q7", "x-default": "/product/fara-q7" },
+    });
   });
 });
