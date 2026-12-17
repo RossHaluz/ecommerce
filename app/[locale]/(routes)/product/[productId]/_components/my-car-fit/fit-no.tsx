@@ -7,6 +7,7 @@ import { partsForCar } from "@/entities/product/model/parts-for-car";
 import { brandedModelName } from "@/lib/seo/model-brand";
 import type { Model, Product } from "@/lib/types";
 import { FitPlate } from "./fit-plate";
+import { trackFitClick } from "./track-fit";
 
 interface FitNoProps {
   car: Pick<Model, "modelName" | "name">;
@@ -28,6 +29,7 @@ export const FitNo = ({ car, categories, onChange }: FitNoProps) => {
           trigger={
             <button
               type="button"
+              onClick={() => trackFitClick("vin")}
               className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#8A5300] px-3 text-sm font-bold text-[#8A5300]"
             >
               <ScanSearch size={16} aria-hidden />
@@ -35,7 +37,7 @@ export const FitNo = ({ car, categories, onChange }: FitNoProps) => {
             </button>
           }
         />
-        <Link href={href} prefetch={false} className="py-2.5 text-sm font-bold text-[#C0092A]">
+        <Link href={href} prefetch={false} onClick={() => trackFitClick("parts")} className="py-2.5 text-sm font-bold text-[#C0092A]">
           {category
             ? t("fit.partsInCategory", { category: categoryLabel(category, locale), car: carName })
             : t("fit.allParts", { car: carName })}
