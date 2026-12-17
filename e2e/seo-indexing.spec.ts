@@ -44,3 +44,15 @@ test.describe("індексація сторінок «категорія + мо
     expect(isNoindex(await (await request.get(emptyPath!)).text())).toBe(true);
   });
 });
+
+test("товар у будь-якій мові віддає Google українську сторінку: canonical на неї і без noindex", async ({ request, catalog }) => {
+  const ukrainian = `/product/${catalog.productSlug}`;
+
+  for (const path of [ukrainian, `/ru${ukrainian}`, `/pl${ukrainian}?from=%2Fpl%2Fcategories%2F${catalog.categorySlug}`]) {
+    const html = await (await request.get(path)).text();
+    const canonical = html.match(/rel="canonical" href="([^"]*)"/)?.[1] ?? "";
+
+    expect(new URL(canonical).pathname, path).toBe(ukrainian);
+    expect(isNoindex(html), path).toBe(false);
+  }
+});

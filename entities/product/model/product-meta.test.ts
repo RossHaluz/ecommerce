@@ -62,7 +62,10 @@ describe("buildProductMeta", () => {
     const meta = buildProductMeta({ ...product, isArchived: true });
     expect(meta.robots).toEqual({ index: false, follow: true });
     expect(meta.description).toContain("продано");
-    expect(buildProductMeta(product)).not.toHaveProperty("robots");
+  });
+
+  it("states index explicitly for a part on sale, so the /pl layout's noindex never reaches a product page", () => {
+    expect(buildProductMeta(product).robots).toEqual({ index: true, follow: true });
   });
 
   it("keeps a part sold within 60 days in the index, still saying it is sold", () => {
@@ -70,7 +73,7 @@ describe("buildProductMeta", () => {
       { ...product, isArchived: true, archivedAt: "2026-11-20T10:00:00Z" },
       new Date("2026-11-30T10:00:00Z"),
     );
-    expect(meta).not.toHaveProperty("robots");
+    expect(meta.robots).toEqual({ index: true, follow: true });
     expect(meta.description).toContain("продано");
   });
 

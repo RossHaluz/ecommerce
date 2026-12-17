@@ -47,7 +47,7 @@ const categoryModels = ({ categories, products, modelLines }: SitemapCatalog) =>
 /**
  * Окремий sitemap на кожен тип сторінок — Search Console показує індексацію по кожному файлу, тож видно,
  * чи потрапляють в індекс товари, а чи лише категорії. Новий тип — новий рядок тут.
- * Товарів у /ru немає: вони noindex (PRODUCT_INDEXED_LOCALES).
+ * Товарів у /ru немає: їхній canonical — українська сторінка (ukrainianOriginalAlternates).
  */
 export const SITEMAP_SECTIONS = {
   pages,
