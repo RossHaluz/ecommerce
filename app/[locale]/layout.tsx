@@ -26,8 +26,6 @@ import ScrollUp from "@/components/scroll-up";
 import { HideBarsOnScroll } from "@/features/scroll-bars";
 import ContactsWidget from "@/components/contacts-widget";
 import { ChannelPrompt } from "@/features/channel-prompt";
-import { GoogleOneTap } from "@/features/auth";
-import { PushPrompt } from "@/features/push-notifications";
 import { ModelRating } from "@/features/model-rating";
 import { CityPicker } from "@/features/city";
 import { FavoritesSync } from "@/features/favorites/components/favorites-sync";
@@ -54,12 +52,6 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-/**
- * hreflang будується з INDEXED_LOCALES, а не перелічується руками.
- *
- * `x-default` вказує на українську версію: вона на корені, тому саме її Google
- * має показувати відвідувачу, чия мова не збігається ні з якою нашою.
- */
 export async function generateMetadata({
   params,
 }: {
@@ -113,8 +105,7 @@ const LocaleLayout = async ({
                 <HideBarsOnScroll />
                 <ContactsWidget />
                 <ChannelPrompt />
-                <GoogleOneTap />
-                <PushPrompt />
+                {/* GoogleOneTap and PushPrompt paused 18–25.12: site orders stopped right after they shipped on 14.12; restore or delete them then (REFACTOR_SEO_PLAN.md). */}
                 <ModelRating />
                 <CityPicker />
                 <FavoritesSync />
