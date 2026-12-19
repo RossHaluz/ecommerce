@@ -1,5 +1,4 @@
 import NotFoundItems from "@/components/not-found-items";
-import { getCategoryByModel, getModelDetails } from "@/actions/get-data";
 import { getModelFamilies } from "@/lib/api";
 import { withModelLinesFirst } from "@/lib/seo/covering-model-lines";
 import { SeoText } from "@/components/seo/seo-text";
@@ -14,6 +13,7 @@ import { FaqSection } from "@/components/seo/faq-section";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
 import { requirePageInRange } from "@/features/catalog/server/list-page";
 import { CatalogBreadcrumbJsonLd } from "@/components/seo/catalog-breadcrumb-json-ld";
+import { loadCategoryModel } from "./load-category-model";
 
 const Products = dynamic(() => import("@/app/[locale]/(routes)/_components/products"), {
   ssr: true,
@@ -31,39 +31,33 @@ interface CategoryModelListingProps {
 export const CategoryModelListing = async ({ locale, categoryId, modelName, page = 1 }: CategoryModelListingProps) => {
   // Без цього getTranslations читає мову з headers() і сторінка стає динамічною.
   setRequestLocale(locale);
-  const [category, model, t, modelLines] = await Promise.all([
-    getCategoryByModel({ categoryId, modelName, page: String(page) }),
-    getModelDetails(modelName),
+  const [[category, model], t, modelLines] = await Promise.all([
+    loadCategoryModel(categoryId, modelName, page),
     getTranslations(),
     getModelFamilies(),
   ]);
 
   const first = toProductPage(category, page);
   requirePageInRange(page, first.totalPages);
-  const productCount = category?.meta?.totalItem ?? first.products.length;
-  const seo =
-    category?.category?.name && model?.name
-      ? await getCategoryModelSeo({
-          locale,
-          categorySlug: categoryId,
-          categoryName: category.category.name,
-          modelName: model.name,
-          productCount,
-        })
-      : null;
+  const productCount = category.meta?.totalItem ?? first.products.length;
+  const seo = await getCategoryModelSeo({
+    locale,
+    categorySlug: categoryId,
+    categoryName: category.category.name,
+    modelName: model.name,
+    productCount,
+  });
   // Порожня пара не індексується — FAQ там нікому не потрібен; на сторінках 2+ він був би дублем.
-  const faq = page === 1 && seo && first.products.length ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
-  const aboutText = page === 1 && seo ? categoryModelSeoText(locale, categoryId, modelName) : undefined;
+  const faq = page === 1 && first.products.length ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
+  const aboutText = page === 1 ? categoryModelSeoText(locale, categoryId, modelName) : undefined;
 
   return (
-    <MainSection title={seo?.h1 ?? t("common.allPartsTitle")} page={page}>
-      {seo && (
-        <CatalogBreadcrumbJsonLd
-          locale={locale}
-          category={{ label: seo.category, slug: categoryId }}
-          model={{ label: seo.model, slug: modelName }}
-        />
-      )}
+    <MainSection title={seo.h1} page={page}>
+      <CatalogBreadcrumbJsonLd
+        locale={locale}
+        category={{ label: seo.category, slug: categoryId }}
+        model={{ label: seo.model, slug: modelName }}
+      />
       {first.products.length ? (
         <Products
           products={first.products}
@@ -77,7 +71,7 @@ export const CategoryModelListing = async ({ locale, categoryId, modelName, page
       ) : (
         <NotFoundItems text={t("filters.notFoundInCategory")} />
       )}
-      {seo && category?.related && (
+      {category.related && (
         <RelatedLinks
           related={{ ...category.related, models: withModelLinesFirst(category.related.models, modelLines) }}
           categorySlug={categoryId}
@@ -86,7 +80,7 @@ export const CategoryModelListing = async ({ locale, categoryId, modelName, page
           modelsTitle={t("seo.relatedModelsTitle", { category: seo.category })}
         />
       )}
-      {seo && aboutText && <SeoText title={t("seo.aboutTitle", { subject: seo.h1 })} text={aboutText} />}
+      {aboutText && <SeoText title={t("seo.aboutTitle", { subject: seo.h1 })} text={aboutText} />}
       {faq && <FaqSection title={t("seo.faqTitle")} items={faq} />}
     </MainSection>
   );

@@ -22,7 +22,7 @@ export {
   type ProductListParams,
 } from "./products";
 
-export { fetchModels, getModels, fetchModelDetails, getModelDetails, fetchModelFamilies, getModelFamilies } from "./models";
+export { fetchModels, getModels, fetchModelDetails, fetchModelFamilies, getModelFamilies } from "./models";
 export { getCurrentUser, updateUser, getAccountOverview, getAccountOrders, getAccountOrder } from "./account";
 export { createOrder } from "./orders";
 export { putAccountFavorite, deleteAccountFavorite, mergeAccountFavorites } from "./favorites";
