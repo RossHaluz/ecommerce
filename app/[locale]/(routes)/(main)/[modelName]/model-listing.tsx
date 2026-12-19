@@ -1,11 +1,8 @@
-import { getProductsByModel } from "@/actions/get-data";
 import MainSection from "@/components/main-section";
 import NotFoundItems from "@/components/not-found-items";
 import { toProductPage } from "@/features/catalog/fetch-product-page";
 import dynamic from "next/dynamic";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { fetchModelDetails } from "@/lib/api";
-import { notFoundOn404 } from "@/lib/api/not-found-on-404";
 import { RelatedCategoryLinks } from "@/components/seo/related-category-links";
 import { ModelLineSection } from "@/components/seo/model-line-section";
 import { brandedModelName } from "@/lib/seo/model-brand";
@@ -18,6 +15,7 @@ import { requirePageInRange } from "@/features/catalog/server/list-page";
 import { SearchPhrases } from "@/components/seo/search-phrases";
 import { CatalogBreadcrumbJsonLd } from "@/components/seo/catalog-breadcrumb-json-ld";
 import { modelRussianPhrases } from "@/lib/seo/russian-search-phrases";
+import { loadModelPage } from "./load-model-page";
 
 const Products = dynamic(() => import("../../_components/products"), {
   ssr: true,
@@ -34,15 +32,11 @@ interface ModelListingProps {
 export const ModelListing = async ({ locale, modelName, page = 1 }: ModelListingProps) => {
   // Без цього getTranslations читає мову з headers() і сторінка стає динамічною.
   setRequestLocale(locale);
-  const [model, products, t] = await Promise.all([
-    fetchModelDetails(modelName).catch(notFoundOn404),
-    getProductsByModel({ pageSize: 52, modelName, page: String(page) }),
-    getTranslations(),
-  ]);
+  const [[model, products], t] = await Promise.all([loadModelPage(modelName, page), getTranslations()]);
 
   const first = toProductPage(products, page);
   requirePageInRange(page, first.totalPages);
-  const productCount = products?.meta?.totalProducts ?? first.products.length;
+  const productCount = products.meta?.totalProducts ?? first.products.length;
   const seo = await getModelSeo({ locale, modelName: model.name, productCount });
   // FAQ — лише на першій сторінці: на тридцяти однакових Google бачить дублі.
   const faq = page === 1 && first.products.length ? await getCatalogFaq({ locale, subject: seo.h1, count: productCount }) : null;
@@ -68,7 +62,7 @@ export const ModelListing = async ({ locale, modelName, page = 1 }: ModelListing
         <NotFoundItems text={t("filters.notFoundInCategory")} />
       )}
       <ModelLineSection locale={locale} model={model} />
-      {products?.related && (
+      {products.related && (
         <div className="mt-6">
           <RelatedCategoryLinks
             title={t("seo.modelCategoriesTitle", { model: seo.model })}
