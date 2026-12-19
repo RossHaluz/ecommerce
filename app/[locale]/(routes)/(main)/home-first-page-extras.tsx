@@ -8,6 +8,7 @@ import { SearchPhrases } from "@/components/seo/search-phrases";
 import { CATALOG_RUSSIAN_PHRASES } from "@/lib/seo/russian-search-phrases";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildStoreJsonLd } from "@/lib/seo/store-json-ld";
+import { buildWebsiteJsonLd } from "@/lib/seo/website-json-ld";
 import { SITE_URL } from "@/lib/seo/site-url";
 import type { Category, Model } from "@/lib/types";
 
@@ -29,6 +30,7 @@ export const HomeFirstPageExtras = async ({ locale, productCount, models, catego
 
   return (
     <>
+      <JsonLd data={buildWebsiteJsonLd(SITE_URL)} />
       <JsonLd data={buildStoreJsonLd(SITE_URL)} />
       <CatalogShortcuts
         models={models}
