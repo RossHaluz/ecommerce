@@ -45,6 +45,13 @@ test.describe("індексація сторінок «категорія + мо
   });
 });
 
+test("перемикач мови веде на справжні адреси, а не на редирект /uk/", async ({ page, catalog }) => {
+  await page.goto(`/ru/categories/${catalog.categorySlug}`);
+
+  await expect(page.locator(`a[hreflang="uk-UA"][href="/categories/${catalog.categorySlug}"]`).first()).toBeAttached();
+  await expect(page.locator('a[href="/uk"], a[href^="/uk/"], a[href^="/uk?"]')).toHaveCount(0);
+});
+
 test("товар у будь-якій мові віддає Google українську сторінку: canonical на неї і без noindex", async ({ request, catalog }) => {
   const ukrainian = `/product/${catalog.productSlug}`;
 

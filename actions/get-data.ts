@@ -71,8 +71,6 @@ export const getProductsByModel = (data: ListPage & { searchValue?: string; mode
 
 export const getModels = () => api.getModels();
 
-export const getModelDetails = (model: string) => api.getModelDetails(model);
-
 export const getCurrentUser = () => api.getCurrentUser();
 
 export const getAccountOverview = (locale: string) => api.getAccountOverview(locale);

@@ -30,6 +30,3 @@ export function fetchModelDetails(modelSlug: string) {
     tags: [CACHE_TAGS.models],
   });
 }
-
-export const getModelDetails = (modelSlug: string) =>
-  orNull("modelDetails", fetchModelDetails(modelSlug));

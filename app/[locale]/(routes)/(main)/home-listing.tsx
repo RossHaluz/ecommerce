@@ -1,4 +1,4 @@
-import { getAllProducts, getCategories, getModels } from "@/actions/get-data";
+import { getCategories, getModels } from "@/actions/get-data";
 import MainSection from "@/components/main-section";
 import NotFoundItems from "@/components/not-found-items";
 import dynamic from "next/dynamic";
@@ -8,6 +8,7 @@ import { getPageSeo } from "@/lib/seo/page-seo";
 import { requirePageInRange } from "@/features/catalog/server/list-page";
 import { HomeFirstPageExtras } from "./home-first-page-extras";
 import { localizeCategoryTree } from "@/entities/category/model/category-names/localized-category-name";
+import { loadHomeProducts } from "./load-home-products";
 
 const Products = dynamic(() => import("../_components/products"), {
   ssr: true,
@@ -19,7 +20,7 @@ export const HomeListing = async ({ locale, page = 1 }: { locale: string; page?:
   // Без цього getTranslations читає мову з headers() і сторінка стає динамічною.
   setRequestLocale(locale);
   const [data, t, seo, models, categories] = await Promise.all([
-    getAllProducts({ pageSize: 52, page: String(page) }),
+    loadHomeProducts(page),
     getTranslations(),
     getPageSeo(locale, "home"),
     getModels(),
@@ -39,7 +40,7 @@ export const HomeListing = async ({ locale, page = 1 }: { locale: string; page?:
       {page === 1 && (
         <HomeFirstPageExtras
           locale={locale}
-          productCount={data?.meta?.totalProducts ?? first.products.length}
+          productCount={data.meta?.totalProducts ?? first.products.length}
           models={models ?? []}
           categories={localizeCategoryTree(categories ?? [], locale)}
         />

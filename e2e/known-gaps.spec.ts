@@ -18,10 +18,13 @@ test.describe("відомі дефекти (фіксуємо як є)", () => {
   test("вигадані товар, категорія, модель дають 404, футер на них не посилається", async ({
     page,
     request,
+    catalog,
   }) => {
     for (const path of [
       "/product/takogo-tovaru-ne-isnuye-12345",
       "/categories/vygadana-kategoriya-12345",
+      // Until 19.12 this was a 200 with an empty noindex list: a soft 404 Google kept crawling.
+      `/categories/${catalog.categorySlug}/vygadana-model-12345`,
       "/about-us",
       "/delivary-payment",
     ]) {
