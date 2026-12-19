@@ -5,6 +5,7 @@ import {
   TELEGRAM_CHANNEL_URL,
   TIKTOK_URL,
 } from "@/entities/store/model/contacts";
+import { SITE_NAME } from "./site-name";
 
 const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 
@@ -16,7 +17,7 @@ export const buildStoreJsonLd = (siteUrl: string) => ({
   "@context": "https://schema.org",
   "@type": "AutoPartsStore",
   "@id": `${siteUrl}/#store`,
-  name: "Audiparts",
+  name: SITE_NAME,
   url: `${siteUrl}/`,
   foundingDate: "2021",
   telephone: MAIN_PHONE.tel,

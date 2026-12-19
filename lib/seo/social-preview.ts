@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { DEFAULT_LOCALE, LOCALE_HTML_LANG, isLocale } from "@/i18n/locales";
-
-const SITE_NAME = "Audiparts";
+import { SITE_NAME } from "./site-name";
 
 export interface PreviewImage {
   url: string;
