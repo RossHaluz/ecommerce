@@ -22,31 +22,35 @@ const modelSlugs = (product: CatalogPlacement) =>
 const categorySlugById = (categories: CategoryNode[]) =>
   new Map(flattenCategories(categories).map((category) => [category.id, category.category_name]));
 
-/**
- * Пари «категорія + модель», де є хоча б один товар. Як і бекенд, рахуємо
- * лише пряму прив'язку товару до категорії: батьківська категорія не
- * успадковує товари підкатегорій.
- */
-export function categoryModelPaths(
-  products: CatalogPlacement[],
-  categories: CategoryNode[]
-): string[] {
-  const slugById = categorySlugById(categories);
-  const paths = new Set<string>();
+const unique = (paths: string[]) => Array.from(new Set(paths));
 
-  for (const product of products) {
-    for (const { categoryId } of product.categories ?? []) {
-      const categorySlug = slugById.get(categoryId);
-      if (!categorySlug) continue;
-      for (const modelSlug of modelSlugs(product)) {
-        paths.add(`/categories/${categorySlug}/${modelSlug}`);
-      }
-    }
-  }
-  return Array.from(paths);
+/** Як і бекенд, рахуємо лише пряму прив'язку товару до категорії: батьківська не успадковує товари підкатегорій. */
+const categorySlugsOf = (slugById: Map<string, string>, product: CatalogPlacement) =>
+  (product.categories ?? []).map(({ categoryId }) => slugById.get(categoryId)).filter((slug): slug is string => Boolean(slug));
+
+/** Пари «категорія + модель», де стоїть товар. */
+export const categoryModelPathsOf = (categories: CategoryNode[]) => {
+  const slugById = categorySlugById(categories);
+  return (product: CatalogPlacement): string[] =>
+    categorySlugsOf(slugById, product).flatMap((categorySlug) =>
+      modelSlugs(product).map((modelSlug) => `/categories/${categorySlug}/${modelSlug}`)
+    );
+};
+
+/** Сторінки категорій, де стоїть товар. */
+export const categoryPathsOf = (categories: CategoryNode[]) => {
+  const slugById = categorySlugById(categories);
+  return (product: CatalogPlacement): string[] => categorySlugsOf(slugById, product).map((slug) => `/categories/${slug}`);
+};
+
+export const modelPathsOf = (product: CatalogPlacement): string[] => modelSlugs(product).map((slug) => `/${slug}`);
+
+/** Пари «категорія + модель», де є хоча б один товар. */
+export function categoryModelPaths(products: CatalogPlacement[], categories: CategoryNode[]): string[] {
+  return unique(products.flatMap(categoryModelPathsOf(categories)));
 }
 
 /** Сторінки моделей, у яких є хоча б один товар. */
 export function modelPaths(products: CatalogPlacement[]): string[] {
-  return Array.from(new Set(products.flatMap(modelSlugs).map((slug) => `/${slug}`)));
+  return unique(products.flatMap(modelPathsOf));
 }
