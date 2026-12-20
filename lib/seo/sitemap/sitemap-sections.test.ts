@@ -58,6 +58,29 @@ describe("SITEMAP_SECTIONS", () => {
     expect(paths(SITEMAP_SECTIONS["category-models"](catalog))).toEqual(["/categories/fary/q7-4m", "/categories/fary/q7"]);
   });
 
+  it("lists: the day their newest product changed; info pages and lists without a dated product get none", () => {
+    const fresh = { product_name: "fara-q7-nova", categories: [{ categoryId: "c2" }], models: [{ model: { modelName: "q7-4m" } }], updatedAt: "2026-12-18T10:00:00Z" };
+    const undated = { product_name: "reshitka-a6", categories: [{ categoryId: "c5" }], models: [{ model: { modelName: "a6-c7" } }], updatedAt: "not a date" };
+    const lists = { ...catalog, products: [...catalog.products, fresh, undated] };
+    const lastmods = (entries: { path: string; lastmod?: string }[]) => Object.fromEntries(entries.map(({ path, lastmod }) => [path, lastmod]));
+
+    expect(lastmods(SITEMAP_SECTIONS.pages(lists))).toMatchObject({
+      "/": "2026-12-18",
+      "/vin": undefined,
+      "/categories/optyka": undefined,
+      "/categories/fary": "2026-12-18",
+      "/q7-4m": "2026-12-18",
+      "/q7": "2026-12-18",
+      "/a6-c7": undefined,
+    });
+    expect(lastmods(SITEMAP_SECTIONS["category-models"](lists))).toEqual({
+      "/categories/fary/q7-4m": "2026-12-18",
+      "/categories/fary/q7": "2026-12-18",
+      "/categories/reshitky-radiatora/a6-c7": undefined,
+    });
+    expect(SITEMAP_SECTIONS["ru-category-models"](lists)[0]).toEqual({ path: "/ru/categories/fary/q7-4m", lastmod: "2026-12-18" });
+  });
+
   it("products: every product, with the day it changed and its photos for Google Images", () => {
     expect(SITEMAP_SECTIONS.products(catalog)).toEqual([
       {

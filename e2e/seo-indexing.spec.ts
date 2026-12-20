@@ -63,3 +63,10 @@ test("товар у будь-якій мові віддає Google україн�
     expect(isNoindex(html), path).toBe(false);
   }
 });
+
+test("головна називає сайт для видачі Google розміткою WebSite", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  const jsonLd = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), ([, json]) => JSON.parse(json));
+
+  expect(jsonLd).toContainEqual(expect.objectContaining({ "@type": "WebSite", name: "Audiparts" }));
+});
