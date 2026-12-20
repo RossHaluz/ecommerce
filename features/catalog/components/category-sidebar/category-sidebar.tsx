@@ -5,13 +5,15 @@ import { useTranslations } from "next-intl";
 import { useCategories } from "../../hooks/use-categories";
 import { categoryHref } from "../../lib/category-href";
 import { activeCategory } from "../../lib/active-category";
+import { categoriesWithProducts } from "../../lib/categories-with-products";
 import { CategorySidebarLink } from "./category-sidebar-link";
 
 /** Справжні посилання (їх бачить Google), поточна категорія розгорнута — видно, де ти і що поруч. */
-export const CategorySidebar = () => {
+export const CategorySidebar = ({ modelCategories }: { modelCategories?: string[] }) => {
   const t = useTranslations("nav");
-  const { data: categories = [], isPending } = useCategories();
+  const { data: allCategories = [], isPending } = useCategories();
   const params = useParams<{ categoryId?: string; modelName?: string }>();
+  const categories = categoriesWithProducts(allCategories, modelCategories, params?.categoryId);
   const { root, child, grandchild } = activeCategory(categories, params?.categoryId);
   const hrefOf = (slug: string) => categoryHref(slug, params?.modelName);
 

@@ -12,7 +12,15 @@ import { SortSelect, SortSelectPlaceholder } from "./sort-select";
 
 /** Модель і фільтри прилипають під шапкою: що звужує список, видно й змінюється з будь-якого місця. */
 // withCategories: у пошуку чипи розділів каталогу не про запит — там свої «Уточніть».
-export const ListToolbar = ({ withModel = true, withCategories = true }: { withModel?: boolean; withCategories?: boolean }) => (
+export const ListToolbar = ({
+  withModel = true,
+  withCategories = true,
+  modelCategories,
+}: {
+  withModel?: boolean;
+  withCategories?: boolean;
+  modelCategories?: string[];
+}) => (
   <>
     <div className={cn("sticky top-16 z-10 -mx-4 bg-[#F2F2F2]/95 px-4 py-2 backdrop-blur lg:top-20 lg:mx-0 lg:px-0", HIDE_UNDER_HEADER_ON_SCROLL)}>
       <div className="flex items-center gap-2 md:gap-3">
@@ -33,6 +41,6 @@ export const ListToolbar = ({ withModel = true, withCategories = true }: { withM
         </div>
       </div>
     </div>
-    {withCategories && <CategoryChips />}
+    {withCategories && <CategoryChips modelCategories={modelCategories} />}
   </>
 );
