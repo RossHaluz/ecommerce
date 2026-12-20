@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { CategorySidebar } from "@/features/catalog/components/category-sidebar/category-sidebar";
 import { ListHeading } from "@/features/catalog/components/list-heading";
 import { ListToolbar } from "@/features/catalog/components/list-toolbar/list-toolbar";
+import { ShareModelCategories } from "@/features/catalog/model-categories/share-model-categories";
 
 interface MainSectionProps {
   title: string;
@@ -20,6 +21,7 @@ interface MainSectionProps {
  */
 const MainSection: FC<MainSectionProps> = ({ children, title, page, shouldBeCategories = true, shouldBeModels = true, modelCategories }) => (
   <section className="container mb-6 mt-3 flex flex-col gap-3">
+    {modelCategories && <ShareModelCategories slugs={modelCategories} />}
     <ListHeading title={title} page={page} />
     <ListToolbar withModel={shouldBeModels} withCategories={shouldBeCategories} modelCategories={modelCategories} />
     <div className={cn("grid items-start gap-6", shouldBeCategories && "lg:grid-cols-[272px_minmax(0,1fr)]")}>
