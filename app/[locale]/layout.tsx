@@ -31,6 +31,7 @@ import { CityPicker } from "@/features/city";
 import { FavoritesSync } from "@/features/favorites/components/favorites-sync";
 import { NavigationProgress } from "@/components/navigation-progress";
 import { prefetchCatalog } from "@/features/catalog/prefetch-catalog";
+import { ModelCategoriesProvider } from "@/features/catalog/model-categories/model-categories-context";
 import { clientMessages } from "@/i18n/client-messages";
 import { fetchShopRate } from "@/lib/api/exchange-rate";
 import { ExchangeRateProvider } from "@/components/providers/exchange-rate-provider";
@@ -110,8 +111,10 @@ const LocaleLayout = async ({
                 <CityPicker />
                 <FavoritesSync />
 
-                <Header />
-                <main>{children}</main>
+                <ModelCategoriesProvider>
+                  <Header />
+                  <main>{children}</main>
+                </ModelCategoriesProvider>
                 <Footer />
                 <ToastContainer />
               </HydrationBoundary>

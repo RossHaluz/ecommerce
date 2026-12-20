@@ -4,7 +4,7 @@ import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useCategories } from "@/features/catalog";
+import { useMenuCategories } from "@/features/catalog";
 import { cn } from "@/lib/utils";
 import RenderCategoryItems from "@/components/render-category-items";
 import { LoginPanel } from "@/features/auth";
@@ -24,7 +24,7 @@ interface MobileMenuProps {
  */
 export const MobileMenu = ({ panel, onPanelChange, onClose }: MobileMenuProps) => {
   const t = useTranslations("a11y");
-  const { data: categories = [] } = useCategories();
+  const categories = useMenuCategories();
   const router = useRouter();
   const [isShown, setIsShown] = useState(false);
 

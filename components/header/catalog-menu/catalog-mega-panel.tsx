@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useCategories } from "@/features/catalog";
+import { useMenuCategories } from "@/features/catalog";
 import { categoryHref } from "@/features/catalog/lib/category-href";
 import type { Category } from "@/lib/types";
 import { CatalogRootList } from "./catalog-root-list";
 import { CatalogSubPane } from "./catalog-sub-pane";
 
 export const CatalogMegaPanel = ({ onNavigate }: { onNavigate: () => void }) => {
-  const { data: categories = [] } = useCategories();
+  const categories = useMenuCategories();
   const params = useParams<{ modelName?: string }>();
   const t = useTranslations("nav");
   const [activeId, setActiveId] = useState<string>();

@@ -1,3 +1,4 @@
+import type { APIRequestContext } from "@playwright/test";
 import { test, expect } from "./fixtures";
 
 const API = process.env.E2E_API_URL ?? "http://localhost:3005";
@@ -5,6 +6,11 @@ const STORE_ID = process.env.STORE_ID ?? "25a4ead9-5f7d-4d12-9a93-15ff69478aaa";
 
 const isNoindex = (html: string) =>
   /<meta name="robots" content="[^"]*noindex/.test(html);
+
+const modelWithParts = async (request: APIRequestContext): Promise<string> => {
+  const { data } = await (await request.get(`${API}/api/product/${STORE_ID}`)).json();
+  return data.products.find((p: any) => p.models?.[0]?.model?.modelName).models[0].model.modelName;
+};
 
 test.describe("індексація сторінок «категорія + модель»", () => {
   test("пара з товарами індексується", async ({ request }) => {
@@ -72,8 +78,7 @@ test("головна називає сайт для видачі Google розм
 });
 
 test("сторінка моделі не веде в порожні пари «категорія + модель»", async ({ request }) => {
-  const { data } = await (await request.get(`${API}/api/product/${STORE_ID}`)).json();
-  const model = data.products.find((p: any) => p.models?.[0]?.model?.modelName).models[0].model.modelName;
+  const model = await modelWithParts(request);
   const html = await (await request.get(`/${model}`)).text();
   const hrefs = Array.from(html.matchAll(/href="(\/categories\/[^/"]+\/([^/"?#]+))"/g))
     .filter(([, , modelSlug]) => modelSlug === model)
@@ -82,4 +87,36 @@ test("сторінка моделі не веде в порожні пари «�
 
   expect(pairs.length).toBeGreaterThan(0);
   for (const pair of pairs) expect(isNoindex(await (await request.get(pair)).text()), pair).toBe(false);
+});
+
+test("мега-меню на сторінці моделі веде лише в пари з запчастинами", async ({ page, request, isMobile }) => {
+  test.skip(isMobile, "мега-меню — на комп'ютері; телефон перевіряє своє меню");
+  const model = await modelWithParts(request);
+
+  await page.goto(`/${model}`);
+  await page.getByRole("button", { name: "Каталог", exact: true }).click();
+  const menu = page.getByRole("navigation", { name: "Каталог товарів" });
+  await expect(menu.getByRole("link").first()).toBeVisible();
+  const hrefs = await menu.locator(`a[href$="/${model}"]`).evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
+  const pairs = Array.from(new Set(hrefs));
+
+  expect(pairs.length).toBeGreaterThan(0);
+  for (const pair of pairs) expect(isNoindex(await (await request.get(pair)).text()), pair).toBe(false);
+});
+
+test("мобільне меню на сторінці моделі пропонує лише категорії з її запчастинами", async ({ page, request, isMobile }) => {
+  test.skip(!isMobile, "меню-шторка — на телефоні; комп'ютер перевіряє мега-меню");
+  const model = await modelWithParts(request);
+  const { data } = await (await request.get(`${API}/api/product/${STORE_ID}/model/${model}?pageSize=1`)).json();
+  const withParts = new Set(data.related.categories.map(({ name }: { name: string }) => name));
+
+  await page.goto(`/${model}`);
+  await page.getByRole("button", { name: "Меню" }).click();
+  await page.getByRole("button", { name: "Каталог товарів" }).click();
+  const topLevel = page.getByRole("dialog").locator("ul").first().locator(":scope > li > div > button:first-child");
+  await expect(topLevel.first()).toBeVisible();
+  const names = await topLevel.allInnerTexts();
+
+  expect(names.length).toBeGreaterThan(0);
+  for (const name of names) expect(withParts.has(name.trim()), name).toBe(true);
 });
