@@ -11,13 +11,17 @@ const PRIVATE_PATHS = ["/account", "/cart", "/checkout", "/search", "/success"];
 const LOCALE_PREFIXES = ["", ...LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).map((locale) => `/${locale}`)];
 const PRIVATE_DISALLOW = LOCALE_PREFIXES.flatMap((prefix) => PRIVATE_PATHS.map((path) => prefix + path));
 
+// ?_rsc= — дані Next.js для переходу за посиланням, не сторінка: боти, що рендерять JS, тягнуть їх prefetch-ем,
+// і кожен такий запит сервер рендерить (19.12: GoogleOther 683, InspectionTool 269, Reflectionbot 218; Googlebot — 4).
+export const RSC_PAYLOAD_DISALLOW = ["/*?_rsc=", "/*&_rsc="];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: PRIVATE_DISALLOW,
+        disallow: [...PRIVATE_DISALLOW, ...RSC_PAYLOAD_DISALLOW],
       },
       { userAgent: AI_TRAINING_BOTS, disallow: "/" },
     ],
