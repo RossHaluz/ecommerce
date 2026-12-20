@@ -43,7 +43,7 @@ export const ModelListing = async ({ locale, modelName, page = 1 }: ModelListing
   const aboutText = page === 1 ? modelSeoText(locale, modelName) : undefined;
 
   return (
-    <MainSection title={seo.h1} page={page}>
+    <MainSection title={seo.h1} page={page} modelCategories={products.related?.categories.map(({ category_name }) => category_name)}>
       <CatalogBreadcrumbJsonLd
         locale={locale}
         model={{ label: seo.model, slug: modelName }}

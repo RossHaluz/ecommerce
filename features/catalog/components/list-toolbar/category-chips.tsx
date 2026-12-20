@@ -6,6 +6,7 @@ import { Link } from "@/i18n/routing";
 import { useCategories } from "../../hooks/use-categories";
 import { categoryHref } from "../../lib/category-href";
 import { activeCategory, chipsBranch } from "../../lib/active-category";
+import { categoriesWithProducts } from "../../lib/categories-with-products";
 import { cn } from "@/lib/utils";
 
 const CHIP = "flex h-10 shrink-0 items-center rounded-full px-3.5 text-sm font-bold";
@@ -15,10 +16,11 @@ const chipTone = (isActive: boolean) => (isActive ? "bg-[#2E2E2E] text-white" : 
  * Телефон: на ПК для цього бічне меню. Усередині категорії з підкатегоріями — сусіди по ній
  * («Уся оптика · Фари · Ліхтарі»), а не знову весь каталог.
  */
-export const CategoryChips = () => {
+export const CategoryChips = ({ modelCategories }: { modelCategories?: string[] }) => {
   const t = useTranslations("nav");
-  const { data: categories = [] } = useCategories();
+  const { data: allCategories = [] } = useCategories();
   const params = useParams<{ categoryId?: string; modelName?: string }>();
+  const categories = categoriesWithProducts(allCategories, modelCategories, params?.categoryId);
   const { branch, current } = chipsBranch(activeCategory(categories, params?.categoryId));
   const hrefOf = (slug: string) => categoryHref(slug, params?.modelName);
 

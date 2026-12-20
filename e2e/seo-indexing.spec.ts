@@ -70,3 +70,16 @@ test("головна називає сайт для видачі Google розм
 
   expect(jsonLd).toContainEqual(expect.objectContaining({ "@type": "WebSite", name: "Audiparts" }));
 });
+
+test("сторінка моделі не веде в порожні пари «категорія + модель»", async ({ request }) => {
+  const { data } = await (await request.get(`${API}/api/product/${STORE_ID}`)).json();
+  const model = data.products.find((p: any) => p.models?.[0]?.model?.modelName).models[0].model.modelName;
+  const html = await (await request.get(`/${model}`)).text();
+  const hrefs = Array.from(html.matchAll(/href="(\/categories\/[^/"]+\/([^/"?#]+))"/g))
+    .filter(([, , modelSlug]) => modelSlug === model)
+    .map(([, href]) => href);
+  const pairs = Array.from(new Set(hrefs));
+
+  expect(pairs.length).toBeGreaterThan(0);
+  for (const pair of pairs) expect(isNoindex(await (await request.get(pair)).text()), pair).toBe(false);
+});

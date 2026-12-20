@@ -8,6 +8,7 @@ import { toProductPage } from "@/features/catalog/fetch-product-page";
 import dynamic from "next/dynamic";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { RelatedLinks } from "@/components/seo/related-links";
+import type { RelatedCategory } from "@/components/seo/related-category-links";
 import { getCategoryModelSeo } from "./category-model-seo";
 import { FaqSection } from "@/components/seo/faq-section";
 import { getCatalogFaq } from "@/lib/seo/catalog-faq";
@@ -52,7 +53,12 @@ export const CategoryModelListing = async ({ locale, categoryId, modelName, page
   const aboutText = page === 1 ? categoryModelSeoText(locale, categoryId, modelName) : undefined;
 
   return (
-    <MainSection title={seo.h1} page={page}>
+    // related.categories leaves out this page's category; the menu keeps it as the current one.
+    <MainSection
+      title={seo.h1}
+      page={page}
+      modelCategories={category.related?.categories.map(({ category_name }: RelatedCategory) => category_name)}
+    >
       <CatalogBreadcrumbJsonLd
         locale={locale}
         category={{ label: seo.category, slug: categoryId }}

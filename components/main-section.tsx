@@ -10,20 +10,22 @@ interface MainSectionProps {
   children: ReactNode;
   shouldBeCategories?: boolean;
   shouldBeModels?: boolean;
+  /** Slugs of the categories with this page's model's parts; without them the menu offers every category. */
+  modelCategories?: string[];
 }
 
 /**
  * Каркас сторінки списку, як у великих каталогах: панель моделі й фільтрів — на всю ширину й прилипає
  * під шапкою; категорії збоку прилипають під нею й гортаються своїм скролом, не відпускаючи товари.
  */
-const MainSection: FC<MainSectionProps> = ({ children, title, page, shouldBeCategories = true, shouldBeModels = true }) => (
+const MainSection: FC<MainSectionProps> = ({ children, title, page, shouldBeCategories = true, shouldBeModels = true, modelCategories }) => (
   <section className="container mb-6 mt-3 flex flex-col gap-3">
     <ListHeading title={title} page={page} />
-    <ListToolbar withModel={shouldBeModels} withCategories={shouldBeCategories} />
+    <ListToolbar withModel={shouldBeModels} withCategories={shouldBeCategories} modelCategories={modelCategories} />
     <div className={cn("grid items-start gap-6", shouldBeCategories && "lg:grid-cols-[272px_minmax(0,1fr)]")}>
       {shouldBeCategories && (
         <aside className="sticky top-[148px] hidden max-h-[calc(100vh-164px)] overflow-y-auto rounded-xl lg:block">
-          <CategorySidebar />
+          <CategorySidebar modelCategories={modelCategories} />
         </aside>
       )}
       <div className="flex min-w-0 flex-col gap-3">{children}</div>
