@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "../ui/form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import CustomInputMask from "@/utils/phone-mask";
+import { UA_PHONE_MASK } from "@/lib/format/ua-phone";
 import { cn } from "@/lib/utils";
 import { Textarea } from "../ui/textarea";
 import { Input } from "../ui/input";
@@ -81,7 +82,7 @@ const SearchVinForm: FC<SearchVinFormProps> = ({ setIsSuccess }) => {
                 </FormLabel>
                 <FormControl>
                   <CustomInputMask
-                    mask="+380 999 99 99 99"
+                    mask={UA_PHONE_MASK}
                     type="tel"
                     inputMode="tel"
                     autoComplete="tel"
