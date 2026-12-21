@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "../ui/button"
 import { Input } from "../ui/input"
 import CustomInputMask from "@/utils/phone-mask"
-import { UA_PHONE_PATTERN } from "@/lib/format/ua-phone"
+import { UA_PHONE_MASK, UA_PHONE_PATTERN } from "@/lib/format/ua-phone"
 import { cn } from "@/lib/utils"
 import { toast } from "react-toastify"
 import { Dispatch, FC, SetStateAction } from "react"
@@ -60,8 +60,8 @@ const CallMeForm: FC<CallMeFormProps> = ({ setIsSuccess }) => {
                 </FormLabel>
                 <FormControl>
                   <CustomInputMask
-                    mask="+380 999 99 99 99"
-                    placeholder="+380 999 99 99 99"
+                    mask={UA_PHONE_MASK}
+                    placeholder={UA_PHONE_MASK}
                     {...field}
                     className={cn(
                       "py-3 lg:py-2 px-[15px] bg-[#FFFDFD] text-[#484848] text-sm lg:text-base lg:font-semibold border border-solid rounded-[5px]",

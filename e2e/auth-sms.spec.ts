@@ -49,8 +49,14 @@ test.describe("вхід через SMS", () => {
     await typePhone(page, "67383");
     await page.getByRole("button", { name: "Отримати код" }).click();
 
-    await expect(page.getByText("Введіть номер повністю")).toBeVisible();
+    await expect(page.getByText("Перевірте номер: одразу код оператора, без нуля — наприклад 67 123 45 67")).toBeVisible();
     expect(requests).toBe(0);
+  });
+
+  test("нуль, набраний за звичкою першим, поле відкидає — номер виходить правильний", async ({ page }) => {
+    await openFromHeader(page);
+    await typePhone(page, "0673834283");
+    await expect(page.getByLabel("Номер телефону")).toHaveValue("67 383 42 83");
   });
 
   test("невірний код, потім правильний, ім'я «Пропустити» — людина в системі", async ({ page, context }) => {
