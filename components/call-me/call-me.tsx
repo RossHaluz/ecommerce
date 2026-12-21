@@ -1,17 +1,11 @@
 'use client'
-import React, { Dispatch, FC, SetStateAction, useState } from 'react'
+import { Dispatch, FC, SetStateAction } from 'react'
+import { useTranslations } from 'next-intl';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
 import { PhoneIncomingIcon } from 'lucide-react';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import CallMeForm from './call-me-form';
+import { Dialog, DialogTrigger } from "@/components/ui/dialog";
+import CallMeDialogContent from './call-me-dialog-content';
 import { useIsSmallScreen } from '@/hooks/useIsSmallScreen';
 
 interface CallMeProps {
@@ -23,8 +17,8 @@ interface CallMeProps {
 
 const CallMe: FC<CallMeProps> = ({ isOpen, setShowMore, showMore, setIsOpen }) => {
   const isMobile = useIsSmallScreen(1280);
-  const [isSuccess, setIsSuccess] = useState(false)
-  
+  const t = useTranslations("contact");
+
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -52,7 +46,7 @@ const CallMe: FC<CallMeProps> = ({ isOpen, setShowMore, showMore, setIsOpen }) =
                   showMore !== "callMe" && !isMobile,
               })}
             >
-              Перезвоніть мені
+              {t("callMe")}
             </span>
 
             <div
@@ -64,21 +58,7 @@ const CallMe: FC<CallMeProps> = ({ isOpen, setShowMore, showMore, setIsOpen }) =
           </div>
         </Button>
       </DialogTrigger>
-      <DialogContent className="bg-white">
-        <div className="flex flex-col gap-3">
-          <DialogHeader className="flex flex-col gap-3">
-            <DialogTitle className="font-bold">
-              {isSuccess ? "Дякуємо за Ваше звернення!" : "Передзвоніть мені"}
-            </DialogTitle>
-            <DialogDescription>
-              {isSuccess
-                ? "Найближчим часом наш консультант зв'яжеться з вами."
-                : "Є питання чи потрібна консультація? Залиште свій номер телефону і ми вам передзвонимо."}
-            </DialogDescription>
-          </DialogHeader>
-          {!isSuccess && <CallMeForm setIsSuccess={setIsSuccess} />}
-        </div>
-      </DialogContent>
+      <CallMeDialogContent />
     </Dialog>
   );
 };
