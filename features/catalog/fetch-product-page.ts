@@ -30,25 +30,21 @@ export const toProductPage = (data: any, fallbackPage = 1): ProductPage => ({
   facets: data?.facets ?? [],
 });
 
-/** Одна сторінка списку для будь-якого зрізу каталогу. */
-export async function fetchProductPage(
-  { categoryId, modelId, searchParams }: ProductListSource,
-  page: number
-): Promise<ProductPage> {
+function fetchListData({ categoryId, modelId, searchParams }: ProductListSource, page: number) {
   const { searchValue } = searchParams;
   const common = { ...pickListQuery(searchParams), page: String(page) };
 
-  if (categoryId && modelId) {
-    return toProductPage(await getCategoryByModel({ ...common, categoryId, modelName: modelId, pageSize: "50" }), page);
-  }
-  if (categoryId) {
-    return toProductPage(await getCategoryDetails({ ...common, categoryId, pageSize: "50" }), page);
-  }
-  if (modelId) {
-    return toProductPage(await getProductsByModel({ ...common, modelName: modelId, searchValue, pageSize: 52 }), page);
-  }
-  if (searchValue) {
-    return toProductPage(await getSearchProducts({ ...common, searchValue }), page);
-  }
-  return toProductPage(await getAllProducts({ ...common, pageSize: 52 }), page);
+  if (categoryId && modelId) return getCategoryByModel({ ...common, categoryId, modelName: modelId, pageSize: "50" });
+  if (categoryId) return getCategoryDetails({ ...common, categoryId, pageSize: "50" });
+  if (modelId) return getProductsByModel({ ...common, modelName: modelId, searchValue, pageSize: 52 });
+  if (searchValue) return getSearchProducts({ ...common, searchValue });
+  return getAllProducts({ ...common, pageSize: 52 });
+}
+
+/** Одна сторінка списку для будь-якого зрізу каталогу. Кидає, якщо список не вдалося отримати. */
+export async function fetchProductPage(source: ProductListSource, page: number): Promise<ProductPage> {
+  const data = await fetchListData(source, page);
+  // Server Actions ковтають помилку бекенду (orNull) і віддають null — це збій, а не порожній список.
+  if (data == null) throw new Error("Product list is unavailable");
+  return toProductPage(data, page);
 }

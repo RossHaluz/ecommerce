@@ -82,7 +82,15 @@
     "somethingWentWrong": "Ups, coś poszło nie tak…",
     "showAll": "Zobacz wszystkie",
     "showMore": "Pokaż więcej",
-    "allPartsTitle": "Części do Audi"
+    "allPartsTitle": "Części do Audi",
+    "loadError": "Nie udało się wczytać produktów. Sprawdź internet i spróbuj ponownie.",
+    "retry": "Spróbuj ponownie"
+  },
+  "errorPage": {
+    "title": "Strona się nie wczytała",
+    "text": "Wygląda na problem z połączeniem albo chwilowy błąd po naszej stronie. Spróbuj ponownie albo przejdź na stronę główną lub do katalogu.",
+    "home": "Strona główna",
+    "catalog": "Do katalogu"
   },
   "a11y": {
     "scrollToTop": "Przewiń do góry",
