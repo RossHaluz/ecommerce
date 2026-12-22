@@ -34,5 +34,7 @@ export const useProductList = (
     initialData: isServerPage ? serverPage : undefined,
     placeholderData: isServerPage ? undefined : serverPage,
     getNextPageParam: (last) => (last.page < last.totalPages ? last.page + 1 : undefined),
+    // Три повтори за замовчуванням — ~7 с притемненого списку, перш ніж людина дізнається про збій.
+    retry: 1,
   });
 };
