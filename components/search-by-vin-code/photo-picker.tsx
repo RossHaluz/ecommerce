@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Camera } from "lucide-react";
-import { MAX_LEAD_PHOTOS, keepLeadPhotos } from "@/features/leads/lead-photo-limits";
+import { LEAD_PHOTO_TYPES, MAX_LEAD_PHOTOS, keepLeadPhotos } from "@/features/leads/lead-photo-limits";
 
 interface PhotoPickerProps {
   files: File[];
@@ -30,7 +30,7 @@ export const PhotoPicker = ({ files, onChange }: PhotoPickerProps) => {
           {t("filesAdd")}
           <input
             type="file"
-            accept="image/*"
+            accept={LEAD_PHOTO_TYPES.join(",")}
             multiple
             className="sr-only"
             onChange={(event) => pick(event.target.files ? Array.from(event.target.files) : [])}
