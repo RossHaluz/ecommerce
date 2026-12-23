@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { cn } from "@/lib/utils";
 import { buildBreadcrumbTrail, type Crumb } from "@/lib/breadcrumbs/build-breadcrumb-trail";
+import { isHomePath } from "@/lib/breadcrumbs/is-home-path";
 import { translatedCategoryName } from "@/entities/category/model/category-names/localized-category-name";
 import { useCategories } from "@/features/catalog";
 import { categoryNameBySlug } from "@/features/catalog/lib/category-name-by-slug";
@@ -34,7 +35,7 @@ const BreadcrumbsView: FC<{ searchValue?: string | null }> = ({ searchValue }) =
   });
 
   return (
-    <Breadcrumb className={cn({ hidden: pathname === "/" })}>
+    <Breadcrumb className={cn({ hidden: isHomePath(pathname, locale) })}>
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink href="/" aria-label={t("home")}>
