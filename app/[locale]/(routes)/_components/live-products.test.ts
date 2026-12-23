@@ -3,15 +3,8 @@ import React, { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-// Адреса після зміни сортування: сервер відрендерив першу сторінку без сортування, тож список вантажиться з клієнта.
-const address = { path: "/categories/optyka/q7-4m-2020-2024", query: "sortByPrice=asc" };
 const action = vi.fn();
 
-vi.mock("next/navigation", () => ({
-  useSearchParams: () => new URLSearchParams(address.query),
-  usePathname: () => address.path,
-  useRouter: () => ({ prefetch: vi.fn() }),
-}));
 vi.mock("next-intl", () => ({ useTranslations: (ns: string) => (key: string) => `${ns}.${key}` }));
 vi.mock("@/actions/get-data", () => ({
   getCategoryByModel: (...args: unknown[]) => action(...args),
@@ -37,6 +30,8 @@ import { LiveProducts } from "./live-products";
 (globalThis as { React?: typeof React }).React = React;
 
 const shown = { products: [{ id: "1", title: "Фара ліва", product_name: "fara-liva" }], page: 1, totalPages: 3, facets: [] };
+// Адреса після зміни сортування: сервер відрендерив першу сторінку без сортування, тож список вантажиться з клієнта.
+const sortedByPrice = { params: { page: 1, sortByPrice: "asc" }, search: "sortByPrice=asc" };
 
 const render = (client: QueryClient) =>
   renderToString(
@@ -46,6 +41,7 @@ const render = (client: QueryClient) =>
       createElement(LiveProducts, {
         scope: { categoryId: "optyka", modelId: "q7-4m-2020-2024" },
         firstPage: shown as never,
+        url: sortedByPrice,
       }),
     ),
   );
