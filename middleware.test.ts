@@ -39,5 +39,6 @@ describe("middleware: old ?from= addresses", () => {
   it("reaches the clean address in a single hop when ?from= meets another old form (?page=, /uk/)", () => {
     expect(follow("/categories/optyka?page=2&from=%2Fq7")).toEqual({ path: "/categories/optyka/page/2", hops: 1 });
     expect(follow("/uk/product/fara-8530?from=%2Fq7")).toEqual({ path: "/product/fara-8530", hops: 1 });
+    expect(follow("/ru/categories/optyka?page=2&from=%2Fq7")).toEqual({ path: "/ru/categories/optyka/page/2", hops: 1 });
   });
 });

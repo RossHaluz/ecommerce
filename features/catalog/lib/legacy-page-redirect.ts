@@ -1,6 +1,8 @@
+import { DEFAULT_LOCALE, LOCALES } from "@/i18n/locales";
 import { listPagePath, parsePageSegment } from "./list-page-path";
 
-const LOCALE_PREFIX = /^\/pl(?=\/|$)/;
+// /uk знімає defaultLocaleRedirect раніше в ланцюжку; тут лишаються мови з префіксом — і /ru, і /pl.
+const LOCALE_PREFIX = new RegExp(`^/(${LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).join("|")})(?=/|$)`);
 // Списки каталогу: головна, модель (/q7-4m-2015-2019), категорія й «категорія × модель».
 const CATALOG_LIST = /^\/$|^\/categories\/[^/]+(\/[^/]+)?$|^\/[^/]+$/;
 // Односегментні сторінки, що не є моделями; ?page у пошуку й кабінеті — їхній власний.
