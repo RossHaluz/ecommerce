@@ -17,6 +17,13 @@ describe("legacyPageRedirect", () => {
     expect(target("/pl?page=2")).toBe("/pl/page/2");
   });
 
+  it("knows every prefixed language, not only /pl", () => {
+    expect(target("/ru/categories/bampera?page=2")).toBe("/ru/categories/bampera/page/2");
+    expect(target("/ru/q7?page=3&gclid=G1")).toBe("/ru/q7/page/3?gclid=G1");
+    expect(target("/ru/categories/bampera/q7?page=1")).toBe("/ru/categories/bampera/q7");
+    expect(target("/ru/search?page=2")).toBeNull();
+  });
+
   it("sends page 1 and junk to the list itself", () => {
     expect(target("/categories/kryla?page=1")).toBe("/categories/kryla");
     expect(target("/q8-2024-?page=abc&stockStatus=in_stock")).toBe("/q8-2024-?stockStatus=in_stock");
