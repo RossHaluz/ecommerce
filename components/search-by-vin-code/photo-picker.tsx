@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Camera } from "lucide-react";
+import { MAX_LEAD_PHOTOS, keepLeadPhotos } from "@/features/leads/lead-photo-limits";
 
 interface PhotoPickerProps {
   files: File[];
@@ -11,6 +13,14 @@ interface PhotoPickerProps {
 /** Своя кнопка замість системного поля: браузер підписував його англійською («Choose files / No file chosen»). */
 export const PhotoPicker = ({ files, onChange }: PhotoPickerProps) => {
   const t = useTranslations("vin");
+  const [skipped, setSkipped] = useState(0);
+
+  const pick = (chosen: File[]) => {
+    const picked = keepLeadPhotos(chosen);
+    setSkipped(picked.skipped);
+    onChange(picked.kept);
+  };
+
   return (
     <div className="flex flex-col gap-1 text-sm font-medium text-[#484848]">
       {t("filesLabel")}
@@ -23,11 +33,17 @@ export const PhotoPicker = ({ files, onChange }: PhotoPickerProps) => {
             accept="image/*"
             multiple
             className="sr-only"
-            onChange={(event) => onChange(event.target.files ? Array.from(event.target.files) : [])}
+            onChange={(event) => pick(event.target.files ? Array.from(event.target.files) : [])}
           />
         </label>
         {files.length > 0 && <span className="text-[#6B6B6B]">{t("filesChosen", { count: files.length })}</span>}
       </div>
+      <span className="text-xs font-normal text-[#6B6B6B]">{t("filesHint", { max: MAX_LEAD_PHOTOS })}</span>
+      {skipped > 0 && (
+        <span role="status" className="text-xs text-red-600">
+          {t("filesSkipped", { count: skipped })}
+        </span>
+      )}
     </div>
   );
 };

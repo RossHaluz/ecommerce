@@ -593,6 +593,8 @@
     "filesLabel": "Фото деталі (необов’язково)",
     "filesAdd": "Додати фото",
     "filesChosen": "Вибрано фото: {count}",
+    "filesHint": "До {max} фото, кожне до 15 МБ",
+    "filesSkipped": "Не додано фото: {count} — понад ліміт",
     "submit": "Відправити"
   },
   "checkout": {
