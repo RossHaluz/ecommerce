@@ -593,8 +593,8 @@
     "filesLabel": "Фото детали (необязательно)",
     "filesAdd": "Добавить фото",
     "filesChosen": "Выбрано фото: {count}",
-    "filesHint": "До {max} фото, каждое до 15 МБ",
-    "filesSkipped": "Не добавлено фото: {count} — сверх лимита",
+    "filesHint": "JPG, PNG или WebP: до {max} фото, каждое до 15 МБ",
+    "filesSkipped": "Не добавлено фото: {count} — другой формат или сверх лимита",
     "submit": "Отправить"
   },
   "checkout": {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MAX_LEAD_PHOTOS, MAX_LEAD_PHOTO_BYTES, keepLeadPhotos } from "./lead-photo-limits";
 
-const photo = (name: string, size = 1024) => ({ name, size }) as File;
+const photo = (name: string, size = 1024, type = "image/jpeg") => ({ name, size, type }) as File;
 
 describe("keepLeadPhotos", () => {
   it("keeps every photo within the limits", () => {
@@ -20,5 +20,11 @@ describe("keepLeadPhotos", () => {
     const big = photo("big.jpg", MAX_LEAD_PHOTO_BYTES + 1);
     const ok = photo("ok.jpg", MAX_LEAD_PHOTO_BYTES);
     expect(keepLeadPhotos([big, ok])).toEqual({ kept: [ok], skipped: 1 });
+  });
+
+  it("keeps JPEG, PNG and WebP, and counts a format the server drops (HEIC) as skipped", () => {
+    const allowed = [photo("a.jpg"), photo("b.png", 1024, "image/png"), photo("c.webp", 1024, "image/webp")];
+    const heic = photo("d.heic", 1024, "image/heic");
+    expect(keepLeadPhotos([...allowed, heic])).toEqual({ kept: allowed, skipped: 1 });
   });
 });
