@@ -1,11 +1,11 @@
 "use client";
 import { FC, Suspense, type ReactNode } from "react";
 import type { CatalogScope } from "@/features/catalog";
-import type { ListParams } from "@/features/catalog/lib/list-params";
+import { DEFAULT_LIST_PARAMS, type ListParams } from "@/features/catalog/lib/list-params";
+import { WithUrlListParams } from "@/features/catalog/components/url-list-params/with-url-list-params";
 import { Product } from "@/lib/types";
 import type { SearchFacet } from "@/features/search/model/types";
 import { LiveProducts } from "./live-products";
-import { ProductListLayout } from "./product-list-layout";
 
 interface ProductsProps extends CatalogScope {
   products: Product[];
@@ -19,27 +19,19 @@ interface ProductsProps extends CatalogScope {
   facets?: SearchFacet[];
 }
 
-/**
- * Fallback — серверна сторінка: саме вона потрапляє в кешований HTML (і для
- * Google), а живий список, що читає адресу, підхоплює її після гідратації.
- */
+/** Кешований HTML (і Google) отримує серверну сторінку, а після гідратації список іде за адресою. */
 const Products: FC<ProductsProps> = ({ products, page, totalPages, renderedFor, categoryId, modelId, inline, facets }) => {
   const firstPage = { products, page: Number(page), totalPages: Number(totalPages), facets };
 
   return (
-    <Suspense
-      fallback={
-        <ProductListLayout
-          items={products}
-          page={firstPage.page}
-          totalPages={firstPage.totalPages}
-          canShowMore={firstPage.page < firstPage.totalPages}
-          inline={inline}
-        />
-      }
-    >
-      <LiveProducts scope={{ categoryId, modelId }} firstPage={firstPage} renderedFor={renderedFor} inline={inline} />
-    </Suspense>
+    <WithUrlListParams initial={renderedFor ?? DEFAULT_LIST_PARAMS}>
+      {(url) => (
+        // Нічого всередині не чекає — межа лише дає гідратувати 24 картки з паузами, а не одним довгим завданням.
+        <Suspense>
+          <LiveProducts scope={{ categoryId, modelId }} firstPage={firstPage} url={url} renderedFor={renderedFor} inline={inline} />
+        </Suspense>
+      )}
+    </WithUrlListParams>
   );
 };
 

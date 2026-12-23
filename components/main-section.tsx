@@ -1,4 +1,4 @@
-import type { FC, ReactNode } from "react";
+import { Suspense, type FC, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { CategorySidebar } from "@/features/catalog/components/category-sidebar/category-sidebar";
 import { ListHeading } from "@/features/catalog/components/list-heading";
@@ -27,7 +27,10 @@ const MainSection: FC<MainSectionProps> = ({ children, title, page, shouldBeCate
     <div className={cn("grid items-start gap-6", shouldBeCategories && "lg:grid-cols-[272px_minmax(0,1fr)]")}>
       {shouldBeCategories && (
         <aside className="sticky top-[148px] hidden max-h-[calc(100vh-164px)] overflow-y-auto rounded-xl lg:block">
-          <CategorySidebar modelCategories={modelCategories} />
+          {/* Окрема межа — гідратується після першого заходу, з паузами (TBT на ПК). */}
+          <Suspense>
+            <CategorySidebar modelCategories={modelCategories} />
+          </Suspense>
         </aside>
       )}
       <div className="flex min-w-0 flex-col gap-3">{children}</div>

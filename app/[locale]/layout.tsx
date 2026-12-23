@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Mulish } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
@@ -115,7 +116,10 @@ const LocaleLayout = async ({
                   <Header />
                   <main>{children}</main>
                 </ModelCategoriesProvider>
-                <Footer />
+                {/* Готова межа гідратується окремо й з паузами: футер не подовжує перше довге завдання (TBT). */}
+                <Suspense>
+                  <Footer />
+                </Suspense>
                 <ToastContainer />
               </HydrationBoundary>
               </ExchangeRateProvider>

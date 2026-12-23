@@ -4,7 +4,6 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
 import { fetchProductPage, type ProductPage } from "../fetch-product-page";
 import { DEFAULT_LIST_PARAMS, sameListParams, type ListParams } from "../lib/list-params";
-import { useListParams } from "./use-list-params";
 
 export interface CatalogScope {
   categoryId?: string;
@@ -19,9 +18,9 @@ export interface CatalogScope {
 export const useProductList = (
   scope: CatalogScope,
   firstPage: ProductPage,
+  params: ListParams,
   renderedFor: ListParams = DEFAULT_LIST_PARAMS
 ) => {
-  const params = useListParams();
   const source = { ...scope, searchParams: params };
   const serverPage = { pages: [firstPage], pageParams: [firstPage.page] };
   const isServerPage = sameListParams(params, renderedFor);
