@@ -11,6 +11,7 @@ export {
 export {
   fetchProducts,
   getProducts,
+  getFullCatalog,
   fetchProductsByModel,
   getProductsByModel,
   fetchProductDetails,

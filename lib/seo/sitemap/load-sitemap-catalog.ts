@@ -1,5 +1,5 @@
-import { getAllProducts, getCategories } from "@/actions/get-data";
-import { fetchModelFamilies } from "@/lib/api";
+import { getCategories } from "@/actions/get-data";
+import { fetchModelFamilies, getFullCatalog } from "@/lib/api";
 import type { SitemapCatalog } from "./sitemap-sections";
 
 /**
@@ -8,7 +8,7 @@ import type { SitemapCatalog } from "./sitemap-sections";
  */
 export async function loadSitemapCatalog(): Promise<SitemapCatalog> {
   // fetchModelFamilies кидає помилку сам — та сама причина, що й вище: краще стара версія, ніж файл без рядів.
-  const [categories, data, modelLines] = await Promise.all([getCategories(), getAllProducts({ pageSize: 10000 }), fetchModelFamilies()]);
+  const [categories, data, modelLines] = await Promise.all([getCategories(), getFullCatalog(), fetchModelFamilies()]);
   if (!categories?.length || !data?.products?.length) {
     throw new Error("sitemap: каталог не завантажився");
   }

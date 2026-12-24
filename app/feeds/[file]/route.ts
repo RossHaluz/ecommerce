@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getAllProducts, getCategories } from "@/actions/get-data";
+import { getCategories } from "@/actions/get-data";
+import { getFullCatalog } from "@/lib/api";
 import type { PassportTranslate } from "@/entities/product/model/product-passport";
 import { fetchShopRate } from "@/lib/api/exchange-rate";
 import { toMerchantFeedItem } from "@/entities/product/model/merchant-feed-item";
@@ -21,7 +22,7 @@ export async function GET(_request: Request, { params }: { params: { file: strin
   if (params.file !== MERCHANT_FEED) notFound();
 
   const [data, rate, categories, passportT] = await Promise.all([
-    getAllProducts({ pageSize: 10000 }),
+    getFullCatalog(),
     fetchShopRate(),
     getCategories(),
     // Фід один — для українського Google Shopping.
