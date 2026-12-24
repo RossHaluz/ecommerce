@@ -42,6 +42,38 @@ describe("buildProductPassport", () => {
     expect(passport.searchPhrases).toEqual([]);
   });
 
+  it("does not show a placeholder as the OE number", () => {
+    const passport = buildProductPassport({ ...headlight, catalog_number: "8MA" }, translator("uk"), { withRussianPhrases: true });
+
+    expect(passport.intro).toBe("Фара ліва matrix Q8 для Audi Q8 (2018–2023) — оригінальна вживана деталь.");
+    expect(passport.searchPhrases).toEqual(["фара Audi Q8 б/у"]);
+  });
+
+  it("calls a part the manager marked non-original a replacement, with a catalogue number instead of an OE number", () => {
+    const foglight = {
+      title: "фара протитуманна левая нова (не оригінал)",
+      catalog_number: "8T0941699B",
+      condition: "new" as const,
+      quantity: 1,
+      models: [{ model: { name: "Q5 8R" } }],
+    };
+
+    expect(buildProductPassport(foglight, translator("uk"), { withRussianPhrases: false }).intro).toBe(
+      "Фара протитуманна левая нова (не оригінал) для Audi Q5 8R — неоригінальна деталь (замінник), нова, каталожний номер 8T0941699B.",
+    );
+    expect(buildProductPassport(foglight, translator("pl"), { withRussianPhrases: false }).intro).toContain(
+      "nieoryginalna część (zamiennik), nowa",
+    );
+  });
+
+  it("does not add Audi to a part of another make that has no models", () => {
+    const starter = { title: "стартер ford", catalog_number: "CV6T11000AB", quantity: 1, models: [] };
+
+    expect(buildProductPassport(starter, translator("uk"), { withRussianPhrases: false }).intro).toBe(
+      "Стартер ford — оригінальна деталь, OE-номер CV6T11000AB.",
+    );
+  });
+
   it("says the part is on order or sold, as the shop holds it", () => {
     expect(buildProductPassport({ ...headlight, quantity: 0 }, translator("uk"), { withRussianPhrases: false }).stock).toMatchObject({
       state: "onOrder",

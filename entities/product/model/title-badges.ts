@@ -17,12 +17,15 @@ export const BADGE_KEYS: readonly BadgeKey[] = BADGES.map(({ key }) => key);
 
 export const isBadgeKey = (value: string): value is BadgeKey => BADGE_KEYS.includes(value as BadgeKey);
 
+// «дорест» / «до рест» — протилежна версія деталі, а не рестайлінг. Без lookbehind: старі iOS Safari на ньому падають.
+const PRE_FACELIFT = /до\s?рест\S*/g;
+
 // Більше трьох на фото вже не читаються.
 const MAX_BADGES = 3;
 
 /** Ключі бейджів для фото картки, у порядку важливості: сторона, тип, версія. */
 export const titleBadges = (title: string): BadgeKey[] => {
-  const lowered = title.toLowerCase();
+  const lowered = title.toLowerCase().replace(PRE_FACELIFT, "");
   return BADGES.filter(({ test }) => test.test(lowered))
     .map(({ key }) => key)
     .slice(0, MAX_BADGES);

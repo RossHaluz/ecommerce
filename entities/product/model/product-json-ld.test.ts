@@ -77,6 +77,15 @@ describe("buildProductJsonLd", () => {
     expect(buildProductJsonLd(fits())).toHaveProperty("brand");
   });
 
+  it("gives no brand to a non-original part or to another make's part without models", () => {
+    expect(buildProductJsonLd({ ...product, title: "фара протитуманна левая нова (не оригінал)" })).not.toHaveProperty("brand");
+    expect(buildProductJsonLd({ ...product, title: "стартер ford", models: [] })).not.toHaveProperty("brand");
+  });
+
+  it("does not claim a placeholder as the part number", () => {
+    expect(buildProductJsonLd({ ...product, catalog_number: "8MA" })).not.toHaveProperty("mpn");
+  });
+
   it("omits fields the product does not have", () => {
     const jsonLd = buildProductJsonLd({ title: "x", price: 1, quantity: 1 });
 

@@ -1,9 +1,10 @@
 import { usdToUah } from "@/lib/format/price";
-import { isAudiPart } from "./is-audi-part";
+import { partBrand } from "./part-brand";
 import { isInStock } from "./is-in-stock";
 import { productImageUrl } from "./product-image-url";
 import { MERCHANT_RETURN_POLICY } from "./merchant-return-policy";
 import { productTitle } from "./product-heading";
+import { realOeNumber } from "./oe-number";
 
 /** Лише поля товару, які потрібні розмітці. */
 export interface ProductJsonLdSource {
@@ -46,6 +47,8 @@ export function buildProductJsonLd(product: ProductJsonLdSource, usdToUahRate: n
   const images = (product.images ?? [])
     .map((image) => productImageUrl(image.url))
     .filter((url): url is string => url !== null);
+  const brand = partBrand(product);
+  const mpn = realOeNumber(product.catalog_number);
 
   return {
     "@context": "https://schema.org",
@@ -53,8 +56,8 @@ export function buildProductJsonLd(product: ProductJsonLdSource, usdToUahRate: n
     // Та сама назва, що в H1: Google звіряє розмітку з видимим текстом.
     name: productTitle(product.title),
     description: product.description || productTitle(product.title),
-    ...(isAudiPart(product.models) && { brand: { "@type": "Brand", name: "Audi" } }),
-    ...(product.catalog_number && { mpn: product.catalog_number }),
+    ...(brand && { brand: { "@type": "Brand", name: brand } }),
+    ...(mpn && { mpn }),
     ...(product.article && { sku: product.article }),
     ...(images.length > 0 && { image: images }),
     offers: {

@@ -107,6 +107,24 @@ describe("buildProductMeta", () => {
     expect(buildProductMeta({ ...product, priceUah: null }).description).toContain("В наявності. Оригінальна");
   });
 
+  it("calls a non-original part non-original in the description", () => {
+    const description = buildProductMeta({ ...product, title: "Фара протитуманна ліва (не оригінал)" }).description;
+
+    expect(description).toContain("Неоригінальна запчастина");
+    expect(description).not.toContain("Оригінальна");
+  });
+
+  it("does not add Audi to a part of another make that has no models", () => {
+    const meta = buildProductMeta({ ...product, title: "стартер ford", catalog_number: "CV6T11000AB", models: [] });
+
+    expect(meta.title).toBe("CV6T11000AB — Стартер ford | Audiparts");
+    expect(meta.description).not.toContain("Audi");
+  });
+
+  it("does not lead the title with a placeholder that is not a part number", () => {
+    expect(buildProductMeta({ ...product, catalog_number: "8MA" }).title).toMatch(/^Бампер задній/);
+  });
+
   it("names the part, its OE number and the model in the description", () => {
     expect(buildProductMeta(product).description).toMatch(
       /^Купити бампер задній Q7 4M s-line 4M0807511GRU для Audi \(Ауді\) Q7 4M \(2015–2019\)\./

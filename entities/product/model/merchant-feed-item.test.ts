@@ -63,6 +63,23 @@ describe("toMerchantFeedItem", () => {
     expect(toMerchantFeedItem({ ...product, models: [{ model: { name: "TOUAREG 2018-" } }] }, context)).not.toHaveProperty("brand");
   });
 
+  // Живий фід 2026-12-21: «… (не оригінал)» з brand Audi і «оригінальна» в описі; 30 деталей Ford/BMW без моделей — brand Audi.
+  it("neither brands nor describes a non-original part as an original Audi one", () => {
+    const item = toMerchantFeedItem({ ...product, title: "фара протитуманна  левая нова (не оригінал)", condition: "new" }, context);
+
+    expect(item).not.toHaveProperty("brand");
+    expect(item?.description).toContain("неоригінальна деталь (замінник), нова");
+    expect(item?.description).not.toMatch(/(^|[^е])оригінальна/);
+  });
+
+  it("gives no Audi brand to another make's part that has no models", () => {
+    expect(toMerchantFeedItem({ ...product, title: "стартер ford", models: [] }, context)).not.toHaveProperty("brand");
+  });
+
+  it("does not send a placeholder (a model code) as the part number", () => {
+    expect(toMerchantFeedItem({ ...product, catalog_number: "8MA" }, context)).not.toHaveProperty("mpn");
+  });
+
   // 47 offers were disapproved for a main photo under 500×500 while a larger one sat second.
   it("leads with the first photo Google accepts when the main one is too small", () => {
     const images = [
