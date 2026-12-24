@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { NothingFoundMarker } from "@/features/floating-layers";
 import { searchResultsHref } from "../../model/results-href";
 import { FindForMeForm } from "./find-for-me-form";
 import { SearchTips } from "./search-tips";
@@ -28,6 +29,7 @@ export const SearchEmptyState = ({ query, withinModel = false, vin = null }: Sea
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <NothingFoundMarker />
       <TrackNoResults query={query} withinModel={withinModel} />
       <section className="flex flex-col gap-4 rounded-xl bg-white p-4 lg:p-6">
         <div className="flex flex-col gap-1.5">

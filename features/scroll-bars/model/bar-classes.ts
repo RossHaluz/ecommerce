@@ -14,3 +14,5 @@ export const HIDE_UP_ON_SCROLL = `${SLIDE} max-lg:[html[data-bars-hidden]_&]:-tr
 export const HIDE_UNDER_HEADER_ON_SCROLL = `transition-[top] ${TIMING} max-lg:[html[data-bars-hidden]_&]:-top-24`;
 /** Нижнє меню. */
 export const HIDE_DOWN_ON_SCROLL = `${SLIDE} max-lg:[html[data-bars-hidden]_&]:translate-y-full`;
+/** Плаваюча кнопка над нижнім меню їде разом з ним: поки гортають товари вниз, не лежить на «у кошик». */
+export const HIDE_FLOATING_ON_SCROLL = `${SLIDE} max-lg:[html[data-bars-hidden]_&]:translate-y-[calc(100%+6rem)]`;
