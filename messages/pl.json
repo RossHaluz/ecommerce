@@ -187,7 +187,8 @@
     "category": "Kategoria",
     "model": "Model",
     "passport": {
-      "intro": "{name} do {models} — {condition, select, used {oryginalna część używana} new {nowa oryginalna część} other {oryginalna część}}{oe, select, none {.} other {, numer OE {oe}.}}",
+      "introOriginal": "{name}{models, select, none {} other { do {models}}} — {condition, select, used {oryginalna część używana} new {nowa oryginalna część} other {oryginalna część}}{oe, select, none {.} other {, numer OE {oe}.}}",
+      "introNonOriginal": "{name}{models, select, none {} other { do {models}}} — nieoryginalna część (zamiennik){condition, select, used {, używana} new {, nowa} other {}}{oe, select, none {.} other {, numer katalogowy {oe}.}}",
       "otherModels": "i innych modeli",
       "inStock": "Dostępna od ręki: wysyłamy Nową Pocztą.",
       "onOrder": "Na zamówienie: menedżer potwierdzi termin i cenę przed wysyłką.",

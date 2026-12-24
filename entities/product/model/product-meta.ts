@@ -1,7 +1,9 @@
 import { formatUah } from "@/lib/format/price";
 import { formatModelName } from "@/lib/seo/format-model-name";
-import { isAudiModel } from "@/lib/seo/model-brand";
+import { isAudiModel, namesOtherMake } from "@/lib/seo/model-brand";
 import { isInStock } from "./is-in-stock";
+import { isOriginalPart } from "./is-original-part";
+import { realOeNumber } from "./oe-number";
 import { titleNamesModel } from "./title-names-model";
 import { productName, productTitle } from "./product-heading";
 import { hideSoldPageFromGoogle, type SoldPageSource } from "./sold-page-indexing";
@@ -35,8 +37,9 @@ const forModels = (names: string[]) => {
 };
 
 // A model the manager already wrote into the name is not repeated; when that was every model, nothing is added,
-// or a Jeep part would get the shop-wide «Audi (Ауді)».
+// or a Jeep part would get the shop-wide «Audi (Ауді)». Neither does a part without models named «стартер ford».
 const forModelsNotInTitle = (title: string, names: string[]) => {
+  if (!names.length && namesOtherMake(title)) return "";
   const missing = names.filter((name) => !titleNamesModel(title, name));
   return names.length && !missing.length ? "" : forModels(missing);
 };
@@ -47,7 +50,7 @@ const forModelsNotInTitle = (title: string, names: string[]) => {
  */
 export function buildProductMeta(product: ProductMetaSource, now: Date = new Date()) {
   const name = tidy(product.title);
-  const oe = tidy(product.catalog_number ?? "");
+  const oe = realOeNumber(product.catalog_number);
   const models = modelNames(product);
   const titleModels = forModelsNotInTitle(name, models.slice(0, MAX_TITLE_MODELS));
   const descriptionModels = forModelsNotInTitle(name, models);
@@ -68,7 +71,8 @@ const availableDescription = (part: string, product: ProductMetaSource) => {
   const stock = isInStock(product.quantity) ? "В наявності" : "Під замовлення";
   // Part-number searches land at positions 4–10 with ~2% CTR (GSC, 2026-12): rivals' snippets show a price, ours did not.
   const price = product.priceUah ? `, ціна ${formatUah(product.priceUah)}` : "";
-  return `Купити ${part}. ${stock}${price}. Оригінальна запчастина, доставка Новою поштою по всій Україні за 2–3 дні.`;
+  const origin = isOriginalPart(product.title) ? "Оригінальна" : "Неоригінальна";
+  return `Купити ${part}. ${stock}${price}. ${origin} запчастина, доставка Новою поштою по всій Україні за 2–3 дні.`;
 };
 
 // «Купити … Продано.» сам собі суперечив, і пошук за OE-номером (поз. 4–5) не давав кліків; підбір за VIN є завжди.

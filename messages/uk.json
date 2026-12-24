@@ -187,7 +187,8 @@
     "category": "Категорія",
     "model": "Модель",
     "passport": {
-      "intro": "{name} для {models} — {condition, select, used {оригінальна вживана деталь} new {нова оригінальна деталь} other {оригінальна деталь}}{oe, select, none {.} other {, OE-номер {oe}.}}",
+      "introOriginal": "{name}{models, select, none {} other { для {models}}} — {condition, select, used {оригінальна вживана деталь} new {нова оригінальна деталь} other {оригінальна деталь}}{oe, select, none {.} other {, OE-номер {oe}.}}",
+      "introNonOriginal": "{name}{models, select, none {} other { для {models}}} — неоригінальна деталь (замінник){condition, select, used {, вживана} new {, нова} other {}}{oe, select, none {.} other {, каталожний номер {oe}.}}",
       "otherModels": "та інших моделей",
       "inStock": "Є в наявності: відправимо Новою поштою, доставка по Україні 2–3 дні, оплата при отриманні або на картку.",
       "onOrder": "Під замовлення: менеджер уточнить строк і ціну перед відправкою.",

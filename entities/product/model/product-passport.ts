@@ -1,8 +1,10 @@
-import { brandedModelName } from "@/lib/seo/model-brand";
+import { brandedModelName, namesOtherMake } from "@/lib/seo/model-brand";
 import { withoutYears } from "@/lib/seo/russian-search-phrases";
 import { productTitle } from "./product-heading";
 import { orderedCategories, type ProductBreadcrumbsSource } from "./product-breadcrumbs";
 import { isInStock } from "./is-in-stock";
+import { isOriginalPart } from "./is-original-part";
+import { realOeNumber } from "./oe-number";
 import { CATEGORY_RU_NAMES } from "./category-ru-names";
 
 export interface ProductPassportSource {
@@ -32,10 +34,18 @@ export type PassportTranslate = (key: string, values?: Record<string, string>) =
 /** Більше трьох моделей роблять речення нечитабельним — решта видно в «Підходить до». */
 const MAX_MODELS = 3;
 
-const NO_OE = "none";
+// The ICU `select` value for "nothing to show", shared by the OE number and the model list.
+const NONE = "none";
 
 const modelNames = (product: ProductPassportSource) =>
   (product.models ?? []).map((item) => item.model?.name).filter((name): name is string => Boolean(name));
+
+// A part without models falls back to «Audi» — unless its name says it is for another make («стартер ford»).
+const modelsText = (product: ProductPassportSource, names: string[], t: PassportTranslate) => {
+  if (!names.length) return namesOtherMake(product.title) ? NONE : "Audi";
+  const listed = names.slice(0, MAX_MODELS).map(brandedModelName).join(", ");
+  return names.length > MAX_MODELS ? `${listed} ${t("otherModels")}` : listed;
+};
 
 const stockState = (product: ProductPassportSource): StockState =>
   product.isArchived ? "sold" : isInStock(product.quantity) ? "inStock" : "onOrder";
@@ -61,15 +71,14 @@ export function buildProductPassport(
   t: PassportTranslate,
   { withRussianPhrases }: { withRussianPhrases: boolean },
 ): ProductPassport {
-  const oe = (product.catalog_number ?? "").replace(/\s+/g, " ").trim();
-  const names = modelNames(product);
-  const listed = names.slice(0, MAX_MODELS).map(brandedModelName).join(", ");
-  const models = !names.length ? "Audi" : names.length > MAX_MODELS ? `${listed} ${t("otherModels")}` : listed;
-  const oeValue = oe || NO_OE;
+  const oe = realOeNumber(product.catalog_number);
+  const models = modelsText(product, modelNames(product), t);
+  const oeValue = oe || NONE;
   const state = stockState(product);
+  const introKey = isOriginalPart(product.title) ? "introOriginal" : "introNonOriginal";
 
   return {
-    intro: t("intro", { name: productTitle(product.title), models, condition: product.condition ?? "unknown", oe: oeValue }),
+    intro: t(introKey, { name: productTitle(product.title), models, condition: product.condition ?? "unknown", oe: oeValue }),
     stock: { state, text: t(state) },
     check: t("check", { oe: oeValue }),
     searchPhrases: withRussianPhrases ? russianPhrases(product, oe) : [],

@@ -7,9 +7,10 @@ import { isInStock } from "./is-in-stock";
 import { merchantProductType, type CategoryPaths } from "./merchant-product-type";
 import { leadWithLargePhoto, type SizedPhoto } from "./lead-with-large-photo";
 import { buildProductPassport, passportText, type PassportTranslate } from "./product-passport";
-import { isAudiPart } from "./is-audi-part";
+import { partBrand } from "./part-brand";
 import { popularityLabel, priceBandLabel } from "./merchant-custom-labels";
 import { merchantOfferId } from "./merchant-offer-id";
+import { realOeNumber } from "./oe-number";
 
 export interface MerchantFeedSource extends ProductHeadingSource {
   product_name: string;
@@ -34,7 +35,7 @@ export interface MerchantFeedItem {
   price: string;
   availability: "in_stock";
   condition: "used" | "new";
-  /** Лише для деталей Audi; деталь тільки до Touareg марки «Audi» не отримує — Google звіряє її з mpn. */
+  /** Лише для оригінальних деталей Audi (див. partBrand) — Google звіряє марку з mpn. */
   brand?: "Audi";
   mpn?: string;
   productType?: string;
@@ -70,6 +71,8 @@ export function toMerchantFeedItem(
   // Той самий опис, що на сторінці; російські фрази — лише для пошуку Google, не для Shopping. У списку категорії —
   // лише id, а опису вони потрібні тільки для тих фраз.
   const passport = buildProductPassport({ ...product, categories: undefined }, passportT, { withRussianPhrases: false });
+  const mpn = realOeNumber(product.catalog_number);
+  const brand = partBrand(product);
   return {
     id: merchantOfferId(product),
     title,
@@ -80,8 +83,8 @@ export function toMerchantFeedItem(
     price: `${priceUah} UAH`,
     availability: "in_stock",
     condition: product.condition,
-    ...(isAudiPart(product.models) && { brand: "Audi" as const }),
-    ...(product.catalog_number?.trim() && { mpn: product.catalog_number.trim() }),
+    ...(brand && { brand }),
+    ...(mpn && { mpn }),
     ...(productType && { productType }),
     customLabels: [priceBandLabel(priceUah), popularityLabel(product.popularity)],
   };

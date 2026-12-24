@@ -187,7 +187,8 @@
     "category": "Категория",
     "model": "Модель",
     "passport": {
-      "intro": "{name} для {models} — {condition, select, used {оригинальная б/у деталь} new {новая оригинальная деталь} other {оригинальная деталь}}{oe, select, none {.} other {, OE-номер {oe}.}}",
+      "introOriginal": "{name}{models, select, none {} other { для {models}}} — {condition, select, used {оригинальная б/у деталь} new {новая оригинальная деталь} other {оригинальная деталь}}{oe, select, none {.} other {, OE-номер {oe}.}}",
+      "introNonOriginal": "{name}{models, select, none {} other { для {models}}} — неоригинальная деталь (аналог){condition, select, used {, б/у} new {, новая} other {}}{oe, select, none {.} other {, каталожный номер {oe}.}}",
       "otherModels": "и других моделей",
       "inStock": "Есть в наличии: отправим Новой почтой, доставка по Украине 2–3 дня, оплата при получении или на карту.",
       "onOrder": "Под заказ: менеджер уточнит срок и цену перед отправкой.",
