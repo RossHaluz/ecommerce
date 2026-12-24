@@ -10,3 +10,11 @@ export const keepLeadPhotos = (files: File[]) => {
   const kept = files.filter(fitsServer).slice(0, MAX_LEAD_PHOTOS);
   return { kept, skipped: files.length - kept.length };
 };
+
+const sameFile = (a: File, b: File) => a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
+
+/** Друге «Додати фото» дописує до вже вибраних (раніше замінювало їх); те саме фото вдруге не додаємо. */
+export const addLeadPhotos = (current: File[], chosen: File[]) => {
+  const fresh = chosen.filter((file) => !current.some((kept) => sameFile(kept, file)));
+  return keepLeadPhotos([...current, ...fresh]);
+};

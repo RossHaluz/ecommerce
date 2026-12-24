@@ -1,7 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { MAX_LEAD_PHOTOS, MAX_LEAD_PHOTO_BYTES, keepLeadPhotos } from "./lead-photo-limits";
+import { MAX_LEAD_PHOTOS, MAX_LEAD_PHOTO_BYTES, addLeadPhotos, keepLeadPhotos } from "./lead-photo-limits";
 
-const photo = (name: string, size = 1024, type = "image/jpeg") => ({ name, size, type }) as File;
+const photo = (name: string, size = 1024, type = "image/jpeg") => ({ name, size, type, lastModified: 1 }) as File;
+
+describe("addLeadPhotos", () => {
+  it("adds a second pick to the photos already chosen instead of replacing them", () => {
+    const first = [photo("a.jpg"), photo("b.jpg")];
+    expect(addLeadPhotos(first, [photo("c.jpg")])).toEqual({ kept: [...first, photo("c.jpg")], skipped: 0 });
+  });
+
+  it("does not add the same photo twice", () => {
+    const first = [photo("a.jpg")];
+    expect(addLeadPhotos(first, [photo("a.jpg")])).toEqual({ kept: first, skipped: 0 });
+  });
+
+  it(`stops at ${MAX_LEAD_PHOTOS} across several picks and counts the rest as skipped`, () => {
+    const first = Array.from({ length: MAX_LEAD_PHOTOS - 1 }, (_, i) => photo(`p${i}.jpg`));
+    const { kept, skipped } = addLeadPhotos(first, [photo("x.jpg"), photo("y.jpg")]);
+    expect(kept).toHaveLength(MAX_LEAD_PHOTOS);
+    expect(skipped).toBe(1);
+  });
+});
 
 describe("keepLeadPhotos", () => {
   it("keeps every photo within the limits", () => {

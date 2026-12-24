@@ -601,7 +601,7 @@
     "partsPlaceholder": "Назва запчастини або її каталожний номер",
     "filesLabel": "Фото деталі (необов’язково)",
     "filesAdd": "Додати фото",
-    "filesChosen": "Вибрано фото: {count}",
+    "filesRemove": "Прибрати фото {name}",
     "filesHint": "JPG, PNG або WebP: до {max} фото, кожне до 15 МБ",
     "filesSkipped": "Не додано фото: {count} — інший формат або понад ліміт",
     "submit": "Відправити"

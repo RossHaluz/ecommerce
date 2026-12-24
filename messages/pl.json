@@ -601,7 +601,7 @@
     "partsPlaceholder": "Nazwa części lub jej numer katalogowy",
     "filesLabel": "Zdjęcie części (opcjonalnie)",
     "filesAdd": "Dodaj zdjęcie",
-    "filesChosen": "Wybrano zdjęć: {count}",
+    "filesRemove": "Usuń zdjęcie {name}",
     "filesHint": "JPG, PNG lub WebP: do {max} zdjęć, każde do 15 MB",
     "filesSkipped": "Nie dodano zdjęć: {count} — inny format lub ponad limit",
     "submit": "Wyślij"
