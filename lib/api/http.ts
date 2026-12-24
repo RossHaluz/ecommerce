@@ -5,6 +5,10 @@ const API_BASE = `${process.env.BACKEND_URL}/api`;
 
 export const STORE_ID = process.env.STORE_ID ?? "";
 
+// A hung API held a render (and the one CPU) for 20 s and more. Only GET is cut: a POST may already be
+// saved on the backend (an order with its SMS), and a retry after a cut would place it twice.
+const GET_TIMEOUT_MS = 8000;
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -34,6 +38,8 @@ export interface RequestOptions {
   tags?: string[];
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
+  /** Мілісекунди до ApiError(504). За замовчуванням 8 с для GET і без межі для решти методів. */
+  timeoutMs?: number;
 }
 
 function buildUrl(path: string, params?: Record<string, QueryValue>) {
@@ -47,6 +53,13 @@ function buildUrl(path: string, params?: Record<string, QueryValue>) {
   return url.toString();
 }
 
+const timeoutFor = (method: string, timeoutMs?: number) =>
+  timeoutMs ?? (method === "GET" ? GET_TIMEOUT_MS : undefined);
+
+// Node names our signal's abort TimeoutError; older undici says AbortError.
+const isAbort = (error: unknown) =>
+  ["TimeoutError", "AbortError"].includes((error as { name?: string } | null)?.name ?? "");
+
 function authHeader(): Record<string, string> {
   const token = cookies().get("token")?.value;
   return token ? { Authorization: `Bearer ${token}` } : {};
@@ -57,19 +70,28 @@ export async function request<T>(
   options: RequestOptions = {},
 ): Promise<T> {
   const { params, auth, revalidate, tags, method = "GET", body } = options;
+  const timeoutMs = timeoutFor(method, options.timeoutMs);
 
   const encoded = encodeBody(body);
-  const response = await fetch(buildUrl(path, params), {
-    method,
-    headers: {
-      ...encoded.headers,
-      ...(auth ? authHeader() : {}),
-    },
-    body: encoded.body,
-    ...(revalidate === false
-      ? { cache: "no-store" as const }
-      : { next: { revalidate, tags } }),
-  });
+  let response: Response;
+  try {
+    response = await fetch(buildUrl(path, params), {
+      method,
+      headers: {
+        ...encoded.headers,
+        ...(auth ? authHeader() : {}),
+      },
+      body: encoded.body,
+      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
+      ...(revalidate === false
+        ? { cache: "no-store" as const }
+        : { next: { revalidate, tags } }),
+    });
+  } catch (error) {
+    // A 504 rather than a raw abort: callers handle it like any API failure, and ISR keeps the last good page.
+    if (isAbort(error)) throw new ApiError(504, path, `${timeoutMs} мс без відповіді на ${path}`);
+    throw error;
+  }
 
   if (!response.ok) {
     throw new ApiError(response.status, path);
