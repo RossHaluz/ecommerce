@@ -15,4 +15,9 @@ describe("trackSearch", () => {
     trackSearch("сідушки", 0, true);
     expect(trackDeferredEvent).toHaveBeenCalledWith("search", { search_term: "сідушки", results: 0, within_model: true });
   });
+
+  it("marks a search that found parts only without one of its words", () => {
+    trackSearch("двері a4 шумоізолчція", 40, false, true);
+    expect(trackDeferredEvent).toHaveBeenCalledWith("search", { search_term: "двері a4 шумоізолчція", results: 40, within_model: false, relaxed: true });
+  });
 });

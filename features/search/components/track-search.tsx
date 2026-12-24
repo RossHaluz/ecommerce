@@ -7,12 +7,13 @@ interface TrackSearchProps {
   query: string;
   results: number;
   withinModel: boolean;
+  relaxed: boolean;
 }
 
-export const TrackSearch = ({ query, results, withinModel }: TrackSearchProps) => {
+export const TrackSearch = ({ query, results, withinModel, relaxed }: TrackSearchProps) => {
   useEffect(() => {
-    trackSearch(query, results, withinModel);
-  }, [query, results, withinModel]);
+    trackSearch(query, results, withinModel, relaxed);
+  }, [query, results, withinModel, relaxed]);
 
   return null;
 };

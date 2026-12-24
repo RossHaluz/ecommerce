@@ -12,6 +12,8 @@ export interface ProductsResponse {
   related?: { categories: RelatedCategory[] };
   /** Лише в пошуку: ознаки для чипів «Уточніть», пораховані по всіх знайдених. */
   facets?: SearchFacet[];
+  /** Лише в пошуку, коли за всіма словами нуль: слова, без яких знайдено список. */
+  relaxedWithout?: string[];
 }
 
 export interface ProductListParams extends ListQuery {
