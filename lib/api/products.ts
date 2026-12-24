@@ -37,8 +37,11 @@ export const getProducts = (params: ProductListParams = {}) =>
 
 const FULL_CATALOG_PAGE_SIZE = 10000;
 // ~18 MB that the one CPU builds in 5.5–8.4 s (24.12): the 8 s page cut turned sitemaps into 500s.
-// Only sitemaps and the Merchant feed read it, both cached for an hour, so a slow build costs nobody.
 const FULL_CATALOG_TIMEOUT_MS = 60_000;
+// Must match `revalidate = 3600` of the sitemap and feed routes: a lower fetch TTL drags the whole route
+// down to it, and Next does not data-cache a body over 2 MB, so every regeneration rebuilt the 18 MB and
+// stalled the API for all other pages (63 builds on 23.12, page 500s on 24.12).
+const FULL_CATALOG_TTL = 3600;
 
 /** Усі товари однією сторінкою — для sitemap і фіда Merchant. */
 export const getFullCatalog = () =>
@@ -46,7 +49,7 @@ export const getFullCatalog = () =>
     "full catalog",
     request<ProductsResponse>(ENDPOINTS.products(STORE_ID), {
       params: { pageSize: FULL_CATALOG_PAGE_SIZE },
-      revalidate: CATALOG_TTL,
+      revalidate: FULL_CATALOG_TTL,
       tags: [CACHE_TAGS.catalog],
       timeoutMs: FULL_CATALOG_TIMEOUT_MS,
     }),
