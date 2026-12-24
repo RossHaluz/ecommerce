@@ -258,7 +258,7 @@
   "askPrice": {
     "button": "Zapytaj o cenę",
     "title": "Zapytaj o cenę",
-    "lead": "Cenę tej części podaje menedżer. Zostaw telefon — napiszemy lub zadzwonimy z ceną. W godzinach pracy (pn–pt 9–18, sob 10–15 czasu kijowskiego) odpowiadamy w 15 minut.",
+    "lead": "Cenę tej części podaje menedżer. Zostaw telefon — napiszemy lub zadzwonimy z ceną.",
     "phoneLabel": "Twój telefon",
     "submit": "Zapytaj o cenę",
     "sending": "Wysyłamy…",
@@ -266,6 +266,9 @@
     "sentText": "Menedżer skontaktuje się z Tobą pod numerem {phone} i poda cenę.",
     "orWrite": "Albo napisz od razu — wiadomość jest już gotowa:",
     "morePhotos": "Na zdjęciach — dokładnie ta część. Wyślemy więcej zdjęć lub wideo, a po VIN sprawdzimy, czy pasuje do Twojego Audi:"
+  },
+  "holidayNotice": {
+    "text": "Święta: {closedDays} — dni wolne. Zamówienia przyjmujemy, wyślemy od {shipsFrom}."
   },
   "search": {
     "placeholder": "Nazwa części, model lub numer OE",
