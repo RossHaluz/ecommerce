@@ -149,4 +149,12 @@ test.describe("пошук", () => {
     await expect(page).toHaveURL(/\/search\?searchValue=/);
     await expect(page.locator('a[href*="/product/"]').first()).toBeVisible();
   });
+
+  // Справжній запит без результатів (GA4, 04–20.12): VIN сприймався як назва деталі.
+  test("VIN у рядку пошуку йде в поле VIN заявки, а не в «що шукаєте»", async ({ page }) => {
+    await page.goto("/search?searchValue=wauzzzf25ln023739");
+
+    await expect(page.locator('input[name="vinCode"]')).toHaveValue("WAUZZZF25LN023739");
+    await expect(page.locator('input[name="desc"]')).toHaveValue("");
+  });
 });

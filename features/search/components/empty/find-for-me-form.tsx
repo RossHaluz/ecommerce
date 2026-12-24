@@ -29,12 +29,12 @@ const buildSchema = (t: (key: string) => string, tPhone: (key: string) => string
   });
 
 /** «Знайти для мене»: менеджер отримує, що шукають, телефон і VIN у Telegram. */
-export const FindForMeForm = ({ query }: { query: string }) => {
+export const FindForMeForm = ({ query, vin = "" }: { query: string; vin?: string }) => {
   const t = useTranslations("search");
   const tPhone = useTranslations("orderOneClick");
   const tCommon = useTranslations("common");
   const schema = buildSchema(t, tPhone);
-  const form = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema), defaultValues: { desc: query, phone: "", vinCode: "" } });
+  const form = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema), defaultValues: { desc: query, phone: "", vinCode: vin } });
   const [sent, setSent] = useState<{ query: string; phone: string } | null>(null);
 
   const onSubmit = async (values: z.infer<typeof schema>) => {

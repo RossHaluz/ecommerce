@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { formatModelName } from "@/lib/seo/format-model-name";
 import type { SearchBoxState } from "../hooks/use-search-box";
+import { vinInQuery } from "../model/vin-query";
 import { ModelOnlyToggle } from "./model-only-toggle";
 import { RecentQueriesList } from "./recent-queries-list";
 import { ShowAllButton } from "./show-all-button";
@@ -43,7 +44,9 @@ export const SuggestPanel = ({ box }: { box: SearchBoxState }) => {
             <div aria-live="polite" className="flex min-w-0 flex-col gap-2">
               {products.length > 0 && <SuggestProducts products={products} query={box.value} activeIndex={box.activeIndex} onPick={box.leave} />}
               {!products.length && box.isLoading && <p className="px-2 py-2 text-sm text-[#6B6B6B]">{t("searching")}</p>}
-              {nothingFound && <p className="px-2 py-2 text-sm text-[#6B6B6B]">{t("nothingFound")}</p>}
+              {nothingFound && (
+                <p className="px-2 py-2 text-sm text-[#6B6B6B]">{vinInQuery(box.value) ? t("vinQueryHint") : t("nothingFound")}</p>
+              )}
               {nothingFound && box.modelSlug && (
                 <button
                   type="button"

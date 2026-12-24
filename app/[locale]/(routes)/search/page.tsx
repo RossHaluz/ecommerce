@@ -45,6 +45,7 @@ const SearchPage: FC<SearchPageProps> = async ({ searchParams }) => {
         products={first.products}
         total={Number(data?.meta?.totalProducts ?? first.products.length)}
         facets={data?.facets ?? []}
+        relaxedWithout={data?.relaxedWithout}
         list={
           <Products
             key={listParams.searchValue}
