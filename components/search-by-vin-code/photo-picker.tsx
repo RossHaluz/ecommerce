@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Camera } from "lucide-react";
-import { LEAD_PHOTO_TYPES, MAX_LEAD_PHOTOS, keepLeadPhotos } from "@/features/leads/lead-photo-limits";
+import { LEAD_PHOTO_TYPES, MAX_LEAD_PHOTOS, addLeadPhotos } from "@/features/leads/lead-photo-limits";
+import { ChosenPhotoList } from "./chosen-photo-list";
 
 interface PhotoPickerProps {
   files: File[];
@@ -15,8 +16,10 @@ export const PhotoPicker = ({ files, onChange }: PhotoPickerProps) => {
   const t = useTranslations("vin");
   const [skipped, setSkipped] = useState(0);
 
-  const pick = (chosen: File[]) => {
-    const picked = keepLeadPhotos(chosen);
+  const pick = (input: HTMLInputElement) => {
+    const picked = addLeadPhotos(files, input.files ? Array.from(input.files) : []);
+    // Інакше повторний вибір того самого файлу (після «прибрати») не дає події change.
+    input.value = "";
     setSkipped(picked.skipped);
     onChange(picked.kept);
   };
@@ -33,11 +36,11 @@ export const PhotoPicker = ({ files, onChange }: PhotoPickerProps) => {
             accept={LEAD_PHOTO_TYPES.join(",")}
             multiple
             className="sr-only"
-            onChange={(event) => pick(event.target.files ? Array.from(event.target.files) : [])}
+            onChange={(event) => pick(event.target)}
           />
         </label>
-        {files.length > 0 && <span className="text-[#6B6B6B]">{t("filesChosen", { count: files.length })}</span>}
       </div>
+      <ChosenPhotoList files={files} onRemove={(index) => onChange(files.filter((_, i) => i !== index))} />
       <span className="text-xs font-normal text-[#6B6B6B]">{t("filesHint", { max: MAX_LEAD_PHOTOS })}</span>
       {skipped > 0 && (
         <span role="status" className="text-xs text-red-600">

@@ -601,7 +601,7 @@
     "partsPlaceholder": "Название запчасти или её каталожный номер",
     "filesLabel": "Фото детали (необязательно)",
     "filesAdd": "Добавить фото",
-    "filesChosen": "Выбрано фото: {count}",
+    "filesRemove": "Убрать фото {name}",
     "filesHint": "JPG, PNG или WebP: до {max} фото, каждое до 15 МБ",
     "filesSkipped": "Не добавлено фото: {count} — другой формат или сверх лимита",
     "submit": "Отправить"
