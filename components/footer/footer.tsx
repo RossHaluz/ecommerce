@@ -2,6 +2,7 @@
 
 import { usePathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { bottomBarSpace, pageKind } from "@/features/floating-layers";
 import { FooterLeadBand } from "./footer-lead-band";
 import { FooterAbout } from "./footer-about";
 import { FooterCatalog } from "./footer-catalog";
@@ -10,14 +11,12 @@ import { FooterBuyers } from "./footer-buyers";
 import { FooterBottom } from "./footer-bottom";
 
 const Footer = () => {
-  const pathname = usePathname();
-  // На цих сторінках телефон показує фіксовану нижню панель (mobile-sidebar) — даємо їй місце.
-  const hasMobileBottomBar = pathname === "/" || pathname.startsWith("/categories");
+  const kind = pageKind(usePathname());
   // На картці деталь уже знайдено, а написати можна з блоку під фото — третій такий блок лише дублював.
-  const isProductPage = pathname.startsWith("/product/");
+  const isProductPage = kind === "product";
 
   return (
-    <footer className={cn("bg-[#2E2E2E] text-[#D0D0D0] md:pb-0", hasMobileBottomBar && "pb-16")}>
+    <footer className={cn("bg-[#2E2E2E] text-[#D0D0D0]", bottomBarSpace(kind))}>
       {!isProductPage && <FooterLeadBand />}
       <div className="container flex flex-col py-2 md:grid md:grid-cols-2 md:gap-8 md:py-9 lg:grid-cols-[1.3fr_repeat(3,minmax(0,1fr))]">
         <div className="order-last md:order-none">

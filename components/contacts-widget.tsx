@@ -3,7 +3,8 @@ import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { hasStickyBottomBar } from "@/lib/routing/has-sticky-bottom-bar";
+import { floatingLayerClass, hasBottomNav, pageKind } from "@/features/floating-layers";
+import { HIDE_FLOATING_ON_SCROLL } from "@/features/scroll-bars";
 import { Button } from "./ui/button";
 import { MessagesSquareIcon, Phone, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -27,19 +28,14 @@ const ContactsWidget = () => {
   const isMobile = useIsSmallScreen(1280);
   const t = useTranslations("a11y");
   const mounted = useMounted();
+  const layerClass = floatingLayerClass("contactsButton", pathname);
 
+  // Один і той самий обробник на додавання й зняття: раніше кожен рендер вішав новий, а зняти не міг.
   useEffect(() => {
-    window.addEventListener(
-      "mousedown",
-      handleClickOutside(widgetRef, setIsOpen)
-    );
-
-    return () =>
-      window.removeEventListener(
-        "mousedown",
-        handleClickOutside(widgetRef, setIsOpen)
-      );
-  });
+    const onMouseDown = handleClickOutside(widgetRef, setIsOpen);
+    window.addEventListener("mousedown", onMouseDown);
+    return () => window.removeEventListener("mousedown", onMouseDown);
+  }, []);
 
   useEffect(() => {
     if (window.scrollY > 200) {
@@ -72,11 +68,9 @@ const ContactsWidget = () => {
         className={cn(
           // Над шапкою (z-30), але під шторками й діалогами (z-50) — інакше кнопка лягала на «Оформити».
           "fixed right-8 lg:bottom-14 flex flex-col items-end gap-4 z-40",
-          {
-            "bottom-20": pathname === "/" || pathname.startsWith("/categories"),
-            "bottom-16": pathname !== "/" && !pathname.startsWith("/categories"),
-            "max-lg:hidden": hasStickyBottomBar(pathname),
-          }
+          hasBottomNav(pageKind(pathname)) ? "bottom-20" : "bottom-16",
+          HIDE_FLOATING_ON_SCROLL,
+          layerClass
         )}
         ref={widgetRef}
       >
@@ -235,7 +229,7 @@ const ContactsWidget = () => {
 
   // typeof window дає null на сервері, але портал на першому клієнтському
   // рендері — розбіжність гідратації (#418) на кожній сторінці.
-  if (!mounted) return null;
+  if (!mounted || layerClass === null) return null;
   return createPortal(widget, document.body);
 };
 
