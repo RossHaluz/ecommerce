@@ -19,6 +19,7 @@ import "../globals.css";
 import "react-toastify/dist/ReactToastify.css";
 
 import Header from "@/components/header";
+import { HolidayNotice } from "@/components/holiday-notice";
 import Footer from "@/components/footer/footer";
 import ProviderWrapper from "@/redux/provider";
 import ReactQueryProvider from "@/components/react-query-provider";
@@ -112,6 +113,7 @@ const LocaleLayout = async ({
                 <CityPicker />
                 <FavoritesSync />
 
+                <HolidayNotice />
                 <ModelCategoriesProvider>
                   <Header />
                   <main>{children}</main>
