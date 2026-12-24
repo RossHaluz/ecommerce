@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getAllProducts, getCategories } from "@/actions/get-data";
-import { fetchModelFamilies } from "@/lib/api";
+import { getCategories } from "@/actions/get-data";
+import { fetchModelFamilies, getFullCatalog } from "@/lib/api";
 import { loadSitemapCatalog } from "./load-sitemap-catalog";
 
-vi.mock("@/actions/get-data", () => ({ getAllProducts: vi.fn(), getCategories: vi.fn() }));
-vi.mock("@/lib/api", () => ({ fetchModelFamilies: vi.fn() }));
+vi.mock("@/actions/get-data", () => ({ getCategories: vi.fn() }));
+vi.mock("@/lib/api", () => ({ fetchModelFamilies: vi.fn(), getFullCatalog: vi.fn() }));
 
 const categories = [{ id: "c1", category_name: "optyka" }];
 const products = [{ product_name: "fara-q7", models: [] }];
@@ -13,7 +13,7 @@ const modelLines = [{ name: "Q7", modelName: "q7", generations: [] }];
 describe("loadSitemapCatalog", () => {
   beforeEach(() => {
     vi.mocked(getCategories).mockResolvedValue(categories as never);
-    vi.mocked(getAllProducts).mockResolvedValue({ products, meta: {} } as never);
+    vi.mocked(getFullCatalog).mockResolvedValue({ products, meta: {} } as never);
     vi.mocked(fetchModelFamilies).mockResolvedValue(modelLines);
   });
 
@@ -27,7 +27,7 @@ describe("loadSitemapCatalog", () => {
   });
 
   it("refuses to build a truncated sitemap when products did not load", async () => {
-    vi.mocked(getAllProducts).mockResolvedValue(null as never);
+    vi.mocked(getFullCatalog).mockResolvedValue(null as never);
     await expect(loadSitemapCatalog()).rejects.toThrow();
   });
 

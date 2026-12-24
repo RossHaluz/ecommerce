@@ -35,6 +35,23 @@ export function fetchProducts(params: ProductListParams = {}) {
 export const getProducts = (params: ProductListParams = {}) =>
   orNull("products", fetchProducts(params));
 
+const FULL_CATALOG_PAGE_SIZE = 10000;
+// ~18 MB that the one CPU builds in 5.5–8.4 s (24.12): the 8 s page cut turned sitemaps into 500s.
+// Only sitemaps and the Merchant feed read it, both cached for an hour, so a slow build costs nobody.
+const FULL_CATALOG_TIMEOUT_MS = 60_000;
+
+/** Усі товари однією сторінкою — для sitemap і фіда Merchant. */
+export const getFullCatalog = () =>
+  orNull(
+    "full catalog",
+    request<ProductsResponse>(ENDPOINTS.products(STORE_ID), {
+      params: { pageSize: FULL_CATALOG_PAGE_SIZE },
+      revalidate: CATALOG_TTL,
+      tags: [CACHE_TAGS.catalog],
+      timeoutMs: FULL_CATALOG_TIMEOUT_MS,
+    }),
+  );
+
 /**
  * Товари, сумісні з конкретною моделлю Audi.
  *
